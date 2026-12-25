@@ -261,7 +261,7 @@ function App() {
           /* @__PURE__ */ jsxDEV("button", { type: "button", className: "gy-head", "aria-expanded": isOpen, onClick: () => setOpen({ ...open, [si]: !isOpen }), children: [
             /* @__PURE__ */ jsxDEV("span", { className: "gy-hname", children: [
               name,
-              /* @__PURE__ */ jsxDEV("span", { className: "gy-hdesc", children: si === 0 ? "Novel Baihe populer, hidden gems, tema, rekomendasi NovelUpdates, dan koleksi pilihan 52shuku" : si === 2 ? "100 pilihan Baihe yang berganti otomatis tiap hari pukul 00:00 WIB" : si === 3 ? "Seluruh koleksi Baihe diurutkan dari jumlah halaman terbanyak" : si === 4 ? "Seluruh koleksi Baihe diurutkan dari jumlah suka (\u70B9\u8D5E) terbanyak di 52shuku" : si === 5 ? "Tempel judul yang kamu baca untuk mencari Baihe lain yang mirip 90%+" : si === 6 ? "1.978 novel GL favorit dari channel Telegram Baihe Link, dibagi ke 5 rak dengan sinopsis panjang bahasa Indonesia" : si === 7 ? "Novel GL terbaru dari 52shuku, diurutkan dari yang paling baru; novel baru berikutnya otomatis ditaruh paling atas" : si === 8 ? "Tempel tautan 52shuku, judul novel, atau nama penulis untuk melihat semua novel karya penulis yang sama" : "Semua format dipilah menurut trope favorit" }, void 0, false, {
+              /* @__PURE__ */ jsxDEV("span", { className: "gy-hdesc", children: si === 0 ? "Novel Baihe populer, hidden gems, tema, rekomendasi NovelUpdates, dan koleksi pilihan 52shuku" : si === 2 ? "100 pilihan Baihe yang berganti otomatis tiap hari pukul 00:00 WIB" : si === 3 ? "Seluruh koleksi Baihe diurutkan dari jumlah halaman terbanyak" : si === 4 ? "Seluruh koleksi Baihe diurutkan dari jumlah suka (\u70B9\u8D5E) terbanyak di 52shuku" : si === 5 ? "Tempel judul yang kamu baca untuk mencari Baihe lain yang mirip 90%+" : si === 6 ? "1.978 novel GL favorit dari channel Telegram Baihe Link, dibagi ke 5 rak dengan sinopsis panjang bahasa Indonesia" : si === 7 ? "Novel GL terbaru dari 52shuku, diurutkan dari yang paling baru; novel baru berikutnya otomatis ditaruh paling atas" : si === 8 ? "Tempel tautan 52shuku, judul novel, atau nama penulis untuk melihat semua novel karya penulis yang sama" : si === 9 ? "Saring novel dengan gabungan jumlah halaman, genre & trope (mis. 200+ halaman, Kiamat + ABO), status, dan favorit" : "Semua format dipilah menurut trope favorit" }, void 0, false, {
                 fileName: "source.canvas.tsx",
                 lineNumber: 55,
                 columnNumber: 231
@@ -274,12 +274,12 @@ function App() {
             /* @__PURE__ */ jsxDEV("span", { className: "gy-badge", children: items.length }, void 0, false, {
               fileName: "source.canvas.tsx",
               lineNumber: 55,
-              columnNumber: 1148
+              columnNumber: 1277
             }, this),
             /* @__PURE__ */ jsxDEV("span", { className: "gy-chev" + (isOpen ? " open" : ""), "aria-hidden": "true", children: "\u25B6" }, void 0, false, {
               fileName: "source.canvas.tsx",
               lineNumber: 55,
-              columnNumber: 1196
+              columnNumber: 1325
             }, this)
           ] }, void 0, true, {
             fileName: "source.canvas.tsx",
@@ -290,41 +290,41 @@ function App() {
             /* @__PURE__ */ jsxDEV("span", { className: "gy-num", children: i + 1 }, void 0, false, {
               fileName: "source.canvas.tsx",
               lineNumber: 55,
-              columnNumber: 1417
+              columnNumber: 1546
             }, this),
             /* @__PURE__ */ jsxDEV("span", { style: { flex: 1, minWidth: 0 }, children: [
               /* @__PURE__ */ jsxDEV("span", { className: "gy-lt", children: r[0] }, void 0, false, {
                 fileName: "source.canvas.tsx",
                 lineNumber: 55,
-                columnNumber: 1495
+                columnNumber: 1624
               }, this),
               /* @__PURE__ */ jsxDEV("span", { className: "gy-ld", children: r[2] }, void 0, false, {
                 fileName: "source.canvas.tsx",
                 lineNumber: 55,
-                columnNumber: 1532
+                columnNumber: 1661
               }, this)
             ] }, void 0, true, {
               fileName: "source.canvas.tsx",
               lineNumber: 55,
-              columnNumber: 1456
+              columnNumber: 1585
             }, this),
             /* @__PURE__ */ jsxDEV("span", { className: "gy-go", "aria-hidden": "true", children: "\u203A" }, void 0, false, {
               fileName: "source.canvas.tsx",
               lineNumber: 55,
-              columnNumber: 1576
+              columnNumber: 1705
             }, this)
           ] }, void 0, true, {
             fileName: "source.canvas.tsx",
             lineNumber: 55,
-            columnNumber: 1368
+            columnNumber: 1497
           }, this) }, r[1], false, {
             fileName: "source.canvas.tsx",
             lineNumber: 55,
-            columnNumber: 1353
+            columnNumber: 1482
           }, this)) }, void 0, false, {
             fileName: "source.canvas.tsx",
             lineNumber: 55,
-            columnNumber: 1297
+            columnNumber: 1426
           }, this) : null
         ] }, si, true, {
           fileName: "source.canvas.tsx",
