@@ -306,4 +306,17 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
+
+  // Muat filter "Kecualikan Rak Favorit Baihe" untuk rak & peringkat (skrip itu sendiri melewati rak favorit, beranda, dan alat pencari).
+  try {
+    var self = document.currentScript;
+    var src = self && self.src ? self.src : "";
+    if (src && !document.getElementById("xf-loader")) {
+      var lx = document.createElement("script");
+      lx.id = "xf-loader";
+      lx.src = src.replace(/copy-link\.js(?:[?#].*)?$/, "exclude-fav.js");
+      lx.defer = true;
+      (document.head || document.documentElement).appendChild(lx);
+    }
+  } catch (e) { /* jangan ganggu tombol salin */ }
 })();

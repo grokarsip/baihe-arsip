@@ -30,6 +30,8 @@ const CSS = `
 .fb-chips{display:flex;flex-wrap:wrap;gap:7px}
 .fb-chip{border:1px solid var(--toolB);background:var(--chipBg);color:var(--chipInk);font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:7px 12px;cursor:pointer;line-height:1.3;min-height:38px;max-width:100%;display:inline-flex;align-items:center;gap:6px}
 .fb-chip.on{background:#b0446f;border-color:#b0446f;color:#ffffff}
+.fb-chip.nofav.on{background:#5b4a8a;border-color:#5b4a8a;color:#ffffff}
+.fb-dark .fb-chip.nofav.on{background:#7b68b8;border-color:#7b68b8;color:#ffffff}
 .fb-dark .fb-chip.on{background:#c2557f;border-color:#c2557f}
 .fb-chip .tick{font-weight:900}
 .fb-chip .cnt{font-size:11.5px;font-weight:800;border-radius:999px;padding:1px 7px;background:var(--roseBg);color:var(--accent)}
@@ -517,7 +519,7 @@ function LoadedApp() {
   const [sel, setSel] = useState([]);
   const [latar, setLatar] = useState([]);
   const [len, setLen] = useState("bebas");
-  const [favOnly, setFavOnly] = useState(false);
+  const [favMode, setFavMode] = useState("all");
   const [current, setCurrent] = useState([]);
   const [rollNo, setRollNo] = useState(0);
   const [history, setHistory] = useState([]);
@@ -541,7 +543,7 @@ function LoadedApp() {
       alive = false;
     };
   }, []);
-  const scoped = useMemo(() => BOOKS.filter((b) => lenMatch(b, len) && (!favOnly || b.f > 0)), [len, favOnly]);
+  const scoped = useMemo(() => BOOKS.filter((b) => lenMatch(b, len) && (favMode === "only" ? b.f > 0 : favMode === "exclude" ? !(b.f > 0) : true)), [len, favMode]);
   const latarBase = useMemo(() => {
     if (!latar.length) return scoped;
     return scoped.filter((b) => latar.some((id) => b.era.indexOf(id) >= 0));
@@ -566,7 +568,7 @@ function LoadedApp() {
     const ms = MOODS.filter((m) => sel.indexOf(m.id) >= 0);
     return latarBase.filter((b) => ms.some((m) => moodMatch(b, m)));
   }, [latarBase, sel]);
-  const selLabel = (latar.length ? latar.map((id) => (LATARS.find((l) => l.id === id) || LATARS[0]).label).join(" / ") : "Semua Latar") + " \xB7 " + (sel.length ? sel.map((id) => (MOODS.find((m) => m.id === id) || MOODS[0]).label) : ["Semua Mood"]).join(" + ") + (len !== "bebas" ? " \xB7 " + (LENS.find((l) => l.id === len) || LENS[0]).label : "") + (favOnly ? " \xB7 Favorit Baihe Link" : "");
+  const selLabel = (latar.length ? latar.map((id) => (LATARS.find((l) => l.id === id) || LATARS[0]).label).join(" / ") : "Semua Latar") + " \xB7 " + (sel.length ? sel.map((id) => (MOODS.find((m) => m.id === id) || MOODS[0]).label) : ["Semua Mood"]).join(" + ") + (len !== "bebas" ? " \xB7 " + (LENS.find((l) => l.id === len) || LENS[0]).label : "") + (favMode === "only" ? " \xB7 Rak Favorit Baihe" : favMode === "exclude" ? " \xB7 Tanpa Rak Favorit Baihe" : "");
   function toggleMood(id) {
     setNote("");
     if (id === "semua") {
@@ -587,7 +589,7 @@ function LoadedApp() {
     setSel([]);
     setLatar([]);
     setLen("bebas");
-    setFavOnly(false);
+    setFavMode("all");
     setNote("");
   }
   function roll() {
@@ -643,7 +645,7 @@ function LoadedApp() {
             columnNumber: 122
           }, this),
           " untuk mendapat 10 novel Baihe acak yang cocok dari ",
-          favOnly ? "koleksi Favorit Baihe Link" : "seluruh " + fmt(TOTAL) + " novel",
+          favMode === "only" ? "koleksi Rak Favorit Baihe" : favMode === "exclude" ? "novel di luar Rak Favorit Baihe" : "seluruh " + fmt(TOTAL) + " novel",
           ", lengkap dengan sinopsis panjang bahasa Indonesia."
         ] }, void 0, true, {
           fileName: "source.canvas.tsx",
@@ -835,40 +837,13 @@ function LoadedApp() {
           lineNumber: 542,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ jsxDEV("button", { type: "button", className: favOnly ? "fb-switch on" : "fb-switch", role: "switch", "aria-checked": favOnly, onClick: () => {
-          setFavOnly(!favOnly);
-          setNote("");
-        }, children: [
-          /* @__PURE__ */ jsxDEV("span", { className: "txt", children: [
-            /* @__PURE__ */ jsxDEV("b", { children: "Utamakan Favorit Baihe Link" }, void 0, false, {
-              fileName: "source.canvas.tsx",
-              lineNumber: 552,
-              columnNumber: 35
-            }, this),
-            /* @__PURE__ */ jsxDEV("span", { children: favOnly ? "Aktif \xB7 hanya dari " + fmt(FAV_TOTAL) + " novel Favorit Baihe Link" : "Nonaktif \xB7 dari seluruh " + fmt(TOTAL) + " novel" }, void 0, false, {
-              fileName: "source.canvas.tsx",
-              lineNumber: 552,
-              columnNumber: 69
-            }, this)
-          ] }, void 0, true, {
-            fileName: "source.canvas.tsx",
-            lineNumber: 552,
-            columnNumber: 13
-          }, this),
-          /* @__PURE__ */ jsxDEV("span", { className: "fb-track", "aria-hidden": "true", children: /* @__PURE__ */ jsxDEV("span", { className: "fb-knob" }, void 0, false, {
-            fileName: "source.canvas.tsx",
-            lineNumber: 553,
-            columnNumber: 59
-          }, this) }, void 0, false, {
-            fileName: "source.canvas.tsx",
-            lineNumber: 553,
-            columnNumber: 13
-          }, this)
-        ] }, void 0, true, {
-          fileName: "source.canvas.tsx",
-          lineNumber: 551,
-          columnNumber: 11
-        }, this),
+        /* @__PURE__ */ jsxDEV("div", { className: "fb-block", children: [
+          /* @__PURE__ */ jsxDEV("div", { className: "fb-label", children: "Rak Favorit Baihe" }, void 0, false, { fileName: "source.canvas.tsx", lineNumber: 551, columnNumber: 11 }, this),
+          /* @__PURE__ */ jsxDEV("div", { className: "fb-chips", children: [
+            /* @__PURE__ */ jsxDEV("button", { type: "button", "data-favmode": "only", className: favMode === "only" ? "fb-chip on" : "fb-chip", "aria-pressed": favMode === "only", onClick: () => { setFavMode(favMode === "only" ? "all" : "only"); setNote(""); }, children: [favMode === "only" ? "\u2713 " : "\u2605 ", "Hanya Rak Favorit Baihe ", /* @__PURE__ */ jsxDEV("span", { className: "cnt", children: fmt(FAV_TOTAL) }, void 0, false, { fileName: "source.canvas.tsx", lineNumber: 552, columnNumber: 15 }, this)] }, void 0, true, { fileName: "source.canvas.tsx", lineNumber: 552, columnNumber: 13 }, this),
+            /* @__PURE__ */ jsxDEV("button", { type: "button", "data-favmode": "exclude", className: favMode === "exclude" ? "fb-chip nofav on" : "fb-chip nofav", "aria-pressed": favMode === "exclude", onClick: () => { setFavMode(favMode === "exclude" ? "all" : "exclude"); setNote(""); }, children: [favMode === "exclude" ? "\u2713 " : "\u2298 ", "Kecualikan Rak Favorit Baihe ", /* @__PURE__ */ jsxDEV("span", { className: "cnt", children: fmt(TOTAL - FAV_TOTAL) }, void 0, false, { fileName: "source.canvas.tsx", lineNumber: 552, columnNumber: 15 }, this)] }, void 0, true, { fileName: "source.canvas.tsx", lineNumber: 552, columnNumber: 13 }, this)
+          ] }, void 0, true, { fileName: "source.canvas.tsx", lineNumber: 551, columnNumber: 13 }, this)
+        ] }, void 0, true, { fileName: "source.canvas.tsx", lineNumber: 551, columnNumber: 11 }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "fb-rollwrap", children: [
           /* @__PURE__ */ jsxDEV("button", { type: "button", className: spin ? "fb-roll spin" : "fb-roll", onClick: roll, disabled: !pool.length, children: [
             /* @__PURE__ */ jsxDEV("span", { className: "dice", "aria-hidden": "true", children: "\u{1F3B2}" }, void 0, false, {

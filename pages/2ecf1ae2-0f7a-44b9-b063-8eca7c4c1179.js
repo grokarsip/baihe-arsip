@@ -120,6 +120,8 @@ const CSS = `
 
 .fb-chip{border:1px solid var(--toolB);background:var(--chipBg);color:var(--chipInk);font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:7px 12px;cursor:pointer;line-height:1.3;min-height:36px;max-width:100%}
 .fb-chip.on{background:#b0446f;border-color:#b0446f;color:#ffffff}
+.fb-chip.nofav.on{background:#5b4a8a;border-color:#5b4a8a;color:#ffffff}
+.fb-dark .fb-chip.nofav.on{background:#7b68b8;border-color:#7b68b8;color:#ffffff}
 .fb-dark .fb-chip.on{background:#c2557f;border-color:#c2557f}
 .fb-chip .n{font-weight:600;opacity:.75;margin-left:4px;font-size:11.5px}
 .fb-chip.tag{font-size:12.5px;padding:6px 11px}
@@ -369,7 +371,7 @@ function LoadedApp() {
   const [tagQ, setTagQ] = useState("");
   const [showAll, setShowAll] = useState(false);
   const [status, setStatus] = useState(-1);
-  const [favOnly, setFavOnly] = useState(false);
+  const [favMode, setFavMode] = useState("all");
   const [sort, setSort] = useState("tebal");
   const [seed, setSeed] = useState(1);
   const [limit, setLimit] = useState(BATCH);
@@ -430,7 +432,7 @@ function LoadedApp() {
     else setLatar((cur) => cur.indexOf(id) >= 0 ? cur.filter((x) => x !== id) : cur.concat([id]));
     setLimit(BATCH);
   }
-  const active = q.trim() !== "" || minN !== null || maxN !== null || sel.length > 0 || latar.length > 0 || status >= 0 || favOnly || sort !== "tebal";
+  const active = q.trim() !== "" || minN !== null || maxN !== null || sel.length > 0 || latar.length > 0 || status >= 0 || favMode !== "all" || sort !== "tebal";
   function resetAll() {
     setQ("");
     setPreset("all");
@@ -441,7 +443,7 @@ function LoadedApp() {
     setMode("and");
     setTagQ("");
     setStatus(-1);
-    setFavOnly(false);
+    setFavMode("all");
     setSort("tebal");
     setLimit(BATCH);
   }
@@ -456,7 +458,8 @@ function LoadedApp() {
       if (maxN !== null && !(b.len > 0 && b.len <= maxN)) continue;
       if ((minN !== null || maxN !== null) && !b.len) continue;
       if (status >= 0 && b.st !== status) continue;
-      if (favOnly && !b.f) continue;
+      if (favMode === "only" && !b.f) continue;
+      if (favMode === "exclude" && b.f) continue;
       if (latar.length && !latar.some((id) => b.era.indexOf(id) >= 0)) continue;
       if (sel.length) {
         if (mode === "and") {
@@ -486,7 +489,7 @@ function LoadedApp() {
       out.sort((x, y) => rnd(x.i) - rnd(y.i) || x.i - y.i);
     }
     return out;
-  }, [q, minN, maxN, sel, latar, mode, status, favOnly, sort, seed]);
+  }, [q, minN, maxN, sel, latar, mode, status, favMode, sort, seed]);
   const criteria = [];
   if (minN !== null && maxN !== null) criteria.push("Halaman " + fmt(minN) + "\u2013" + fmt(maxN));
   else if (minN !== null) criteria.push("Halaman " + fmt(minN) + "+");
@@ -494,7 +497,8 @@ function LoadedApp() {
   if (latar.length) criteria.push(latar.map((id) => (LATARS.find((l) => l.id === id) || LATARS[0]).label).join(" / "));
   if (sel.length) criteria.push(sel.map((t) => tagLabel(TAGS[t])).join(mode === "and" ? " + " : " / "));
   if (status >= 0) criteria.push(STATUSES[status]);
-  if (favOnly) criteria.push("Hanya Favorit Baihe Link");
+  if (favMode === "only") criteria.push("Hanya Rak Favorit Baihe");
+  if (favMode === "exclude") criteria.push("Tanpa Rak Favorit Baihe");
   if (q.trim()) criteria.push("kata \u201C" + q.trim() + "\u201D");
   const featured = FEATURED.filter((n) => TAG_BY_NAME[n] !== void 0).map((n) => TAG_BY_NAME[n]);
   const tagNQ = norm(tagQ);
@@ -505,6 +509,23 @@ function LoadedApp() {
     return idx.filter((i) => norm(TAGS[i]).indexOf(tagNQ) >= 0 || norm(tagLabel(TAGS[i])).indexOf(tagNQ) >= 0);
   }, [tagNQ]);
   const shownTags = tagNQ ? allTags : featured;
+  function passesBaseNoFav(b) {
+    const kw = q.trim();
+    const isUrl = looksLikeUrl(kw);
+    const key = isUrl ? urlKey(kw) : "";
+    const words = isUrl ? [] : norm(kw).split(" ").filter(Boolean);
+    if (minN !== null && !(b.len >= minN)) return false;
+    if (maxN !== null && !(b.len > 0 && b.len <= maxN)) return false;
+    if ((minN !== null || maxN !== null) && !b.len) return false;
+    if (status >= 0 && b.st !== status) return false;
+    if (isUrl) {
+      const bk = urlKey(b.u);
+      if (!key || !(bk === key || bk.endsWith("/" + key) || b.hay.indexOf(key) >= 0)) return false;
+    } else if (words.length) {
+      if (!words.every((w) => b.hay.indexOf(w) >= 0)) return false;
+    }
+    return true;
+  }
   function passesBase(b) {
     const kw = q.trim();
     const isUrl = looksLikeUrl(kw);
@@ -514,7 +535,8 @@ function LoadedApp() {
     if (maxN !== null && !(b.len > 0 && b.len <= maxN)) return false;
     if ((minN !== null || maxN !== null) && !b.len) return false;
     if (status >= 0 && b.st !== status) return false;
-    if (favOnly && !b.f) return false;
+    if (favMode === "only" && !b.f) return false;
+    if (favMode === "exclude" && b.f) return false;
     if (isUrl) {
       const bk = urlKey(b.u);
       if (!key || !(bk === key || bk.endsWith("/" + key) || b.hay.indexOf(key) >= 0)) return false;
@@ -541,7 +563,7 @@ function LoadedApp() {
       for (const id of b.era) if (c[id] !== void 0) c[id] += 1;
     }
     return c;
-  }, [q, minN, maxN, sel, mode, status, favOnly]);
+  }, [q, minN, maxN, sel, mode, status, favMode]);
   const genreCounts = useMemo(() => {
     const c = {};
     for (const b of BOOKS) {
@@ -550,9 +572,19 @@ function LoadedApp() {
       for (const t of b.tg) c[t] = (c[t] || 0) + 1;
     }
     return c;
-  }, [q, minN, maxN, sel, latar, mode, status, favOnly]);
+  }, [q, minN, maxN, sel, latar, mode, status, favMode]);
   const visible = results.slice(0, limit);
   const favCount = useMemo(() => BOOKS.filter((b) => b.f).length, []);
+  const favPillCounts = useMemo(() => {
+    let all = 0;
+    let only = 0;
+    for (const b of BOOKS) {
+      if (!passesBaseNoFav(b) || !passesGenres(b) || !passesLatar(b)) continue;
+      all += 1;
+      if (b.f) only += 1;
+    }
+    return { all, only, exclude: all - only };
+  }, [q, minN, maxN, sel, latar, mode, status]);
   const presets = [["all", "Semua"], ["1-100", "1\u2013100"], ["100-200", "100\u2013200"], ["200+", "200+"], ["300+", "300+"], ["500+", "500+"]];
   const sorts = [["tebal", "Tertebal"], ["suka", "Terbanyak Disukai"], ["baru", "Terbaru"], ["az", "Judul A\u2013Z"], ["acak", "Acak"]];
   return /* @__PURE__ */ jsxDEV("div", { className: dark ? "fb-root fb-dark" : "fb-root", children: [
@@ -946,24 +978,32 @@ function LoadedApp() {
             columnNumber: 13
           }, this),
           /* @__PURE__ */ jsxDEV("div", { children: [
-            /* @__PURE__ */ jsxDEV("div", { className: "fb-label", children: "Sumber" }, void 0, false, {
+            /* @__PURE__ */ jsxDEV("div", { className: "fb-label", children: "Rak Favorit Baihe" }, void 0, false, {
               fileName: "source.canvas.tsx",
               lineNumber: 583,
               columnNumber: 15
             }, this),
             /* @__PURE__ */ jsxDEV("div", { className: "fb-pills", children: [
-              /* @__PURE__ */ jsxDEV("button", { type: "button", className: !favOnly ? "fb-chip on" : "fb-chip", onClick: () => {
-                setFavOnly(false);
+              /* @__PURE__ */ jsxDEV("button", { type: "button", className: favMode === "all" ? "fb-chip on" : "fb-chip", "aria-pressed": favMode === "all", onClick: () => {
+                setFavMode("all");
                 setLimit(BATCH);
-              }, children: "Semua Koleksi" }, void 0, false, {
+              }, children: ["Semua Koleksi ", /* @__PURE__ */ jsxDEV("span", { className: "cnt", children: fmt(favPillCounts.all) }, void 0, false, { fileName: "source.canvas.tsx", lineNumber: 585, columnNumber: 17 }, this)] }, void 0, true, {
                 fileName: "source.canvas.tsx",
                 lineNumber: 585,
                 columnNumber: 17
               }, this),
-              /* @__PURE__ */ jsxDEV("button", { type: "button", className: favOnly ? "fb-chip on" : "fb-chip", onClick: () => {
-                setFavOnly(true);
+              /* @__PURE__ */ jsxDEV("button", { type: "button", "data-favmode": "only", className: favMode === "only" ? "fb-chip favonly on" : "fb-chip favonly", "aria-pressed": favMode === "only", onClick: () => {
+                setFavMode(favMode === "only" ? "all" : "only");
                 setLimit(BATCH);
-              }, children: "Hanya Favorit Baihe Link" }, void 0, false, {
+              }, children: [favMode === "only" ? "\u2713 " : "\u2605 ", "Hanya Rak Favorit Baihe ", /* @__PURE__ */ jsxDEV("span", { className: "cnt", children: fmt(favPillCounts.only) }, void 0, false, { fileName: "source.canvas.tsx", lineNumber: 586, columnNumber: 17 }, this)] }, void 0, true, {
+                fileName: "source.canvas.tsx",
+                lineNumber: 586,
+                columnNumber: 17
+              }, this),
+              /* @__PURE__ */ jsxDEV("button", { type: "button", "data-favmode": "exclude", className: favMode === "exclude" ? "fb-chip nofav on" : "fb-chip nofav", "aria-pressed": favMode === "exclude", onClick: () => {
+                setFavMode(favMode === "exclude" ? "all" : "exclude");
+                setLimit(BATCH);
+              }, children: [favMode === "exclude" ? "\u2713 " : "\u2298 ", "Kecualikan Rak Favorit Baihe ", /* @__PURE__ */ jsxDEV("span", { className: "cnt", children: fmt(favPillCounts.exclude) }, void 0, false, { fileName: "source.canvas.tsx", lineNumber: 586, columnNumber: 17 }, this)] }, void 0, true, {
                 fileName: "source.canvas.tsx",
                 lineNumber: 586,
                 columnNumber: 17

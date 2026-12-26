@@ -41,6 +41,8 @@ const CSS = `
 .fb-toggles{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .fb-chip{border:1px solid var(--toolB);background:var(--chipBg);color:var(--chipInk);font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:7px 12px;cursor:pointer;line-height:1.3;min-height:36px;max-width:100%}
 .fb-chip.on{background:#b0446f;border-color:#b0446f;color:#ffffff}
+.fb-chip.nofav.on{background:#5b4a8a;border-color:#5b4a8a;color:#ffffff}
+.fb-dark .fb-chip.nofav.on{background:#7b68b8;border-color:#7b68b8;color:#ffffff}
 .fb-dark .fb-chip.on{background:#c2557f;border-color:#c2557f}
 .fb-chip .tick{margin-right:5px;font-weight:900}
 .fb-examples{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
@@ -394,11 +396,12 @@ function tagSim(src, b, boost) {
   const jac = union ? inter / union : 0;
   return 0.6 * cov + 0.4 * jac;
 }
-function rankSimilar(src, hideSame, usePages, boost) {
+function rankSimilar(src, hideSame, usePages, boost, excludeFav) {
   const out = [];
   const srcTags = new Set(src.tg);
   for (const b of BOOKS) {
     if (b.i === src.i) continue;
+    if (excludeFav && b.f) continue;
     if (hideSame && b.a && src.a && b.ai === src.ai) continue;
     const hc = tagSim(src, b, boost);
     const tc = Math.min(1, cosineStr(src.tv, b.tv) / 0.12);
@@ -531,6 +534,7 @@ function LoadedApp() {
   const [refId, setRefId] = useState(null);
   const [msg, setMsg] = useState("");
   const [hideSame, setHideSame] = useState(true);
+  const [excludeFav, setExcludeFav] = useState(false);
   const [usePages, setUsePages] = useState(true);
   const [boost, setBoost] = useState([]);
   const [limit, setLimit] = useState(FIRST);
@@ -609,7 +613,7 @@ function LoadedApp() {
     setShowSug(true);
   }
   const src = refId !== null ? BOOKS[refId] : null;
-  const ranked = useMemo(() => src ? rankSimilar(src, hideSame, usePages, boost) : [], [src, hideSame, usePages, boost, full]);
+  const ranked = useMemo(() => src ? rankSimilar(src, hideSame, usePages, boost, excludeFav) : [], [src, hideSame, usePages, boost, excludeFav, full]);
   const visible = ranked.slice(0, limit);
   const examples = ["Lampu Latar [Terlahir Kembali]", "Biro Siluman Bawah Tanah"].filter((t) => BOOKS.some((b) => b.t === t));
   function toggleBoost(t) {
@@ -843,6 +847,17 @@ function LoadedApp() {
             fileName: "source.canvas.tsx",
             lineNumber: 576,
             columnNumber: 13
+          }, this),
+          /* @__PURE__ */ jsxDEV("button", { type: "button", "data-favmode": "exclude", className: excludeFav ? "fb-chip nofav on" : "fb-chip nofav", "aria-pressed": excludeFav, onClick: () => {
+            setExcludeFav(!excludeFav);
+            setLimit(FIRST);
+          }, children: [
+            excludeFav ? "\u2713 " : "\u2298 ",
+            "Kecualikan Rak Favorit Baihe"
+          ] }, void 0, true, {
+            fileName: "source.canvas.tsx",
+            lineNumber: 577,
+            columnNumber: 13
           }, this)
         ] }, void 0, true, {
           fileName: "source.canvas.tsx",
@@ -1008,6 +1023,7 @@ function LoadedApp() {
             columnNumber: 93
           }, this),
           hideSame ? " \xB7 penulis yang sama disembunyikan" : " \xB7 termasuk penulis yang sama",
+          excludeFav ? " \xB7 tanpa Rak Favorit Baihe" : "",
           usePages ? " \xB7 panjang halaman ikut diperhitungkan" : ""
         ] }, void 0, true, {
           fileName: "source.canvas.tsx",

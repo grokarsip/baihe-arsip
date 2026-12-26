@@ -130,6 +130,8 @@ const CSS = `
 .ps-chip.latar.on{background:#4656a3;border-color:#4656a3;color:#fff}
 .ps-chip.page.on{background:#b8752e;border-color:#b8752e;color:#fff}
 .ps-chip.sort.on{background:#b0446f;border-color:#b0446f;color:#fff}
+.ps-chip.nofav.on{background:#5b4a8a;border-color:#5b4a8a;color:#ffffff}
+.ps-dark .ps-chip.nofav.on{background:#7b68b8;border-color:#7b68b8;color:#ffffff}
 .ps-chip.on .cnt{background:rgba(255,255,255,.22);color:#fff}
 .ps-dark .ps-chip.latar.on{background:#5c6bc0;border-color:#5c6bc0;color:#fff}
 .ps-dark .ps-chip.page.on{background:#c4843a;border-color:#c4843a;color:#fff}
@@ -625,6 +627,7 @@ function LoadedApp() {
   const [latar, setLatar] = useState([]);
   const [preset, setPreset] = useState("all");
   const [preferFav, setPreferFav] = useState(false);
+  const [favMode, setFavMode] = useState("all");
   const [sort, setSort] = useState("relevan");
   const [limit, setLimit] = useState(BATCH);
   const [openSyn, setOpenSyn] = useState({});
@@ -652,23 +655,28 @@ function LoadedApp() {
     if (!latar.length) return true;
     return latar.some((id) => b.era.indexOf(id) >= 0);
   }
+  function passesFav(b) {
+    if (favMode === "only") return !!b.f;
+    if (favMode === "exclude") return !b.f;
+    return true;
+  }
   const hits = useMemo(() => hitsFor(query), [query]);
   const latarCounts = useMemo(() => {
     const c = { semua: 0 };
     for (const l of LATARS) if (l.id !== "semua") c[l.id] = 0;
     for (const h of hits) {
-      if (!passesLen(h.b)) continue;
+      if (!passesLen(h.b) || !passesFav(h.b)) continue;
       c.semua += 1;
       for (const id of h.b.era) if (c[id] !== void 0) c[id] += 1;
     }
     return c;
-  }, [hits, preset]);
+  }, [hits, preset, favMode]);
   const roleCounts = useMemo(() => {
     const c = {};
     const n = ROLES.length;
     const counts = ROLES.map(() => 0);
     for (const b of BOOKS) {
-      if (!passesLen(b) || !passesLatar(b)) continue;
+      if (!passesLen(b) || !passesLatar(b) || !passesFav(b)) continue;
       const m = b.roleMask;
       if (!m) continue;
       for (let k = 0; k < n; k++) if (m & 1 << k) counts[k] += 1;
@@ -677,9 +685,9 @@ function LoadedApp() {
       c[r.id] = counts[k];
     });
     return c;
-  }, [preset, latar]);
+  }, [preset, latar, favMode]);
   const results = useMemo(() => {
-    const out = hits.filter((h) => passesLen(h.b) && passesLatar(h.b));
+    const out = hits.filter((h) => passesLen(h.b) && passesLatar(h.b) && passesFav(h.b));
     const byTitle = (x, y) => x.b.t.localeCompare(y.b.t, "id");
     const favFirst = (x, y) => preferFav ? (y.b.f ? 1 : 0) - (x.b.f ? 1 : 0) : 0;
     const popTie = (x, y) => (y.b.f ? 1 : 0) - (x.b.f ? 1 : 0) || (x.b.f && y.b.f ? x.b.f - y.b.f : 0) || y.b.l - x.b.l;
@@ -688,7 +696,7 @@ function LoadedApp() {
     else if (query.phrase) out.sort((x, y) => favFirst(x, y) || y.score - x.score || popTie(x, y) || byTitle(x, y));
     else out.sort((x, y) => favFirst(x, y) || popTie(x, y) || y.b.len - x.b.len || byTitle(x, y));
     return out;
-  }, [hits, preset, latar, sort, preferFav, query]);
+  }, [hits, preset, latar, sort, preferFav, favMode, query]);
   const visible = results.slice(0, limit);
   const favCount = useMemo(() => BOOKS.filter((b) => b.f).length, []);
   const activeRole = ROLES.find((r) => norm(r.query) === query.phrase) || null;
@@ -707,7 +715,7 @@ function LoadedApp() {
     else setLatar((cur) => cur.indexOf(id) >= 0 ? cur.filter((x) => x !== id) : cur.concat([id]));
     setLimit(BATCH);
   }
-  const active = input.trim() !== "" || latar.length > 0 || preset !== "all" || preferFav || sort !== "relevan" || !expand;
+  const active = input.trim() !== "" || latar.length > 0 || preset !== "all" || preferFav || favMode !== "all" || sort !== "relevan" || !expand;
   function resetAll() {
     setInput("");
     setQ("");
@@ -715,6 +723,7 @@ function LoadedApp() {
     setLatar([]);
     setPreset("all");
     setPreferFav(false);
+    setFavMode("all");
     setSort("relevan");
     setLimit(BATCH);
     setOpenSyn({});
@@ -724,6 +733,8 @@ function LoadedApp() {
   if (latar.length) criteria.push(latar.map((id) => (LATARS.find((l) => l.id === id) || LATARS[0]).label).join(" / "));
   if (preset !== "all") criteria.push("Halaman " + (PRESETS.find((p) => p[0] === preset) || PRESETS[0])[1]);
   if (preferFav) criteria.push("Utamakan Favorit Baihe Link");
+  if (favMode === "only") criteria.push("Hanya Rak Favorit Baihe");
+  if (favMode === "exclude") criteria.push("Tanpa Rak Favorit Baihe");
   const padanan = query.group ? query.terms.filter((t) => t !== query.phrase) : [];
   return /* @__PURE__ */ jsxDEV("div", { className: dark ? "ps-root ps-dark" : "ps-root", children: [
     /* @__PURE__ */ jsxDEV("style", { children: css }, void 0, false, {
@@ -1011,6 +1022,11 @@ function LoadedApp() {
             lineNumber: 724,
             columnNumber: 13
           }, this),
+          /* @__PURE__ */ jsxDEV("div", { className: "ps-label", style: { marginTop: 12 }, children: "Rak Favorit Baihe" }, void 0, false, { fileName: "source.canvas.tsx", lineNumber: 728, columnNumber: 13 }, this),
+          /* @__PURE__ */ jsxDEV("div", { className: "ps-pills", children: [
+            /* @__PURE__ */ jsxDEV("button", { type: "button", "data-favmode": "only", className: favMode === "only" ? "ps-chip on" : "ps-chip", "aria-pressed": favMode === "only", onClick: () => { setFavMode(favMode === "only" ? "all" : "only"); setLimit(BATCH); }, children: [favMode === "only" ? "\u2713 " : "\u2605 ", "Hanya Rak Favorit Baihe"] }, void 0, true, { fileName: "source.canvas.tsx", lineNumber: 728, columnNumber: 15 }, this),
+            /* @__PURE__ */ jsxDEV("button", { type: "button", "data-favmode": "exclude", className: favMode === "exclude" ? "ps-chip nofav on" : "ps-chip nofav", "aria-pressed": favMode === "exclude", onClick: () => { setFavMode(favMode === "exclude" ? "all" : "exclude"); setLimit(BATCH); }, children: [favMode === "exclude" ? "\u2713 " : "\u2298 ", "Kecualikan Rak Favorit Baihe"] }, void 0, true, { fileName: "source.canvas.tsx", lineNumber: 728, columnNumber: 15 }, this)
+          ] }, void 0, true, { fileName: "source.canvas.tsx", lineNumber: 728, columnNumber: 13 }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "ps-synrow", children: [
             /* @__PURE__ */ jsxDEV("button", { type: "button", className: preferFav ? "ps-toggle fav on" : "ps-toggle fav", "aria-pressed": preferFav, onClick: () => {
               setPreferFav(!preferFav);
