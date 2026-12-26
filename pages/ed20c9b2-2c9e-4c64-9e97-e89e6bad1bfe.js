@@ -53,7 +53,7 @@ const CSS = `
 .ap-rank.gold{background:linear-gradient(135deg,#f6c453,#e0a020);color:#ffffff}
 .ap-rank.silver{background:linear-gradient(135deg,#c9d1d9,#9aa5b1);color:#ffffff}
 .ap-rank.bronze{background:linear-gradient(135deg,#e0a37a,#c07a4a);color:#ffffff}
-.ap-avatar{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#ffffff;font-weight:900;font-size:18px;box-shadow:inset 0 -3px 0 rgba(0,0,0,0.12)}
+.ap-avatar{display:none!important;flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#ffffff;font-weight:900;font-size:18px;box-shadow:inset 0 -3px 0 rgba(0,0,0,0.12)}
 .ap-h{flex:1;min-width:0}
 .ap-name{margin:0;font-size:17px;font-weight:800;line-height:1.3;color:var(--title);overflow-wrap:anywhere}
 .ap-alias{margin-top:2px;font-size:12px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
