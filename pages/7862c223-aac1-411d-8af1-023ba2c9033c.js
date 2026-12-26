@@ -3,7 +3,7 @@ globalThis.__cursorCanvasSourceAnchors={"sourceFile":"source.canvas.tsx"};
 
 const HOME = "../index.html";
 const STORE = "https://cursor.com/canvas/store-8f621708-3bdf-4d5a-a1c4-51efd799d34a/";
-const BATCH = 60;
+const BATCH = 20;
 const COVERS = ["#c2557f", "#7c6bd6", "#0f8a7a", "#d4762a", "#4f6fd8", "#b0446f", "#2f8f5b", "#a8558f"];
 const GROUPS = [
   { triggers: ["pengrajin giok", "giok", "batu giok", "ukir giok"], terms: ["pengrajin giok", "batu giok", "giok", "ukir giok", "ukiran giok", "mengukir giok", "pengukir giok", "pengukir", "perhiasan giok", "judi batu"], core: ["pengrajin giok", "batu giok", "ukir giok", "ukiran giok", "mengukir giok", "pengukir giok", "pengukir", "perhiasan giok", "judi batu"] },
@@ -299,7 +299,8 @@ function prepare(d, synData) {
       metaN: "",
       syn: "",
       synN: "",
-      synL: ""
+      synL: "",
+      roleMask: 0
     });
   });
   for (const sid of Object.keys(byId)) {
@@ -329,9 +330,12 @@ function prepare(d, synData) {
       metaN: "",
       syn: "",
       synN: "",
-      synL: ""
+      synL: "",
+      roleMask: 0
     }));
   }
+  HIT_CACHE.clear();
+  computeRoleMasks();
 }
 function buildQuery(raw, expand) {
   const phrase = norm(raw);
@@ -400,7 +404,7 @@ function evalBook(b, q) {
       }
     }
     if (q.phrase.indexOf("giok") >= 0 && !craft) {
-      const near = /(pengukir|pengrajin|perajin)( \w+){0,2} giok|giok[^.]{0,30}(pengukir|pengrajin|perajin)|profesi( \w+){0,3} (ukir|mengukir)|pekerjaan( \w+){0,3} (ukir|mengukir)/;
+      const near = NEAR_GIOK;
       if (near.test(b.synN) || near.test(b.titleN)) {
         score += 380;
         craft = true;
@@ -443,6 +447,31 @@ function evalBook(b, q) {
   }
   return { b, score, terms: matched, synPos, where };
 }
+const NEAR_GIOK = /(pengukir|pengrajin|perajin)( \w+){0,2} giok|giok[^.]{0,30}(pengukir|pengrajin|perajin)|profesi( \w+){0,3} (ukir|mengukir)|pekerjaan( \w+){0,3} (ukir|mengukir)/;
+function computeRoleMasks() {
+  const qs = ROLES.map((r) => buildQuery(r.query, true));
+  for (const b of BOOKS) {
+    let m = 0;
+    for (let k = 0; k < qs.length; k++) {
+      if (evalBook(b, qs[k])) m |= 1 << k;
+    }
+    b.roleMask = m;
+  }
+}
+const HIT_CACHE = /* @__PURE__ */ new Map();
+function hitsFor(query) {
+  const key = (query.expand ? "1|" : "0|") + query.phrase;
+  const cached = HIT_CACHE.get(key);
+  if (cached) return cached;
+  const out = [];
+  for (const b of BOOKS) {
+    const h = evalBook(b, query);
+    if (h) out.push(h);
+  }
+  if (HIT_CACHE.size > 60) HIT_CACHE.clear();
+  HIT_CACHE.set(key, out);
+  return out;
+}
 function useThemeCss() {
   const theme = useGrokTheme();
   const css = CSS.replace(/BG/g, theme.bg.base).replace(/INK/g, theme.text.primary).replace(/CARD/g, theme.bg.elevated).replace(/SUBTLE/g, theme.bg.subtle).replace(/SUB\b/g, theme.text.secondary).replace(/BORDER/g, theme.border.default);
@@ -476,7 +505,7 @@ function highlight(text, terms) {
     if (s[0] > cur) out.push(text.slice(cur, s[0]));
     out.push(/* @__PURE__ */ jsxDEV("mark", { className: "ps-mark", children: text.slice(s[0], s[1]) }, k, false, {
       fileName: "source.canvas.tsx",
-      lineNumber: 429,
+      lineNumber: 462,
       columnNumber: 14
     }, this));
     cur = s[1];
@@ -532,7 +561,7 @@ function SearchBox(props) {
   return /* @__PURE__ */ jsxDEV("div", { className: "ps-searchbox", children: [
     /* @__PURE__ */ jsxDEV("span", { className: "ps-ico", "aria-hidden": "true", children: "\u2315" }, void 0, false, {
       fileName: "source.canvas.tsx",
-      lineNumber: 477,
+      lineNumber: 510,
       columnNumber: 7
     }, this),
     /* @__PURE__ */ jsxDEV(
@@ -560,7 +589,7 @@ function SearchBox(props) {
       false,
       {
         fileName: "source.canvas.tsx",
-        lineNumber: 478,
+        lineNumber: 511,
         columnNumber: 7
       },
       this
@@ -570,12 +599,12 @@ function SearchBox(props) {
       if (ref.current) ref.current.focus();
     }, children: "\xD7" }, void 0, false, {
       fileName: "source.canvas.tsx",
-      lineNumber: 493,
+      lineNumber: 526,
       columnNumber: 9
     }, this) : null
   ] }, void 0, true, {
     fileName: "source.canvas.tsx",
-    lineNumber: 476,
+    lineNumber: 509,
     columnNumber: 5
   }, this);
 }
@@ -616,14 +645,7 @@ function LoadedApp() {
     if (!latar.length) return true;
     return latar.some((id) => b.era.indexOf(id) >= 0);
   }
-  const hits = useMemo(() => {
-    const out = [];
-    for (const b of BOOKS) {
-      const h = evalBook(b, query);
-      if (h) out.push(h);
-    }
-    return out;
-  }, [query]);
+  const hits = useMemo(() => hitsFor(query), [query]);
   const latarCounts = useMemo(() => {
     const c = { semua: 0 };
     for (const l of LATARS) if (l.id !== "semua") c[l.id] = 0;
@@ -636,15 +658,17 @@ function LoadedApp() {
   }, [hits, preset]);
   const roleCounts = useMemo(() => {
     const c = {};
-    for (const r of ROLES) {
-      const rq = buildQuery(r.query, true);
-      let n = 0;
-      for (const b of BOOKS) {
-        if (!passesLen(b) || !passesLatar(b)) continue;
-        if (evalBook(b, rq)) n += 1;
-      }
-      c[r.id] = n;
+    const n = ROLES.length;
+    const counts = ROLES.map(() => 0);
+    for (const b of BOOKS) {
+      if (!passesLen(b) || !passesLatar(b)) continue;
+      const m = b.roleMask;
+      if (!m) continue;
+      for (let k = 0; k < n; k++) if (m & 1 << k) counts[k] += 1;
     }
+    ROLES.forEach((r, k) => {
+      c[r.id] = counts[k];
+    });
     return c;
   }, [preset, latar]);
   const results = useMemo(() => {
@@ -697,19 +721,19 @@ function LoadedApp() {
   return /* @__PURE__ */ jsxDEV("div", { className: dark ? "ps-root ps-dark" : "ps-root", children: [
     /* @__PURE__ */ jsxDEV("style", { children: css }, void 0, false, {
       fileName: "source.canvas.tsx",
-      lineNumber: 616,
+      lineNumber: 642,
       columnNumber: 7
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "ps-wrap", children: [
       /* @__PURE__ */ jsxDEV("header", { className: "ps-hero", children: [
         /* @__PURE__ */ jsxDEV("div", { className: "ps-kicker", children: "Koleksi Baihe \xB7 Alat Pencari" }, void 0, false, {
           fileName: "source.canvas.tsx",
-          lineNumber: 619,
+          lineNumber: 645,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ jsxDEV("h1", { className: "ps-title", children: "Pencari Profesi & Isi Sinopsis" }, void 0, false, {
           fileName: "source.canvas.tsx",
-          lineNumber: 620,
+          lineNumber: 646,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ jsxDEV("p", { className: "ps-sub", children: [
@@ -718,71 +742,71 @@ function LoadedApp() {
           " sinopsis bahasa Indonesia (plus judul, penulis, dan tag) langsung ditelusuri. Cuplikan sinopsis yang cocok ditampilkan dengan sorotan."
         ] }, void 0, true, {
           fileName: "source.canvas.tsx",
-          lineNumber: 621,
+          lineNumber: 647,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "ps-stats", children: [
           /* @__PURE__ */ jsxDEV("div", { className: "ps-stat", children: [
             /* @__PURE__ */ jsxDEV("b", { children: fmt(SYN_TOTAL) }, void 0, false, {
               fileName: "source.canvas.tsx",
-              lineNumber: 623,
+              lineNumber: 649,
               columnNumber: 38
             }, this),
             /* @__PURE__ */ jsxDEV("span", { children: "sinopsis bahasa Indonesia" }, void 0, false, {
               fileName: "source.canvas.tsx",
-              lineNumber: 623,
+              lineNumber: 649,
               columnNumber: 61
             }, this)
           ] }, void 0, true, {
             fileName: "source.canvas.tsx",
-            lineNumber: 623,
+            lineNumber: 649,
             columnNumber: 13
           }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "ps-stat", children: [
             /* @__PURE__ */ jsxDEV("b", { children: fmt(BOOKS.length) }, void 0, false, {
               fileName: "source.canvas.tsx",
-              lineNumber: 624,
+              lineNumber: 650,
               columnNumber: 38
             }, this),
             /* @__PURE__ */ jsxDEV("span", { children: "novel ditelusuri" }, void 0, false, {
               fileName: "source.canvas.tsx",
-              lineNumber: 624,
+              lineNumber: 650,
               columnNumber: 64
             }, this)
           ] }, void 0, true, {
             fileName: "source.canvas.tsx",
-            lineNumber: 624,
+            lineNumber: 650,
             columnNumber: 13
           }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "ps-stat", children: [
             /* @__PURE__ */ jsxDEV("b", { children: fmt(favCount) }, void 0, false, {
               fileName: "source.canvas.tsx",
-              lineNumber: 625,
+              lineNumber: 651,
               columnNumber: 38
             }, this),
             /* @__PURE__ */ jsxDEV("span", { children: "di Favorit Baihe Link" }, void 0, false, {
               fileName: "source.canvas.tsx",
-              lineNumber: 625,
+              lineNumber: 651,
               columnNumber: 60
             }, this)
           ] }, void 0, true, {
             fileName: "source.canvas.tsx",
-            lineNumber: 625,
+            lineNumber: 651,
             columnNumber: 13
           }, this)
         ] }, void 0, true, {
           fileName: "source.canvas.tsx",
-          lineNumber: 622,
+          lineNumber: 648,
           columnNumber: 11
         }, this)
       ] }, void 0, true, {
         fileName: "source.canvas.tsx",
-        lineNumber: 618,
+        lineNumber: 644,
         columnNumber: 9
       }, this),
       /* @__PURE__ */ jsxDEV("a", { className: "ps-back", href: HOME, target: "_top", children: "\u2039 Kembali ke Beranda Koleksi Baihe" }, void 0, false, {
         fileName: "source.canvas.tsx",
-        lineNumber: 628,
+        lineNumber: 654,
         columnNumber: 9
       }, this),
       /* @__PURE__ */ jsxDEV("div", { className: "ps-panel", children: [
@@ -791,17 +815,17 @@ function LoadedApp() {
             "Cari profesi, peran, atau isi sinopsis",
             /* @__PURE__ */ jsxDEV("button", { type: "button", className: "ps-reset", onClick: resetAll, children: "Reset" }, void 0, false, {
               fileName: "source.canvas.tsx",
-              lineNumber: 633,
+              lineNumber: 659,
               columnNumber: 15
             }, this)
           ] }, void 0, true, {
             fileName: "source.canvas.tsx",
-            lineNumber: 632,
+            lineNumber: 658,
             columnNumber: 13
           }, this),
           /* @__PURE__ */ jsxDEV(SearchBox, { value: input, onChange: (v) => setInput(v) }, void 0, false, {
             fileName: "source.canvas.tsx",
-            lineNumber: 635,
+            lineNumber: 661,
             columnNumber: 13
           }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "ps-synrow", children: /* @__PURE__ */ jsxDEV("button", { type: "button", className: expand ? "ps-toggle on" : "ps-toggle", "aria-pressed": expand, onClick: () => {
@@ -810,24 +834,24 @@ function LoadedApp() {
           }, children: [
             /* @__PURE__ */ jsxDEV("span", { className: "sw", "aria-hidden": "true" }, void 0, false, {
               fileName: "source.canvas.tsx",
-              lineNumber: 638,
+              lineNumber: 664,
               columnNumber: 17
             }, this),
             "Perluas padanan kata otomatis"
           ] }, void 0, true, {
             fileName: "source.canvas.tsx",
-            lineNumber: 637,
+            lineNumber: 663,
             columnNumber: 15
           }, this) }, void 0, false, {
             fileName: "source.canvas.tsx",
-            lineNumber: 636,
+            lineNumber: 662,
             columnNumber: 13
           }, this),
           query.phrase && expand && query.group ? /* @__PURE__ */ jsxDEV("p", { className: "ps-padanan", children: [
             "Padanan yang ikut dicari untuk ",
             /* @__PURE__ */ jsxDEV("b", { children: q.trim() }, void 0, false, {
               fileName: "source.canvas.tsx",
-              lineNumber: 642,
+              lineNumber: 668,
               columnNumber: 72
             }, this),
             ": ",
@@ -835,7 +859,7 @@ function LoadedApp() {
             "."
           ] }, void 0, true, {
             fileName: "source.canvas.tsx",
-            lineNumber: 642,
+            lineNumber: 668,
             columnNumber: 15
           }, this) : query.phrase && !expand ? /* @__PURE__ */ jsxDEV("p", { className: "ps-padanan", children: [
             "Mode frasa persis: hanya novel yang memuat kata \u201C",
@@ -843,16 +867,16 @@ function LoadedApp() {
             "\u201D apa adanya."
           ] }, void 0, true, {
             fileName: "source.canvas.tsx",
-            lineNumber: 644,
+            lineNumber: 670,
             columnNumber: 15
           }, this) : /* @__PURE__ */ jsxDEV("p", { className: "ps-padanan", children: "Tips: padanan kata otomatis ikut mencari istilah serupa, misalnya \u201Cguru\u201D juga menemukan dosen, pengajar, dan profesor. Matikan bila ingin mencari frasa persis." }, void 0, false, {
             fileName: "source.canvas.tsx",
-            lineNumber: 646,
+            lineNumber: 672,
             columnNumber: 15
           }, this)
         ] }, void 0, true, {
           fileName: "source.canvas.tsx",
-          lineNumber: 631,
+          lineNumber: 657,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "ps-block", children: [
@@ -860,12 +884,12 @@ function LoadedApp() {
             "Profesi & Peran Tokoh Utama ",
             /* @__PURE__ */ jsxDEV("small", { children: "ketuk untuk mencari" }, void 0, false, {
               fileName: "source.canvas.tsx",
-              lineNumber: 651,
+              lineNumber: 677,
               columnNumber: 71
             }, this)
           ] }, void 0, true, {
             fileName: "source.canvas.tsx",
-            lineNumber: 651,
+            lineNumber: 677,
             columnNumber: 13
           }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "ps-pills", children: ROLES.map((r) => {
@@ -873,28 +897,28 @@ function LoadedApp() {
             return /* @__PURE__ */ jsxDEV("button", { type: "button", className: on ? "ps-chip role on" : "ps-chip role", "aria-pressed": on, "data-role": r.id, onClick: () => pickRole(r), children: [
               /* @__PURE__ */ jsxDEV("span", { className: "emo", "aria-hidden": "true", children: r.emo }, void 0, false, {
                 fileName: "source.canvas.tsx",
-                lineNumber: 657,
+                lineNumber: 683,
                 columnNumber: 21
               }, this),
               r.label,
               /* @__PURE__ */ jsxDEV("span", { className: "cnt", children: fmt(roleCounts[r.id] || 0) }, void 0, false, {
                 fileName: "source.canvas.tsx",
-                lineNumber: 657,
+                lineNumber: 683,
                 columnNumber: 85
               }, this)
             ] }, r.id, true, {
               fileName: "source.canvas.tsx",
-              lineNumber: 656,
+              lineNumber: 682,
               columnNumber: 19
             }, this);
           }) }, void 0, false, {
             fileName: "source.canvas.tsx",
-            lineNumber: 652,
+            lineNumber: 678,
             columnNumber: 13
           }, this)
         ] }, void 0, true, {
           fileName: "source.canvas.tsx",
-          lineNumber: 650,
+          lineNumber: 676,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "ps-block", children: [
@@ -902,12 +926,12 @@ function LoadedApp() {
             "Latar / Era ",
             /* @__PURE__ */ jsxDEV("small", { children: "boleh pilih lebih dari satu" }, void 0, false, {
               fileName: "source.canvas.tsx",
-              lineNumber: 665,
+              lineNumber: 691,
               columnNumber: 51
             }, this)
           ] }, void 0, true, {
             fileName: "source.canvas.tsx",
-            lineNumber: 665,
+            lineNumber: 691,
             columnNumber: 13
           }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "ps-pills", children: LATARS.map((l) => {
@@ -915,34 +939,34 @@ function LoadedApp() {
             return /* @__PURE__ */ jsxDEV("button", { type: "button", className: on ? "ps-chip latar on" : "ps-chip latar", "aria-pressed": on, "data-latar": l.id, onClick: () => toggleLatar(l.id), children: [
               /* @__PURE__ */ jsxDEV("span", { className: "emo", "aria-hidden": "true", children: l.emo }, void 0, false, {
                 fileName: "source.canvas.tsx",
-                lineNumber: 671,
+                lineNumber: 697,
                 columnNumber: 21
               }, this),
               l.label,
               /* @__PURE__ */ jsxDEV("span", { className: "cnt", children: fmt(latarCounts[l.id] || 0) }, void 0, false, {
                 fileName: "source.canvas.tsx",
-                lineNumber: 671,
+                lineNumber: 697,
                 columnNumber: 85
               }, this)
             ] }, l.id, true, {
               fileName: "source.canvas.tsx",
-              lineNumber: 670,
+              lineNumber: 696,
               columnNumber: 19
             }, this);
           }) }, void 0, false, {
             fileName: "source.canvas.tsx",
-            lineNumber: 666,
+            lineNumber: 692,
             columnNumber: 13
           }, this)
         ] }, void 0, true, {
           fileName: "source.canvas.tsx",
-          lineNumber: 664,
+          lineNumber: 690,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "ps-block", children: [
           /* @__PURE__ */ jsxDEV("div", { className: "ps-label", children: "Panjang Halaman" }, void 0, false, {
             fileName: "source.canvas.tsx",
-            lineNumber: 679,
+            lineNumber: 705,
             columnNumber: 13
           }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "ps-pills", children: PRESETS.map(([k, label]) => /* @__PURE__ */ jsxDEV("button", { type: "button", className: preset === k ? "ps-chip page on" : "ps-chip page", onClick: () => {
@@ -950,22 +974,22 @@ function LoadedApp() {
             setLimit(BATCH);
           }, children: label }, k, false, {
             fileName: "source.canvas.tsx",
-            lineNumber: 682,
+            lineNumber: 708,
             columnNumber: 17
           }, this)) }, void 0, false, {
             fileName: "source.canvas.tsx",
-            lineNumber: 680,
+            lineNumber: 706,
             columnNumber: 13
           }, this)
         ] }, void 0, true, {
           fileName: "source.canvas.tsx",
-          lineNumber: 678,
+          lineNumber: 704,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "ps-block", children: [
           /* @__PURE__ */ jsxDEV("div", { className: "ps-label", children: "Urutkan" }, void 0, false, {
             fileName: "source.canvas.tsx",
-            lineNumber: 688,
+            lineNumber: 714,
             columnNumber: 13
           }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "ps-pills", children: SORTS.map(([k, label]) => /* @__PURE__ */ jsxDEV("button", { type: "button", className: sort === k ? "ps-chip sort on" : "ps-chip sort", onClick: () => {
@@ -973,11 +997,11 @@ function LoadedApp() {
             setLimit(BATCH);
           }, children: label }, k, false, {
             fileName: "source.canvas.tsx",
-            lineNumber: 691,
+            lineNumber: 717,
             columnNumber: 17
           }, this)) }, void 0, false, {
             fileName: "source.canvas.tsx",
-            lineNumber: 689,
+            lineNumber: 715,
             columnNumber: 13
           }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "ps-synrow", children: [
@@ -987,33 +1011,33 @@ function LoadedApp() {
             }, children: [
               /* @__PURE__ */ jsxDEV("span", { className: "sw", "aria-hidden": "true" }, void 0, false, {
                 fileName: "source.canvas.tsx",
-                lineNumber: 696,
+                lineNumber: 722,
                 columnNumber: 17
               }, this),
               "Utamakan Favorit Baihe Link"
             ] }, void 0, true, {
               fileName: "source.canvas.tsx",
-              lineNumber: 695,
+              lineNumber: 721,
               columnNumber: 15
             }, this),
             active ? /* @__PURE__ */ jsxDEV("button", { type: "button", className: "ps-reset", onClick: resetAll, children: "Reset semua" }, void 0, false, {
               fileName: "source.canvas.tsx",
-              lineNumber: 698,
+              lineNumber: 724,
               columnNumber: 25
             }, this) : null
           ] }, void 0, true, {
             fileName: "source.canvas.tsx",
-            lineNumber: 694,
+            lineNumber: 720,
             columnNumber: 13
           }, this)
         ] }, void 0, true, {
           fileName: "source.canvas.tsx",
-          lineNumber: 687,
+          lineNumber: 713,
           columnNumber: 11
         }, this)
       ] }, void 0, true, {
         fileName: "source.canvas.tsx",
-        lineNumber: 630,
+        lineNumber: 656,
         columnNumber: 9
       }, this),
       /* @__PURE__ */ jsxDEV("div", { className: "ps-summary", "aria-live": "polite", children: [
@@ -1024,7 +1048,7 @@ function LoadedApp() {
             " novel"
           ] }, void 0, true, {
             fileName: "source.canvas.tsx",
-            lineNumber: 704,
+            lineNumber: 730,
             columnNumber: 39
           }, this),
           " ",
@@ -1034,12 +1058,12 @@ function LoadedApp() {
             ")"
           ] }, void 0, true, {
             fileName: "source.canvas.tsx",
-            lineNumber: 704,
+            lineNumber: 730,
             columnNumber: 74
           }, this)
         ] }, void 0, true, {
           fileName: "source.canvas.tsx",
-          lineNumber: 704,
+          lineNumber: 730,
           columnNumber: 27
         }, this) : /* @__PURE__ */ jsxDEV(Fragment, { children: [
           /* @__PURE__ */ jsxDEV("b", { children: [
@@ -1047,7 +1071,7 @@ function LoadedApp() {
             " novel"
           ] }, void 0, true, {
             fileName: "source.canvas.tsx",
-            lineNumber: 704,
+            lineNumber: 730,
             columnNumber: 152
           }, this),
           " ",
@@ -1056,12 +1080,12 @@ function LoadedApp() {
             " \xB7 ketik profesi atau peran untuk mulai mencari"
           ] }, void 0, true, {
             fileName: "source.canvas.tsx",
-            lineNumber: 704,
+            lineNumber: 730,
             columnNumber: 187
           }, this)
         ] }, void 0, true, {
           fileName: "source.canvas.tsx",
-          lineNumber: 704,
+          lineNumber: 730,
           columnNumber: 150
         }, this),
         results.length > visible.length ? /* @__PURE__ */ jsxDEV("span", { className: "crit", children: [
@@ -1069,53 +1093,55 @@ function LoadedApp() {
           fmt(visible.length)
         ] }, void 0, true, {
           fileName: "source.canvas.tsx",
-          lineNumber: 705,
+          lineNumber: 731,
           columnNumber: 46
         }, this) : null
       ] }, void 0, true, {
         fileName: "source.canvas.tsx",
-        lineNumber: 703,
+        lineNumber: 729,
         columnNumber: 9
       }, this),
       results.length ? /* @__PURE__ */ jsxDEV("div", { className: "ps-grid", children: visible.map((h) => /* @__PURE__ */ jsxDEV(NovelCard, { h, q: query, open: !!openSyn[h.b.i], toggle: () => setOpenSyn(Object.assign({}, openSyn, { [h.b.i]: !openSyn[h.b.i] })) }, h.b.i, false, {
         fileName: "source.canvas.tsx",
-        lineNumber: 711,
+        lineNumber: 737,
         columnNumber: 15
       }, this)) }, void 0, false, {
         fileName: "source.canvas.tsx",
-        lineNumber: 709,
+        lineNumber: 735,
         columnNumber: 11
       }, this) : /* @__PURE__ */ jsxDEV("div", { className: "ps-empty", children: "Tidak ada novel yang cocok dengan pencarian ini. Coba kata lain, aktifkan \u201CPerluas padanan kata otomatis\u201D, kurangi filter, atau tekan \u201CReset\u201D." }, void 0, false, {
         fileName: "source.canvas.tsx",
-        lineNumber: 715,
+        lineNumber: 741,
         columnNumber: 11
       }, this),
       results.length > visible.length ? /* @__PURE__ */ jsxDEV("div", { className: "ps-more", children: /* @__PURE__ */ jsxDEV("button", { type: "button", className: "ps-morebtn", onClick: () => setLimit(limit + BATCH), children: [
-        "Muat lebih banyak (tersisa ",
+        "Muat ",
+        Math.min(BATCH, results.length - visible.length),
+        " novel lagi (tersisa ",
         fmt(results.length - visible.length),
         " novel)"
       ] }, void 0, true, {
         fileName: "source.canvas.tsx",
-        lineNumber: 718,
+        lineNumber: 744,
         columnNumber: 36
       }, this) }, void 0, false, {
         fileName: "source.canvas.tsx",
-        lineNumber: 718,
+        lineNumber: 744,
         columnNumber: 11
       }, this) : null,
       /* @__PURE__ */ jsxDEV("div", { className: "ps-foot", children: "Koleksi Baihe \xB7 Pencari Profesi & Isi Sinopsis" }, void 0, false, {
         fileName: "source.canvas.tsx",
-        lineNumber: 720,
+        lineNumber: 746,
         columnNumber: 9
       }, this)
     ] }, void 0, true, {
       fileName: "source.canvas.tsx",
-      lineNumber: 617,
+      lineNumber: 643,
       columnNumber: 7
     }, this)
   ] }, void 0, true, {
     fileName: "source.canvas.tsx",
-    lineNumber: 615,
+    lineNumber: 641,
     columnNumber: 5
   }, this);
 }
@@ -1135,61 +1161,61 @@ function NovelCard(props) {
     /* @__PURE__ */ jsxDEV("div", { className: "ps-top", children: [
       /* @__PURE__ */ jsxDEV("span", { className: "ps-book", style: { background: color }, "aria-hidden": "true", children: initial(b.t) }, void 0, false, {
         fileName: "source.canvas.tsx",
-        lineNumber: 741,
+        lineNumber: 767,
         columnNumber: 9
       }, this),
       /* @__PURE__ */ jsxDEV("div", { className: "ps-h", children: [
         /* @__PURE__ */ jsxDEV("h3", { className: "ps-t", children: q.phrase ? highlight(b.t, terms) : b.t }, void 0, false, {
           fileName: "source.canvas.tsx",
-          lineNumber: 743,
+          lineNumber: 769,
           columnNumber: 11
         }, this),
         b.o ? /* @__PURE__ */ jsxDEV("div", { className: "ps-o", children: b.o }, void 0, false, {
           fileName: "source.canvas.tsx",
-          lineNumber: 744,
+          lineNumber: 770,
           columnNumber: 18
         }, this) : null
       ] }, void 0, true, {
         fileName: "source.canvas.tsx",
-        lineNumber: 742,
+        lineNumber: 768,
         columnNumber: 9
       }, this),
       /* @__PURE__ */ jsxDEV("span", { className: b.p || b.c ? "ps-pages" : "ps-pages none", children: pageLabel }, void 0, false, {
         fileName: "source.canvas.tsx",
-        lineNumber: 746,
+        lineNumber: 772,
         columnNumber: 9
       }, this)
     ] }, void 0, true, {
       fileName: "source.canvas.tsx",
-      lineNumber: 740,
+      lineNumber: 766,
       columnNumber: 7
     }, this),
     b.a ? /* @__PURE__ */ jsxDEV("div", { className: "ps-a", children: [
       "Penulis: ",
       /* @__PURE__ */ jsxDEV("b", { children: q.phrase ? highlight(b.a, terms) : b.a }, void 0, false, {
         fileName: "source.canvas.tsx",
-        lineNumber: 748,
+        lineNumber: 774,
         columnNumber: 45
       }, this)
     ] }, void 0, true, {
       fileName: "source.canvas.tsx",
-      lineNumber: 748,
+      lineNumber: 774,
       columnNumber: 14
     }, this) : null,
     /* @__PURE__ */ jsxDEV("div", { className: "ps-badges", children: [
       b.u ? /* @__PURE__ */ jsxDEV("span", { className: "ps-b ps-b-done", children: STATUSES[b.st] || "Tamat" }, void 0, false, {
         fileName: "source.canvas.tsx",
-        lineNumber: 750,
+        lineNumber: 776,
         columnNumber: 16
       }, this) : null,
       b.g ? /* @__PURE__ */ jsxDEV("span", { className: "ps-b ps-b-genre", children: b.g }, void 0, false, {
         fileName: "source.canvas.tsx",
-        lineNumber: 751,
+        lineNumber: 777,
         columnNumber: 16
       }, this) : null,
       eraLabels.map((e) => /* @__PURE__ */ jsxDEV("span", { className: "ps-b ps-b-era", children: e }, e, false, {
         fileName: "source.canvas.tsx",
-        lineNumber: 752,
+        lineNumber: 778,
         columnNumber: 31
       }, this)),
       b.f ? /* @__PURE__ */ jsxDEV("span", { className: "ps-b ps-b-fav", children: [
@@ -1197,7 +1223,7 @@ function NovelCard(props) {
         fmt(b.f)
       ] }, void 0, true, {
         fileName: "source.canvas.tsx",
-        lineNumber: 753,
+        lineNumber: 779,
         columnNumber: 16
       }, this) : null,
       b.l ? /* @__PURE__ */ jsxDEV("span", { className: "ps-b ps-b-like", children: [
@@ -1205,7 +1231,7 @@ function NovelCard(props) {
         " suka"
       ] }, void 0, true, {
         fileName: "source.canvas.tsx",
-        lineNumber: 754,
+        lineNumber: 780,
         columnNumber: 16
       }, this) : null,
       q.phrase && whereLabel ? /* @__PURE__ */ jsxDEV("span", { className: "ps-b ps-b-hit", children: [
@@ -1213,12 +1239,12 @@ function NovelCard(props) {
         extraTerms.length && h.where !== "judul" ? "" : ""
       ] }, void 0, true, {
         fileName: "source.canvas.tsx",
-        lineNumber: 755,
+        lineNumber: 781,
         columnNumber: 35
       }, this) : null
     ] }, void 0, true, {
       fileName: "source.canvas.tsx",
-      lineNumber: 749,
+      lineNumber: 775,
       columnNumber: 7
     }, this),
     shelves.length ? /* @__PURE__ */ jsxDEV("div", { className: "ps-shelves", children: shelves.map((s) => /* @__PURE__ */ jsxDEV("a", { className: "ps-shelf", href: STORE + (SHELVES[s[0]] ? SHELVES[s[0]][0] : ""), target: "_top", children: [
@@ -1227,18 +1253,18 @@ function NovelCard(props) {
       "\xA0\u2192"
     ] }, s[0], true, {
       fileName: "source.canvas.tsx",
-      lineNumber: 760,
+      lineNumber: 786,
       columnNumber: 13
     }, this)) }, void 0, false, {
       fileName: "source.canvas.tsx",
-      lineNumber: 758,
+      lineNumber: 784,
       columnNumber: 9
     }, this) : null,
     syn ? /* @__PURE__ */ jsxDEV("div", { children: [
       (snip || !q.phrase) && !props.open ? /* @__PURE__ */ jsxDEV("div", { children: [
         /* @__PURE__ */ jsxDEV("div", { className: "ps-synlbl", children: q.phrase && firstHitInOriginal(b, terms) >= 0 ? "Cuplikan sinopsis yang cocok" : "Awal sinopsis" }, void 0, false, {
           fileName: "source.canvas.tsx",
-          lineNumber: 768,
+          lineNumber: 794,
           columnNumber: 15
         }, this),
         /* @__PURE__ */ jsxDEV("p", { className: "ps-snip", children: (() => {
@@ -1250,61 +1276,61 @@ function NovelCard(props) {
             s.tail ? " \u2026" : ""
           ] }, void 0, true, {
             fileName: "source.canvas.tsx",
-            lineNumber: 769,
+            lineNumber: 795,
             columnNumber: 112
           }, this);
         })() }, void 0, false, {
           fileName: "source.canvas.tsx",
-          lineNumber: 769,
+          lineNumber: 795,
           columnNumber: 15
         }, this)
       ] }, void 0, true, {
         fileName: "source.canvas.tsx",
-        lineNumber: 767,
+        lineNumber: 793,
         columnNumber: 13
       }, this) : /* @__PURE__ */ jsxDEV("div", { children: [
         /* @__PURE__ */ jsxDEV("div", { className: "ps-synlbl", children: "Sinopsis lengkap" }, void 0, false, {
           fileName: "source.canvas.tsx",
-          lineNumber: 773,
+          lineNumber: 799,
           columnNumber: 15
         }, this),
         /* @__PURE__ */ jsxDEV("p", { className: "ps-syn", children: q.phrase ? highlight(syn, terms) : syn }, void 0, false, {
           fileName: "source.canvas.tsx",
-          lineNumber: 774,
+          lineNumber: 800,
           columnNumber: 15
         }, this)
       ] }, void 0, true, {
         fileName: "source.canvas.tsx",
-        lineNumber: 772,
+        lineNumber: 798,
         columnNumber: 13
       }, this),
       snip || !q.phrase ? /* @__PURE__ */ jsxDEV("button", { type: "button", className: "ps-more-syn", onClick: props.toggle, children: props.open ? "Ringkas sinopsis" : "Baca sinopsis lengkap" }, void 0, false, {
         fileName: "source.canvas.tsx",
-        lineNumber: 778,
+        lineNumber: 804,
         columnNumber: 13
       }, this) : null,
       !q.phrase && !props.open ? null : null
     ] }, void 0, true, {
       fileName: "source.canvas.tsx",
-      lineNumber: 765,
+      lineNumber: 791,
       columnNumber: 9
     }, this) : /* @__PURE__ */ jsxDEV("p", { className: "ps-note", style: { margin: 0 }, children: "Sinopsis belum tersedia." }, void 0, false, {
       fileName: "source.canvas.tsx",
-      lineNumber: 783,
+      lineNumber: 809,
       columnNumber: 9
     }, this),
     b.u ? /* @__PURE__ */ jsxDEV("div", { className: "ps-cardactions", children: /* @__PURE__ */ jsxDEV("a", { className: "ps-btn", href: b.u, target: "_blank", rel: "noopener noreferrer", children: hostLabel(b.u) }, void 0, false, {
       fileName: "source.canvas.tsx",
-      lineNumber: 787,
+      lineNumber: 813,
       columnNumber: 11
     }, this) }, void 0, false, {
       fileName: "source.canvas.tsx",
-      lineNumber: 786,
+      lineNumber: 812,
       columnNumber: 9
     }, this) : null
   ] }, void 0, true, {
     fileName: "source.canvas.tsx",
-    lineNumber: 739,
+    lineNumber: 765,
     columnNumber: 5
   }, this);
 }
@@ -1329,34 +1355,34 @@ function App() {
     return /* @__PURE__ */ jsxDEV("div", { className: dark ? "ps-root ps-dark" : "ps-root", children: [
       /* @__PURE__ */ jsxDEV("style", { children: css }, void 0, false, {
         fileName: "source.canvas.tsx",
-        lineNumber: 810,
+        lineNumber: 836,
         columnNumber: 9
       }, this),
       /* @__PURE__ */ jsxDEV("div", { className: "ps-wrap", children: [
         /* @__PURE__ */ jsxDEV("a", { className: "ps-back", href: HOME, target: "_top", children: "\u2039 Kembali ke Beranda Koleksi Baihe" }, void 0, false, {
           fileName: "source.canvas.tsx",
-          lineNumber: 812,
+          lineNumber: 838,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "ps-empty", children: failed ? "Data koleksi gagal dimuat. Coba muat ulang halaman." : "Memuat 10.156 sinopsis\u2026" }, void 0, false, {
           fileName: "source.canvas.tsx",
-          lineNumber: 813,
+          lineNumber: 839,
           columnNumber: 11
         }, this)
       ] }, void 0, true, {
         fileName: "source.canvas.tsx",
-        lineNumber: 811,
+        lineNumber: 837,
         columnNumber: 9
       }, this)
     ] }, void 0, true, {
       fileName: "source.canvas.tsx",
-      lineNumber: 809,
+      lineNumber: 835,
       columnNumber: 7
     }, this);
   }
   return /* @__PURE__ */ jsxDEV(LoadedApp, {}, void 0, false, {
     fileName: "source.canvas.tsx",
-    lineNumber: 818,
+    lineNumber: 844,
     columnNumber: 10
   }, this);
 }
