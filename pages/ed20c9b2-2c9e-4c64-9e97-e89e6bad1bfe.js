@@ -41,6 +41,9 @@ const CSS = `
 .ap-chip.on{background:#b0446f;border-color:#b0446f;color:#ffffff}
 .ap-dark .ap-chip.on{background:#c2557f;border-color:#c2557f}
 .ap-chip.fav.on{background:#0f7a70;border-color:#0f7a70;color:#ffffff}
+.ap-chip.nofav.on{background:#5b4a8a;border-color:#5b4a8a;color:#ffffff}
+.ap-dark .ap-chip.nofav.on{background:#7b68b8;border-color:#7b68b8;color:#ffffff}
+.ap-chip.fav,.ap-chip.nofav{white-space:normal;text-align:left}
 .ap-chip .cnt{font-size:11.5px;font-weight:800;border-radius:999px;padding:1px 7px;background:var(--roseBg);color:var(--accent)}
 .ap-chip.on .cnt{background:rgba(255,255,255,0.22);color:#ffffff}
 .ap-summary{margin:14px 0 10px;padding:10px 12px;border-radius:14px;background:var(--roseBg);border:1px solid var(--statB);color:var(--ink);font-size:14px;line-height:1.5;overflow-wrap:anywhere}
@@ -680,11 +683,16 @@ function AuthorCard(props) {
     columnNumber: 5
   }, this);
 }
+function favModeOk(a, mode) {
+  if (mode === "only") return a.fav > 0;
+  if (mode === "exclude") return a.fav === 0;
+  return true;
+}
 function LoadedApp() {
   const { dark, css } = useThemeCss();
   const [q, setQ] = useState("");
   const [sort, setSort] = useState("fav");
-  const [favOnly, setFavOnly] = useState(false);
+  const [favMode, setFavMode] = useState("all");
   const [tropes, setTropes] = useState([]);
   const [openKeys, setOpenKeys] = useState({});
   const [shownWorks, setShownWorks] = useState({});
@@ -709,8 +717,8 @@ function LoadedApp() {
   const known = useMemo(() => AUTHORS.filter((a) => !a.unknown), []);
   const filtered = useMemo(() => {
     const tis = tropes.map((id) => TROPE_FILTERS.findIndex((t) => t.id === id)).filter((i) => i >= 0);
-    return AUTHORS.filter((a) => (!favOnly || a.fav > 0) && tis.every((ti) => authorHasTrope(a, ti)));
-  }, [favOnly, tropes]);
+    return AUTHORS.filter((a) => favModeOk(a, favMode) && tis.every((ti) => authorHasTrope(a, ti)));
+  }, [favMode, tropes]);
   const ranked = useMemo(() => {
     const list = filtered.slice().sort(compareAuthors(sort));
     const ranks = /* @__PURE__ */ new Map();
@@ -741,9 +749,14 @@ function LoadedApp() {
     if (end - nextStart > WINDOW_N) setLimit(nextStart + WINDOW_N);
   }
   const tropeCounts = useMemo(() => {
-    return TROPE_FILTERS.map((tf, ti) => AUTHORS.filter((a) => (!favOnly || a.fav > 0) && authorHasTrope(a, ti)).length);
-  }, [favOnly]);
-  const favAuthorCount = useMemo(() => AUTHORS.filter((a) => a.fav > 0).length, []);
+    return TROPE_FILTERS.map((tf, ti) => AUTHORS.filter((a) => favModeOk(a, favMode) && authorHasTrope(a, ti)).length);
+  }, [favMode]);
+  const favPillCounts = useMemo(() => {
+    const tis = tropes.map((id) => TROPE_FILTERS.findIndex((t) => t.id === id)).filter((i) => i >= 0);
+    const base = AUTHORS.filter((a) => tis.every((ti) => authorHasTrope(a, ti)));
+    const only = base.filter((a) => a.fav > 0).length;
+    return { only, exclude: base.length - only };
+  }, [tropes]);
   function toggleTrope(id) {
     setTropes((cur) => cur.indexOf(id) >= 0 ? cur.filter((x) => x !== id) : cur.concat([id]));
     resetPage();
@@ -754,7 +767,7 @@ function LoadedApp() {
     if (inputRef.current) inputRef.current.focus();
   }
   const sortLabel = (SORTS.find((s) => s.id === sort) || SORTS[0]).label;
-  const filterLabel = (favOnly ? " \xB7 Hanya Penulis Favorit" : "") + (tropes.length ? " \xB7 Trope: " + tropes.map((id) => (TROPE_FILTERS.find((t) => t.id === id) || TROPE_FILTERS[0]).label).join(" + ") : "");
+  const filterLabel = (favMode === "only" ? " \xB7 Hanya Rak Favorit Baihe" : favMode === "exclude" ? " \xB7 Tanpa Rak Favorit Baihe" : "") + (tropes.length ? " \xB7 Trope: " + tropes.map((id) => (TROPE_FILTERS.find((t) => t.id === id) || TROPE_FILTERS[0]).label).join(" + ") : "");
   const root = dark ? "ap-root ap-dark" : "ap-root";
   const totalAuthorsShown = PREVIEW ? AUTHORS.length : known.length;
   return /* @__PURE__ */ jsxDEV("div", { className: root, children: [
@@ -917,7 +930,63 @@ function LoadedApp() {
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "ap-group", children: [
           /* @__PURE__ */ jsxDEV("div", { className: "ap-label", children: [
-            "Saring penulis ",
+            "Filter Rak Favorit Baihe ",
+            /* @__PURE__ */ jsxDEV("small", { children: "pilih salah satu" }, void 0, false, {
+              fileName: "source.canvas.tsx",
+              lineNumber: 692,
+              columnNumber: 62
+            }, this)
+          ] }, void 0, true, {
+            fileName: "source.canvas.tsx",
+            lineNumber: 692,
+            columnNumber: 13
+          }, this),
+          /* @__PURE__ */ jsxDEV("div", { className: "ap-chips", children: [
+            /* @__PURE__ */ jsxDEV("button", { type: "button", "data-favmode": "only", className: favMode === "only" ? "ap-chip fav on" : "ap-chip fav", "aria-pressed": favMode === "only", onClick: () => {
+              setFavMode(favMode === "only" ? "all" : "only");
+              resetPage();
+            }, children: [
+              favMode === "only" ? "\u2713 " : "\u2605 ",
+              "Hanya Penulis Rak Favorit Baihe ",
+              /* @__PURE__ */ jsxDEV("span", { className: "cnt", children: fmt(favPillCounts.only) }, void 0, false, {
+                fileName: "source.canvas.tsx",
+                lineNumber: 694,
+                columnNumber: 300
+              }, this)
+            ] }, void 0, true, {
+              fileName: "source.canvas.tsx",
+              lineNumber: 694,
+              columnNumber: 15
+            }, this),
+            /* @__PURE__ */ jsxDEV("button", { type: "button", "data-favmode": "exclude", className: favMode === "exclude" ? "ap-chip nofav on" : "ap-chip nofav", "aria-pressed": favMode === "exclude", onClick: () => {
+              setFavMode(favMode === "exclude" ? "all" : "exclude");
+              resetPage();
+            }, children: [
+              favMode === "exclude" ? "\u2713 " : "\u2298 ",
+              "Kecualikan Rak Favorit Baihe ",
+              /* @__PURE__ */ jsxDEV("span", { className: "cnt", children: fmt(favPillCounts.exclude) }, void 0, false, {
+                fileName: "source.canvas.tsx",
+                lineNumber: 694,
+                columnNumber: 300
+              }, this)
+            ] }, void 0, true, {
+              fileName: "source.canvas.tsx",
+              lineNumber: 694,
+              columnNumber: 15
+            }, this)
+          ] }, void 0, true, {
+            fileName: "source.canvas.tsx",
+            lineNumber: 693,
+            columnNumber: 13
+          }, this)
+        ] }, void 0, true, {
+          fileName: "source.canvas.tsx",
+          lineNumber: 691,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ jsxDEV("div", { className: "ap-group", children: [
+          /* @__PURE__ */ jsxDEV("div", { className: "ap-label", children: [
+            "Saring trope ",
             /* @__PURE__ */ jsxDEV("small", { children: "trope bisa dipilih lebih dari satu" }, void 0, false, {
               fileName: "source.canvas.tsx",
               lineNumber: 563,
@@ -929,22 +998,6 @@ function LoadedApp() {
             columnNumber: 13
           }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "ap-chips", children: [
-            /* @__PURE__ */ jsxDEV("button", { type: "button", className: favOnly ? "ap-chip fav on" : "ap-chip fav", "aria-pressed": favOnly, onClick: () => {
-              setFavOnly(!favOnly);
-              resetPage();
-            }, children: [
-              favOnly ? "\u2713 " : "\u2605 ",
-              "Hanya Penulis Favorit ",
-              /* @__PURE__ */ jsxDEV("span", { className: "cnt", children: fmt(favAuthorCount) }, void 0, false, {
-                fileName: "source.canvas.tsx",
-                lineNumber: 565,
-                columnNumber: 219
-              }, this)
-            ] }, void 0, true, {
-              fileName: "source.canvas.tsx",
-              lineNumber: 565,
-              columnNumber: 15
-            }, this),
             TROPE_FILTERS.map((tf, ti) => /* @__PURE__ */ jsxDEV("button", { type: "button", "data-trope": tf.id, className: tropes.indexOf(tf.id) >= 0 ? "ap-chip on" : "ap-chip", "aria-pressed": tropes.indexOf(tf.id) >= 0, onClick: () => toggleTrope(tf.id), children: [
               tf.label,
               " ",
