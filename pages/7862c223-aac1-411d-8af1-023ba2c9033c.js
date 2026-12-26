@@ -142,7 +142,7 @@ const CSS = `
 .ps-top{display:flex;align-items:flex-start;gap:10px}
 .ps-book{flex:none;width:38px;height:50px;border-radius:5px 9px 9px 5px;display:flex;align-items:center;justify-content:center;color:#ffffff;font-weight:900;font-size:17px;box-shadow:inset 4px 0 0 rgba(0,0,0,0.14)}
 .ps-h{flex:1;min-width:0}
-.ps-t{margin:0;font-size:16.5px;font-weight:800;line-height:1.3;color:var(--title);overflow-wrap:anywhere}
+.ps-t{margin:0;font-size:16.5px;font-weight:800;line-height:1.3;color:var(--title);word-break:normal;overflow-wrap:break-word}
 .ps-o{margin-top:2px;font-size:12.5px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
 .ps-pages{flex:none;align-self:flex-start;font-size:12.5px;font-weight:900;color:#ffffff;background:#0f7a70;border-radius:999px;padding:5px 10px;white-space:nowrap;line-height:1.3}
 .ps-pages.none{color:var(--muted);background:var(--soft);border:1px solid var(--line);font-weight:700}

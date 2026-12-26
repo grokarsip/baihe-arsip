@@ -57,7 +57,7 @@ const CSS = `
 .fb-rank{flex:none;min-width:26px;height:26px;border-radius:8px;background:var(--roseBg);color:var(--accent);font-size:12.5px;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 5px;margin-top:2px}
 .fb-book{flex:none;width:38px;height:50px;border-radius:5px 9px 9px 5px;display:flex;align-items:center;justify-content:center;color:#ffffff;font-weight:900;font-size:17px;box-shadow:inset 4px 0 0 rgba(0,0,0,0.14)}
 .fb-h{flex:1;min-width:0}
-.fb-t{margin:0;font-size:16.5px;font-weight:800;line-height:1.3;color:var(--title);overflow-wrap:anywhere}
+.fb-t{margin:0;font-size:16.5px;font-weight:800;line-height:1.3;color:var(--title);word-break:normal;overflow-wrap:break-word}
 .fb-o{margin-top:2px;font-size:12.5px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
 .fb-pages{flex:none;align-self:flex-start;font-size:12.5px;font-weight:900;color:#ffffff;background:#0f7a70;border-radius:999px;padding:5px 10px;white-space:nowrap;line-height:1.3}
 .fb-pages.none{color:var(--muted);background:var(--soft);border:1px solid var(--line);font-weight:700}
@@ -97,7 +97,7 @@ button.fb-tag.boost{border-style:solid;border-color:#b0446f;color:#ffffff;backgr
 .fb-morebtn{border:0;background:#b0446f;color:#ffffff;font:inherit;font-size:14px;font-weight:800;border-radius:14px;padding:12px 18px;cursor:pointer}
 .fb-note{margin:10px 2px 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
 .fb-foot{margin-top:22px;text-align:center;font-size:12.5px;color:var(--foot)}
-`;
+\n.fb-why .fb-pct{display:inline-flex;flex-direction:row;align-items:center;gap:4px;margin-right:6px;vertical-align:middle}\n.fb-why .fb-pct b{font-size:11.5px;padding:2px 8px}\n`;
 let TAGS = [];
 let SHELVES = [];
 let STATUSES = [];
@@ -912,7 +912,7 @@ function LoadedApp() {
               lineNumber: 596,
               columnNumber: 17
             }, this),
-            /* @__PURE__ */ jsxDEV("span", { className: src.len ? "fb-pages" : "fb-pages none", children: src.len ? fmt(src.len) + " hlm" : "hlm ?" }, void 0, false, {
+            /* @__PURE__ */ jsxDEV("span", { className: src.len ? "fb-pages" : "fb-pages none", children: src.len ? fmt(src.len) + " halaman" : "Halaman ?" }, void 0, false, {
               fileName: "source.canvas.tsx",
               lineNumber: 600,
               columnNumber: 17
@@ -1045,6 +1045,13 @@ function LoadedApp() {
                 lineNumber: 638,
                 columnNumber: 23
               }, this),
+              /* @__PURE__ */ jsxDEV("span", { className: b.len ? "fb-pages" : "fb-pages none", children: b.len ? fmt(b.len) + " halaman" : "Halaman ?" }, void 0, false)
+            ] }, void 0, true, {
+              fileName: "source.canvas.tsx",
+              lineNumber: 635,
+              columnNumber: 21
+            }, this),
+            /* @__PURE__ */ jsxDEV("div", { className: "fb-why", children: [
               /* @__PURE__ */ jsxDEV("div", { className: "fb-pct", children: [
                 /* @__PURE__ */ jsxDEV("b", { children: [
                   h.pct,
@@ -1063,13 +1070,7 @@ function LoadedApp() {
                 fileName: "source.canvas.tsx",
                 lineNumber: 642,
                 columnNumber: 23
-              }, this)
-            ] }, void 0, true, {
-              fileName: "source.canvas.tsx",
-              lineNumber: 635,
-              columnNumber: 21
-            }, this),
-            /* @__PURE__ */ jsxDEV("div", { className: "fb-why", children: [
+              }, this), 
               why.length ? /* @__PURE__ */ jsxDEV("span", { children: [
                 /* @__PURE__ */ jsxDEV("b", { children: "Sama di:" }, void 0, false, {
                   fileName: "source.canvas.tsx",
@@ -1124,7 +1125,7 @@ function LoadedApp() {
                 lineNumber: 649,
                 columnNumber: 52
               }, this),
-              b.len ? " \xB7 " + fmt(b.len) + " halaman" : ""
+              ""
             ] }, void 0, true, {
               fileName: "source.canvas.tsx",
               lineNumber: 649,

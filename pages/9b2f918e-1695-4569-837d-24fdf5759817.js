@@ -66,7 +66,7 @@ const CSS = `
 .fb-rank{flex:none;min-width:26px;height:26px;border-radius:8px;background:var(--roseBg);color:var(--accent);font-size:12.5px;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 5px;margin-top:2px}
 .fb-book{flex:none;width:38px;height:50px;border-radius:5px 9px 9px 5px;display:flex;align-items:center;justify-content:center;color:#ffffff;font-weight:900;font-size:17px;box-shadow:inset 4px 0 0 rgba(0,0,0,0.14)}
 .fb-h{flex:1;min-width:0}
-.fb-t{margin:0;font-size:16.5px;font-weight:800;line-height:1.3;color:var(--title);overflow-wrap:anywhere}
+.fb-t{margin:0;font-size:16.5px;font-weight:800;line-height:1.3;color:var(--title);word-break:normal;overflow-wrap:break-word}
 .fb-o{margin-top:2px;font-size:12.5px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
 .fb-pages{flex:none;align-self:flex-start;font-size:12.5px;font-weight:900;color:#ffffff;background:#0f7a70;border-radius:999px;padding:5px 10px;white-space:nowrap;line-height:1.3}
 .fb-pages.none{color:var(--muted);background:var(--soft);border:1px solid var(--line);font-weight:700}
@@ -429,7 +429,7 @@ function NovelCard({ b, rank, sel, open, toggle }) {
         lineNumber: 368,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ jsxDEV("span", { className: b.p ? "fb-pages" : "fb-pages none", children: b.p ? fmt(b.p) + " hlm" : "hlm ?" }, void 0, false, {
+      /* @__PURE__ */ jsxDEV("span", { className: b.p ? "fb-pages" : "fb-pages none", children: b.p ? fmt(b.p) + " halaman" : "Halaman ?" }, void 0, false, {
         fileName: "source.canvas.tsx",
         lineNumber: 372,
         columnNumber: 9
@@ -459,7 +459,7 @@ function NovelCard({ b, rank, sel, open, toggle }) {
         lineNumber: 375,
         columnNumber: 38
       }, this),
-      b.p ? " \xB7 " + fmt(b.p) + " halaman" : ""
+      ""
     ] }, void 0, true, {
       fileName: "source.canvas.tsx",
       lineNumber: 375,

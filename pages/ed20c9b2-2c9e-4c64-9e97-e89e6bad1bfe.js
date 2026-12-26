@@ -105,7 +105,7 @@ const CSS = `
 .ap-note{margin:10px 2px 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
 .ap-foot{margin-top:22px;text-align:center;font-size:12.5px;color:var(--foot)}
 @media (max-width:420px){.ap-title{font-size:23px}.ap-hero{padding:18px 16px 16px}.ap-name{font-size:16px}}
-`;
+\n.ap-wtop{display:flex;align-items:flex-start;gap:10px}\n.ap-wtop>div:first-child{flex:1;min-width:0}\n.ap-pages{flex:none;flex-shrink:0;align-self:flex-start;font-size:12.5px;font-weight:900;color:#ffffff;background:#0f7a70;border-radius:999px;padding:5px 10px;white-space:nowrap;line-height:1.3}\n.ap-pages.none{color:var(--muted);background:var(--soft);border:1px solid var(--line);font-weight:700}\n.ap-wt{word-break:normal;overflow-wrap:break-word}\n`;
 const TROPE_FILTERS = [
   { id: "hiburan", label: "Dunia Hiburan", tags: ["Dunia Hiburan", "Hiburan Korea", "Hiburan Amerika", "Siaran Langsung", "Influencer"], genres: ["Dunia Hiburan", "Modern / Entertainment", "Aktris & Film", "Aktris", "Entertainment / Idola", "Idola"] },
   { id: "modern", label: "Modern", tags: ["Modern", "Modern Dunia Alternatif"], genres: ["Modern", "Romansa Modern"] },
@@ -373,7 +373,8 @@ function WorkItem({ b, synTick, openSyn, toggleSyn }) {
       columnNumber: 7
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "ap-wb", children: [
-      /* @__PURE__ */ jsxDEV("div", { children: [
+      /* @__PURE__ */ jsxDEV("div", { className: "ap-wtop", children: [
+        /* @__PURE__ */ jsxDEV("div", { children: [
         /* @__PURE__ */ jsxDEV("h4", { className: "ap-wt", children: b.t }, void 0, false, {
           fileName: "source.canvas.tsx",
           lineNumber: 365,
@@ -389,6 +390,8 @@ function WorkItem({ b, synTick, openSyn, toggleSyn }) {
         lineNumber: 364,
         columnNumber: 9
       }, this),
+        /* @__PURE__ */ jsxDEV("span", { className: b.p ? "ap-pages" : "ap-pages none", children: b.p ? fmt(b.p) + " halaman" : "Halaman ?" }, void 0, false)
+      ] }, void 0, true),
       /* @__PURE__ */ jsxDEV("div", { className: "ap-badges", children: [
         b.f ? /* @__PURE__ */ jsxDEV("span", { className: "ap-b ap-b-fav", children: [
           "\u2605 Favorit Baihe Link #",
@@ -398,11 +401,6 @@ function WorkItem({ b, synTick, openSyn, toggleSyn }) {
           lineNumber: 369,
           columnNumber: 18
         }, this) : null,
-        /* @__PURE__ */ jsxDEV("span", { className: "ap-b ap-b-pages", children: b.p ? fmt(b.p) + " halaman" : "Halaman tidak diketahui" }, void 0, false, {
-          fileName: "source.canvas.tsx",
-          lineNumber: 370,
-          columnNumber: 11
-        }, this),
         b.g ? /* @__PURE__ */ jsxDEV("span", { className: "ap-b ap-b-genre", children: b.g }, void 0, false, {
           fileName: "source.canvas.tsx",
           lineNumber: 371,
