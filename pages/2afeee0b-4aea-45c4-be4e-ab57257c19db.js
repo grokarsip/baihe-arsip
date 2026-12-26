@@ -214,12 +214,133 @@ function BookCard({ b }) {
     columnNumber: 11
   }, this);
 }
+const XF_QW_RE = /\u5feb\u7a7f|\b(quick\s*wear|lintas\s+(?:dunia\s+)?cepat|cepat\s+lewat|pakaian\s+cepat|transmigrasi\s+cepat|ku[\u00e0a]i\s*chu[\u0101a]n)\b/i;
+function xfSlugOf(u) {
+  if (!u) return "";
+  let s = String(u).trim().split("#")[0].split("?")[0];
+  const at = s.indexOf("52shuku.net/");
+  if (at < 0) return "";
+  s = s.slice(at + "52shuku.net/".length);
+  s = s.replace(/^\/+|\/+$/g, "");
+  s = s.replace(/\.html?$/i, "");
+  s = s.replace(/_\d+$/, "");
+  return s;
+}
+function xfNormT(s) {
+  return String(s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\u3400-\u9fff]+/g, " ").trim();
+}
+function xfLoadGz(url) {
+  return fetch(url, { cache: "force-cache" }).then((r) => {
+    if (!r.ok) throw new Error("gagal memuat " + url);
+    return r.arrayBuffer();
+  }).then((buf) => {
+    const bytes = new Uint8Array(buf);
+    if (bytes.length >= 2 && bytes[0] === 31 && bytes[1] === 139) {
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+      return new Response(stream).text();
+    }
+    return new TextDecoder("utf-8").decode(bytes);
+  }).then((t) => JSON.parse(t));
+}
+function xfLoadShelfData() {
+  const w = window;
+  if (w.__baiheShelfData) return Promise.resolve(w.__baiheShelfData);
+  return fetch(new URL("../assets/shelf-filter-data.js", location.href).href, { cache: "force-cache" }).then((r) => {
+    if (!r.ok) throw new Error("gagal memuat data filter");
+    return r.text();
+  }).then((t) => {
+    if (window.__baiheShelfData) return window.__baiheShelfData;
+    const at = t.indexOf("window.__baiheShelfData=");
+    if (at < 0) return null;
+    let body = t.slice(at + "window.__baiheShelfData=".length).trim();
+    if (body.endsWith(";")) body = body.slice(0, -1);
+    return JSON.parse(body);
+  }).catch(() => null);
+}
+let XF_SETS = null;
+function xfLoadSets() {
+  if (!XF_SETS) {
+    const favP = xfLoadGz(new URL("../data/search-index.json.gz", location.href).href).then((d) => {
+      const set = /* @__PURE__ */ new Set();
+      (d && d.books || []).forEach((b) => {
+        if (!b.fav) return;
+        if (b.s) set.add(b.s);
+        if (b.u) {
+          const k = xfSlugOf(b.u);
+          if (k) set.add(k);
+        }
+        (b.s2 || []).forEach((k) => {
+          if (k) set.add(k);
+        });
+      });
+      return set;
+    }).catch(() => /* @__PURE__ */ new Set());
+    XF_SETS = Promise.all([favP, xfLoadShelfData().catch(() => null)]).then(([fav, d]) => ({
+      fav,
+      qw: new Set(d && d.qw || []),
+      qwt: new Set(d && d.qwt || [])
+    }));
+  }
+  return XF_SETS;
+}
+function xfMarkBooks(sets) {
+  for (const b of BOOKS) {
+    const k = xfSlugOf(b.u);
+    b._xfFav = !!(k && sets.fav.has(k));
+    let q = !!(k && sets.qw.has(k));
+    const titles = [b.t, b.o];
+    for (const t of titles) {
+      if (!t) continue;
+      if (XF_QW_RE.test(t)) q = true;
+      if (sets.qwt.has(xfNormT(t))) q = true;
+      const parts = String(t).split(" \xB7 ");
+      if (parts.length > 1 && sets.qwt.has(xfNormT(parts[0]))) q = true;
+    }
+    if (/^(quick wear|lintas dunia cepat)$/i.test(String(b.g || "").trim())) q = true;
+    b._xfQw = q;
+  }
+}
+function xfReadState() {
+  const w = window;
+  const st = w.__baiheFilterState;
+  if (st) return { excludeFav: !!st.excludeFav, excludeQw: !!st.excludeQw };
+  const fb = document.getElementById("xf-fav-btn");
+  const qb = document.getElementById("xf-qw-btn");
+  return {
+    excludeFav: !!fb && fb.getAttribute("aria-pressed") === "true",
+    excludeQw: !!qb && qb.getAttribute("aria-pressed") === "true"
+  };
+}
+function useXfFilters() {
+  const [xf, setXf] = useState(() => ({ excludeFav: false, excludeQw: false, ready: false }));
+  useEffect(() => {
+    let alive = true;
+    const sync = () => {
+      const s = xfReadState();
+      setXf((prev) => prev.excludeFav === s.excludeFav && prev.excludeQw === s.excludeQw ? prev : { ...prev, excludeFav: s.excludeFav, excludeQw: s.excludeQw });
+    };
+    document.addEventListener("baihe:filter-change", sync);
+    xfLoadSets().then((sets) => {
+      if (!alive) return;
+      xfMarkBooks(sets);
+      const s = xfReadState();
+      setXf({ excludeFav: s.excludeFav, excludeQw: s.excludeQw, ready: true });
+    });
+    sync();
+    return () => {
+      alive = false;
+      document.removeEventListener("baihe:filter-change", sync);
+    };
+  }, []);
+  return xf;
+}
 function LoadedApp() {
   const { dark, css } = useThemeCss();
   const [q, setQ] = useState("");
   const [minLikes, setMinLikes] = useState(0);
   const [shelf, setShelf] = useState("Semua rak");
   const [genre, setGenre] = useState("Semua genre");
+  const xf = useXfFilters();
   const [limit, setLimit] = useState(PAGE);
   const query = norm(q.trim());
   const rankedAll = useMemo(() => BOOKS.filter((b) => b.k !== null), []);
@@ -235,7 +356,34 @@ function LoadedApp() {
     if (genre !== "Semua genre" && b.g !== genre) return false;
     if (!query) return true;
     return norm([b.t, b.o, b.a, b.g, b.s, b.y, b.tr.join(" ")].join(" ")).includes(query);
-  }), [minLikes, shelf, genre, query]);
+  }), [minLikes, shelf, genre, query, xf]);
+  const genreBase = useMemo(() => BOOKS.filter((b) => {
+    if (minLikes > 0 && (b.k === null || b.k < minLikes)) return false;
+    if (shelf !== "Semua rak" && b.s !== shelf) return false;
+    if (xf.ready && xf.excludeFav && b._xfFav) return false;
+    if (xf.ready && xf.excludeQw && b._xfQw) return false;
+    if (!query) return true;
+    return norm([b.t, b.o, b.a, b.g, b.s, b.y, b.tr.join(" ")].join(" ")).includes(query);
+  }), [minLikes, shelf, query, xf]);
+  const genreOptions = useMemo(() => {
+    const out = GENRES.slice();
+    const seen = /* @__PURE__ */ new Set(out);
+    BOOKS.forEach((b) => {
+      if (b.g && !seen.has(b.g)) {
+        seen.add(b.g);
+        out.push(b.g);
+      }
+    });
+    return out;
+  }, []);
+  const genreCounts = useMemo(() => {
+    const m = {};
+    genreBase.forEach((b) => {
+      m[b.g] = (m[b.g] || 0) + 1;
+    });
+    return m;
+  }, [genreBase]);
+  const genreLabel = (x) => x + " (" + fmt(x === "Semua genre" ? genreBase.length : genreCounts[x] || 0) + ")";
   const visible = shown.slice(0, limit);
   const remaining = shown.length - visible.length;
   const unrankedShown = shown.filter((b) => b.k === null).length;
@@ -448,7 +596,7 @@ function LoadedApp() {
           /* @__PURE__ */ jsxDEV("select", { className: "gy-select", "aria-label": "Saring berdasarkan genre", value: genre, onChange: (e) => {
             setGenre(e.target.value);
             reset();
-          }, children: GENRES.map((x) => /* @__PURE__ */ jsxDEV("option", { value: x, children: x }, x, false, {
+          }, children: genreOptions.map((x) => /* @__PURE__ */ jsxDEV("option", { value: x, children: genreLabel(x) }, x, false, {
             fileName: "source.canvas.tsx",
             lineNumber: 150,
             columnNumber: 39

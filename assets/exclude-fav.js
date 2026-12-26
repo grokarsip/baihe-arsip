@@ -357,6 +357,7 @@
         btn.setAttribute("aria-pressed", "false");
         btn.addEventListener("click", function () {
           active = !active;
+          publishFilterState();
           if (active) {
             var list = cards();
             desired = list.length || 50;
@@ -372,6 +373,7 @@
       qwBtn.setAttribute("aria-pressed", "false");
       qwBtn.addEventListener("click", function () {
         qwActive = !qwActive;
+        publishFilterState();
         if (qwActive) {
           var list = cards();
           desired = Math.max(desired, list.length || 50);
@@ -578,6 +580,15 @@
     }
   }, true);
 
+  function publishFilterState() {
+    // Beri tahu halaman peringkat (React) agar jumlah novel per genre ikut dihitung ulang.
+    var st = { excludeFav: !!(active && showFavPill), excludeQw: !!qwActive };
+    window.__baiheFilterState = st;
+    try {
+      document.dispatchEvent(new CustomEvent("baihe:filter-change", { detail: st }));
+    } catch (e) { /* abaikan */ }
+  }
+
   function start() {
     css();
     ensureIndex().then(function () {
@@ -586,6 +597,7 @@
       return ensureData();
     }).then(function () {
       apply();
+      publishFilterState();
       var obs = new MutationObserver(function () { schedule(); });
       obs.observe(document.body, { childList: true, subtree: true, characterData: true });
     });
