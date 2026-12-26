@@ -130,6 +130,8 @@ const CSS = `
 .ps-chip.latar.on{background:#4656a3;border-color:#4656a3;color:#fff}
 .ps-chip.page.on{background:#b8752e;border-color:#b8752e;color:#fff}
 .ps-chip.sort.on{background:#b0446f;border-color:#b0446f;color:#fff}
+.ps-chip.on{background:#0f7f78;border-color:#0f7f78;color:#ffffff}
+.ps-dark .ps-chip.on{background:#12948b;border-color:#12948b;color:#ffffff}
 .ps-chip.nofav.on{background:#5b4a8a;border-color:#5b4a8a;color:#ffffff}
 .ps-dark .ps-chip.nofav.on{background:#7b68b8;border-color:#7b68b8;color:#ffffff}
 .ps-chip.on .cnt{background:rgba(255,255,255,.22);color:#fff}
