@@ -337,7 +337,7 @@ function useThemeCss() {
 function Synopsis({ text, open, toggle, loading }) {
   const long = text.length > 260;
   const shown = open || !long ? text : text.slice(0, 240).replace(/\s+\S*$/, "") + "\u2026";
-  if (!text) return /* @__PURE__ */ jsxDEV("p", { className: "ap-note", style: { margin: 0 }, children: loading ? "Sinopsis lengkap sedang dimuat\u2026" : "Sinopsis belum tersedia." }, void 0, false, {
+  if (!text) return /* @__PURE__ */ jsxDEV("div", { className: "ap-note", style: { margin: 0 }, children: loading ? "Sinopsis lengkap sedang dimuat\u2026" : "Sinopsis belum tersedia." }, void 0, false, {
     fileName: "source.canvas.tsx",
     lineNumber: 348,
     columnNumber: 21
@@ -348,7 +348,7 @@ function Synopsis({ text, open, toggle, loading }) {
       lineNumber: 351,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ jsxDEV("p", { className: "ap-syn", children: shown }, void 0, false, {
+    /* @__PURE__ */ jsxDEV("div", { className: "ap-syn", children: shown }, void 0, false, {
       fileName: "source.canvas.tsx",
       lineNumber: 352,
       columnNumber: 7
