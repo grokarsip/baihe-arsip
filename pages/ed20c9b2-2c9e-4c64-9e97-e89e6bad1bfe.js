@@ -65,6 +65,11 @@ const CSS = `
 .ap-p{font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;line-height:1.4;background:var(--soft);color:var(--sub);border:1px solid var(--line)}
 .ap-p b{font-weight:900;color:var(--ink)}
 .ap-p.fav{color:#ffffff;background:#c2557f;border-color:#c2557f}
+.ap-p.nonfav{color:#ffffff;background:#5b4a8a;border-color:#5b4a8a}
+.ap-p.nonfav b{color:#ffffff}
+.ap-dark .ap-p.nonfav{background:#7b68b8;border-color:#7b68b8}
+.ap-p.muted{color:var(--muted);border-style:dashed}
+.ap-p.muted b{color:var(--muted)}
 .ap-p.fav b{color:#ffffff}
 .ap-p.pages{color:var(--teal);background:var(--tealBg);border-color:transparent}
 .ap-p.pages b{color:var(--teal)}
@@ -321,13 +326,23 @@ function tropeMatchBook(b, ti) {
   for (const t of b.tg) if (tags.indexOf(t) >= 0) return true;
   return TROPE_GENRES[ti].indexOf(b.g) >= 0;
 }
-function authorHasTrope(au, ti) {
-  for (const bi of au.books) if (tropeMatchBook(BOOKS[bi], ti)) return true;
+function authorHasTrope(au, ti, nonFavOnly = false) {
+  for (const bi of au.books) {
+    const b = BOOKS[bi];
+    if (nonFavOnly && b.f > 0) continue;
+    if (tropeMatchBook(b, ti)) return true;
+  }
   return false;
 }
-function compareAuthors(sort) {
+function compareAuthors(sort, exclude = false) {
   return (x, y) => {
     if (x.unknown !== y.unknown) return x.unknown ? 1 : -1;
+    if (exclude) {
+      const nx = nfStats(x), ny = nfStats(y);
+      if (sort === "fav") return y.fav - x.fav || ny.n - nx.n || ny.pages - nx.pages || x.name.localeCompare(y.name);
+      if (sort === "prod") return ny.n - nx.n || y.fav - x.fav || ny.pages - nx.pages || x.name.localeCompare(y.name);
+      return ny.pages - nx.pages || ny.n - nx.n || y.fav - x.fav || x.name.localeCompare(y.name);
+    }
     if (sort === "fav") return y.fav - x.fav || y.n - x.n || y.pages - x.pages || x.name.localeCompare(y.name);
     if (sort === "prod") return y.n - x.n || y.fav - x.fav || y.pages - x.pages || x.name.localeCompare(y.name);
     return y.pages - x.pages || y.n - x.n || y.fav - x.fav || x.name.localeCompare(y.name);
@@ -478,8 +493,11 @@ function WorkItem({ b, synTick, openSyn, toggleSyn }) {
 }
 function AuthorCard(props) {
   const { au, rank, open } = props;
+  const hideFav = !!props.hideFav;
+  const nf = hideFav ? nfStats(au) : null;
+  const shownN = nf ? nf.n : au.n;
   const works = useMemo(() => {
-    const list = au.books.map((i) => BOOKS[i]);
+    const list = au.books.map((i) => BOOKS[i]).filter((b) => !hideFav || !(b.f > 0));
     list.sort((x, y) => {
       const fx = x.f > 0 ? 1 : 0;
       const fy = y.f > 0 ? 1 : 0;
@@ -488,10 +506,10 @@ function AuthorCard(props) {
       return y.p - x.p || x.t.localeCompare(y.t, "id");
     });
     return list;
-  }, [au]);
+  }, [au, hideFav]);
   const medal = rank === 1 ? " gold" : rank === 2 ? " silver" : rank === 3 ? " bronze" : "";
   const visible = works.slice(0, props.shown);
-  return /* @__PURE__ */ jsxDEV("article", { className: "ap-card", "data-rank": rank, "data-key": au.key, "data-n": au.n, "data-fav": au.fav, "data-pages": au.pages, style: { ["--acc"]: coverColor(au.name) }, children: [
+  return /* @__PURE__ */ jsxDEV("article", { className: "ap-card", "data-rank": rank, "data-key": au.key, "data-n": shownN, "data-fav": au.fav, "data-pages": nf ? nf.pages : au.pages, "data-nonfav": hideFav ? "1" : "0", style: { ["--acc"]: coverColor(au.name) }, children: [
     /* @__PURE__ */ jsxDEV("div", { className: "ap-top", children: [
       /* @__PURE__ */ jsxDEV("div", { className: "ap-rank" + medal, children: [
         "#",
@@ -531,19 +549,22 @@ function AuthorCard(props) {
       columnNumber: 7
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "ap-pills", children: [
-      /* @__PURE__ */ jsxDEV("span", { className: "ap-p", children: [
-        /* @__PURE__ */ jsxDEV("b", { children: fmt(au.n) }, void 0, false, {
+      /* @__PURE__ */ jsxDEV("span", { className: nf ? "ap-p nonfav" : "ap-p", children: [
+        /* @__PURE__ */ jsxDEV("b", { children: fmt(nf ? nf.n : au.n) }, void 0, false, {
           fileName: "source.canvas.tsx",
           lineNumber: 425,
           columnNumber: 32
         }, this),
-        " novel"
+        nf ? " novel di luar Favorit" : " novel"
       ] }, void 0, true, {
         fileName: "source.canvas.tsx",
         lineNumber: 425,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ jsxDEV("span", { className: au.fav ? "ap-p fav" : "ap-p", children: [
+      /* @__PURE__ */ nf ? au.fav ? /* @__PURE__ */ jsxDEV("span", { className: "ap-p muted", children: [
+        /* @__PURE__ */ jsxDEV("b", { children: fmt(au.fav) }, void 0, false, { fileName: "source.canvas.tsx", lineNumber: 426, columnNumber: 56 }, this),
+        " di Favorit (disembunyikan)"
+      ] }, void 0, true, { fileName: "source.canvas.tsx", lineNumber: 426, columnNumber: 9 }, this) : null : /* @__PURE__ */ jsxDEV("span", { className: au.fav ? "ap-p fav" : "ap-p", children: [
         /* @__PURE__ */ jsxDEV("b", { children: fmt(au.fav) }, void 0, false, {
           fileName: "source.canvas.tsx",
           lineNumber: 426,
@@ -557,7 +578,7 @@ function AuthorCard(props) {
       }, this),
       /* @__PURE__ */ jsxDEV("span", { className: "ap-p pages", children: [
         "Rata-rata ",
-        /* @__PURE__ */ jsxDEV("b", { children: au.avg ? fmt(au.avg) : "?" }, void 0, false, {
+        /* @__PURE__ */ jsxDEV("b", { children: (nf ? nf.avg : au.avg) ? fmt(nf ? nf.avg : au.avg) : "?" }, void 0, false, {
           fileName: "source.canvas.tsx",
           lineNumber: 427,
           columnNumber: 48
@@ -568,9 +589,9 @@ function AuthorCard(props) {
         lineNumber: 427,
         columnNumber: 9
       }, this),
-      au.pages ? /* @__PURE__ */ jsxDEV("span", { className: "ap-p", children: [
+      (nf ? nf.pages : au.pages) ? /* @__PURE__ */ jsxDEV("span", { className: "ap-p", children: [
         "Total ",
-        /* @__PURE__ */ jsxDEV("b", { children: fmt(au.pages) }, void 0, false, {
+        /* @__PURE__ */ jsxDEV("b", { children: fmt(nf ? nf.pages : au.pages) }, void 0, false, {
           fileName: "source.canvas.tsx",
           lineNumber: 428,
           columnNumber: 50
@@ -613,7 +634,7 @@ function AuthorCard(props) {
           lineNumber: 438,
           columnNumber: 11
         }, this),
-        open ? "Tutup Karya" : "Lihat Karya (" + fmt(au.n) + ")"
+        open ? "Tutup Karya" : "Lihat Karya (" + fmt(shownN) + ")"
       ] }, void 0, true, {
         fileName: "source.canvas.tsx",
         lineNumber: 437,
@@ -633,7 +654,8 @@ function AuthorCard(props) {
       /* @__PURE__ */ jsxDEV("div", { className: "ap-dhint", children: [
         /* @__PURE__ */ jsxDEV("span", { children: [
           fmt(works.length),
-          " karya \xB7 Favorit Baihe Link ditampilkan lebih dulu"
+          " karya \xB7 ",
+          hideFav ? "hanya karya di luar Rak Favorit Baihe" : "Favorit Baihe Link ditampilkan lebih dulu"
         ] }, void 0, true, {
           fileName: "source.canvas.tsx",
           lineNumber: 446,
@@ -685,8 +707,24 @@ function AuthorCard(props) {
 }
 function favModeOk(a, mode) {
   if (mode === "only") return a.fav > 0;
-  if (mode === "exclude") return a.fav === 0;
+  if (mode === "exclude") return a.n - a.fav > 0;
   return true;
+}
+var NF_CACHE = /* @__PURE__ */ new WeakMap();
+function nfStats(a) {
+  let s = NF_CACHE.get(a);
+  if (!s) {
+    let n = 0, pages = 0, withPages = 0;
+    for (const bi of a.books) {
+      const b = BOOKS[bi];
+      if (b.f > 0) continue;
+      n += 1;
+      if (b.p > 0) { pages += b.p; withPages += 1; }
+    }
+    s = { n, pages, avg: withPages ? Math.round(pages / withPages) : 0 };
+    NF_CACHE.set(a, s);
+  }
+  return s;
 }
 function LoadedApp() {
   const { dark, css } = useThemeCss();
@@ -717,14 +755,15 @@ function LoadedApp() {
   const known = useMemo(() => AUTHORS.filter((a) => !a.unknown), []);
   const filtered = useMemo(() => {
     const tis = tropes.map((id) => TROPE_FILTERS.findIndex((t) => t.id === id)).filter((i) => i >= 0);
-    return AUTHORS.filter((a) => favModeOk(a, favMode) && tis.every((ti) => authorHasTrope(a, ti)));
+    const nfOnly = favMode === "exclude";
+    return AUTHORS.filter((a) => favModeOk(a, favMode) && tis.every((ti) => authorHasTrope(a, ti, nfOnly)));
   }, [favMode, tropes]);
   const ranked = useMemo(() => {
-    const list = filtered.slice().sort(compareAuthors(sort));
+    const list = filtered.slice().sort(compareAuthors(sort, favMode === "exclude"));
     const ranks = /* @__PURE__ */ new Map();
     list.forEach((a, i) => ranks.set(a.key, i + 1));
     return { list, ranks };
-  }, [filtered, sort]);
+  }, [filtered, sort, favMode]);
   const nq = norm(q.trim());
   const searching = nq.length > 0;
   const results = useMemo(() => {
@@ -749,13 +788,15 @@ function LoadedApp() {
     if (end - nextStart > WINDOW_N) setLimit(nextStart + WINDOW_N);
   }
   const tropeCounts = useMemo(() => {
-    return TROPE_FILTERS.map((tf, ti) => AUTHORS.filter((a) => favModeOk(a, favMode) && authorHasTrope(a, ti)).length);
+    const nfOnly = favMode === "exclude";
+    return TROPE_FILTERS.map((tf, ti) => AUTHORS.filter((a) => favModeOk(a, favMode) && authorHasTrope(a, ti, nfOnly)).length);
   }, [favMode]);
   const favPillCounts = useMemo(() => {
     const tis = tropes.map((id) => TROPE_FILTERS.findIndex((t) => t.id === id)).filter((i) => i >= 0);
     const base = AUTHORS.filter((a) => tis.every((ti) => authorHasTrope(a, ti)));
     const only = base.filter((a) => a.fav > 0).length;
-    return { only, exclude: base.length - only };
+    const exclude = AUTHORS.filter((a) => a.n - a.fav > 0 && tis.every((ti) => authorHasTrope(a, ti, true))).length;
+    return { only, exclude };
   }, [tropes]);
   function toggleTrope(id) {
     setTropes((cur) => cur.indexOf(id) >= 0 ? cur.filter((x) => x !== id) : cur.concat([id]));
@@ -767,7 +808,7 @@ function LoadedApp() {
     if (inputRef.current) inputRef.current.focus();
   }
   const sortLabel = (SORTS.find((s) => s.id === sort) || SORTS[0]).label;
-  const filterLabel = (favMode === "only" ? " \xB7 Hanya Rak Favorit Baihe" : favMode === "exclude" ? " \xB7 Tanpa Rak Favorit Baihe" : "") + (tropes.length ? " \xB7 Trope: " + tropes.map((id) => (TROPE_FILTERS.find((t) => t.id === id) || TROPE_FILTERS[0]).label).join(" + ") : "");
+  const filterLabel = (favMode === "only" ? " \xB7 Hanya Rak Favorit Baihe" : favMode === "exclude" ? " \xB7 Tanpa Karya Rak Favorit Baihe" : "") + (tropes.length ? " \xB7 Trope: " + tropes.map((id) => (TROPE_FILTERS.find((t) => t.id === id) || TROPE_FILTERS[0]).label).join(" + ") : "");
   const root = dark ? "ap-root ap-dark" : "ap-root";
   const totalAuthorsShown = PREVIEW ? AUTHORS.length : known.length;
   return /* @__PURE__ */ jsxDEV("div", { className: root, children: [
@@ -963,7 +1004,7 @@ function LoadedApp() {
               resetPage();
             }, children: [
               favMode === "exclude" ? "\u2713 " : "\u2298 ",
-              "Kecualikan Rak Favorit Baihe ",
+              "Kecualikan Karya Rak Favorit Baihe ",
               /* @__PURE__ */ jsxDEV("span", { className: "cnt", children: fmt(favPillCounts.exclude) }, void 0, false, {
                 fileName: "source.canvas.tsx",
                 lineNumber: 694,
@@ -1078,6 +1119,7 @@ function LoadedApp() {
         AuthorCard,
         {
           au,
+          hideFav: favMode === "exclude",
           rank: ranked.ranks.get(au.key) || 0,
           open: !!openKeys[au.key],
           toggle: () => setOpenKeys((cur) => ({ ...cur, [au.key]: !cur[au.key] })),
