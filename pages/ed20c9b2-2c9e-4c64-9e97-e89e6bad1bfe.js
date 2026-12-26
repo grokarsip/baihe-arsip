@@ -47,7 +47,13 @@ const CSS = `
 .ap-chip.fav.on{background:#0f7a70;border-color:#0f7a70;color:#ffffff}
 .ap-chip.nofav.on{background:#5b4a8a;border-color:#5b4a8a;color:#ffffff}
 .ap-dark .ap-chip.nofav.on{background:#7b68b8;border-color:#7b68b8;color:#ffffff}
-.ap-chip.fav,.ap-chip.nofav{white-space:normal;text-align:left}
+.ap-chip.fav,.ap-chip.nofav{white-space:normal;text-align:left;flex:0 1 auto;max-width:100%}
+.ap-favchips{display:flex;flex-wrap:wrap;align-items:flex-start;gap:7px}
+.ap-favchips .ap-chip{position:relative;z-index:0}
+.ap-trope-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.ap-trope-search{flex:1 1 180px;min-width:0;border:1px solid var(--toolB);border-radius:12px;background:var(--sbBg);color:var(--ink);font:inherit;font-size:13px;padding:8px 10px}
+.ap-chip.more{border-style:dashed;background:transparent;color:var(--accent)}
+.ap-trope-empty{font-size:12.5px;color:var(--muted);padding:4px 2px}
 .ap-chip .cnt{font-size:11.5px;font-weight:800;border-radius:999px;padding:1px 7px;background:var(--roseBg);color:var(--accent)}
 .ap-chip.on .cnt{background:rgba(255,255,255,0.22);color:#ffffff}
 .ap-summary{margin:14px 0 10px;padding:10px 12px;border-radius:14px;background:var(--roseBg);border:1px solid var(--statB);color:var(--ink);font-size:14px;line-height:1.5;overflow-wrap:anywhere}
@@ -118,19 +124,35 @@ const CSS = `
 .ap-note{margin:10px 2px 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
 .ap-foot{margin-top:22px;text-align:center;font-size:12.5px;color:var(--foot)}
 @media (max-width:420px){.ap-title{font-size:23px}.ap-hero{padding:18px 16px 16px}.ap-name{font-size:16px}}
-\n.ap-wtop{display:flex;align-items:flex-start;gap:10px}\n.ap-wtop>div:first-child{flex:1;min-width:0}\n.ap-pages{flex:none;flex-shrink:0;align-self:flex-start;font-size:12.5px;font-weight:900;color:#ffffff;background:#0f7a70;border-radius:999px;padding:5px 10px;white-space:nowrap;line-height:1.3}\n.ap-pages.none{color:var(--muted);background:var(--soft);border:1px solid var(--line);font-weight:700}\n.ap-wt{word-break:normal;overflow-wrap:break-word}\n`;
-const TROPE_FILTERS = [
+\n.ap-wtop{display:flex;align-items:flex-start;gap:10px}\n.ap-wtop>div:first-child{flex:1;min-width:0}\n.ap-pages{flex:none;flex-shrink:0;align-self:flex-start;font-size:12.5px;font-weight:900;color:#ffffff;background:#0f7a70;border-radius:999px;padding:5px 10px;white-space:nowrap;line-height:1.3}\n.ap-pages.none{color:var(--muted);background:var(--soft);border:1px solid var(--line);font-weight:700}\n.ap-wt{word-break:normal;overflow-wrap:break-word}\n.ap-match{margin-top:4px;font-size:12.5px;font-weight:700;color:var(--accent);line-height:1.4;overflow-wrap:anywhere}\n.ap-work.hit{border-color:#c2557f;background:var(--roseBg);box-shadow:0 0 0 2px rgba(194,85,127,0.12)}\n.ap-b-hit{color:#ffffff;background:#c2557f}\n`;
+const BASE_TROPE_FILTERS = [
   { id: "hiburan", label: "Dunia Hiburan", tags: ["Dunia Hiburan", "Hiburan Korea", "Hiburan Amerika", "Siaran Langsung", "Influencer"], genres: ["Dunia Hiburan", "Modern / Entertainment", "Aktris & Film", "Aktris", "Entertainment / Idola", "Idola"] },
   { id: "modern", label: "Modern", tags: ["Modern", "Modern Dunia Alternatif"], genres: ["Modern", "Romansa Modern"] },
+  { id: "romantis", label: "Romantis Manis", tags: ["Romantis Manis"], genres: [] },
+  { id: "cintasejati", label: "Cinta Sejati", tags: ["Cinta Sejati"], genres: [] },
   { id: "kuno", label: "Kuno / Kerajaan", tags: ["Kuno / Kerajaan", "Istana"], genres: ["Sejarah", "Kerajaan", "Istana & Kerajaan"] },
   { id: "xianxia", label: "Kultivasi / Xianxia", tags: ["Kultivasi / Xianxia", "Wuxia / Persilatan"], genres: ["Kultivasi & Xianxia", "Kultivasi", "Xianxia / Kultivasi", "Xianxia"] },
-  { id: "transmigrasi", label: "Transmigrasi", tags: ["Transmigrasi", "Masuk ke Novel", "Terlahir Kembali"], genres: ["Transmigrasi", "Masuk ke Novel", "Masuk Novel"] },
+  { id: "transmigrasi", label: "Transmigrasi", tags: ["Transmigrasi"], genres: ["Transmigrasi", "Dunia Lain & Transmigrasi", "Transmigrasi / Quick Wear"] },
+  { id: "masuknovel", label: "Masuk ke Novel", tags: ["Masuk ke Novel"], genres: ["Masuk ke Novel", "Masuk Novel"] },
+  { id: "terlahir", label: "Terlahir Kembali", tags: ["Terlahir Kembali"], genres: ["Reinkarnasi"] },
   { id: "abo", label: "ABO", tags: ["ABO", "Dua Alpha"], genres: ["ABO"] },
   { id: "kampus", label: "Sekolah / Kampus", tags: ["Sekolah / Kampus"], genres: ["Kampus", "Kampus & Sekolah"] },
-  { id: "kiamat", label: "Kiamat", tags: ["Kiamat"], genres: ["Kiamat"] },
+  { id: "kiamat", label: "Kiamat", tags: ["Kiamat"], genres: ["Kiamat", "Dunia Kiamat"] },
   { id: "ceo", label: "CEO / Dunia Kerja", tags: ["CEO / Dunia Kerja"], genres: ["Dunia Kerja", "CEO & Dunia Kerja", "CEO"] },
-  { id: "fantasi", label: "Fantasi", tags: ["Fantasi", "Ruang Fantasi", "Siluman & Iblis"], genres: ["Fantasi", "Siluman & Iblis"] }
+  { id: "fantasi", label: "Fantasi", tags: ["Fantasi", "Ruang Fantasi"], genres: ["Fantasi", "Dunia Sihir", "Fantasi Timur"] },
+  { id: "siluman", label: "Siluman & Iblis", tags: ["Siluman & Iblis"], genres: ["Siluman & Iblis", "Dunia Iblis & Siluman", "Iblis", "Siluman"] },
+  { id: "sistem", label: "Sistem", tags: ["Sistem"], genres: ["Sistem", "Sistem & Jelajah Dunia"] },
+  { id: "cepatlewat", label: "Cepat Lewat", tags: ["Cepat Lewat"], genres: ["Quick Wear", "Lintas Dunia Cepat"] },
+  { id: "harian", label: "Kehidupan Sehari-hari", tags: ["Kehidupan Sehari-hari"], genres: ["Slice of Life / Healing", "Modern / Slice of Life"] },
+  { id: "misteri", label: "Misteri / Detektif", tags: ["Misteri / Detektif"], genres: ["Misteri", "Detektif", "Misteri / Supranatural", "Kriminal"] },
+  { id: "horor", label: "Horor & Supranatural", tags: ["Horor & Supranatural"], genres: ["Supranatural", "Hantu & Dunia Arwah"] },
+  { id: "scifi", label: "Sci-Fi / Antarbintang", tags: ["Sci-Fi / Antarbintang"], genres: ["Sci-Fi", "Antarbintang", "Interstellar / Militer", "Misteri / Sci-Fi"] },
+  { id: "infinit", label: "Aliran Tak Terbatas", tags: ["Aliran Tak Terbatas"], genres: ["Infinite Flow / Survival"] },
+  { id: "seme", label: "Tokoh Utama Seme / Top", tags: ["Tokoh Utama Seme / Top"], genres: [] },
+  { id: "samar", label: "Menyamar Jadi Laki-Laki", tags: ["Menyamar Jadi Laki-Laki", "Menyamar Jadi Pria"], genres: [] }
 ];
+let TROPE_FILTERS = BASE_TROPE_FILTERS.slice();
+const TROPE_PREVIEW_N = 24;
 const SORTS = [
   { id: "fav", label: "Terbanyak di Favorit" },
   { id: "prod", label: "Paling Produktif" },
@@ -148,6 +170,10 @@ let FAV_TOTAL = 0;
 let SYN_READY = false;
 let TROPE_TAGS = [];
 let TROPE_GENRES = [];
+let TAG_TROPES = [];
+let GENRE_TROPES = {};
+let URLMAP = {};
+let BOOK_AUTHOR = [];
 function fmt(n) {
   return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 }
@@ -168,6 +194,68 @@ function hostLabel(u) {
   if (u.indexOf("novelupdates.com") >= 0) return "Lihat di NovelUpdates \u2197";
   if (u.indexOf("jjwxc.net") >= 0) return "Baca di JJWXC \u2197";
   return "Baca terjemahan \u2197";
+}
+function ntitle(s) {
+  return norm(s).replace(/\s+/g, " ").trim();
+}
+function urlKey(raw) {
+  let s = (raw || "").trim();
+  if (!s) return "";
+  try {
+    s = decodeURIComponent(s);
+  } catch (e) {
+  }
+  s = s.replace(/^[a-z][a-z0-9+.-]*:\/\//i, "");
+  s = s.split("#")[0].split("?")[0];
+  s = s.replace(/^(?:www\.|m\.)/i, "");
+  s = s.replace(/\/+$/, "");
+  s = s.replace(/\/\d+(?:\.html?)?$/i, "");
+  s = s.replace(/\.html?$/i, "");
+  s = s.replace(/_\d+$/, "");
+  s = s.replace(/_+$/, "");
+  const low = s.toLowerCase();
+  const at = low.indexOf("52shuku.net/");
+  if (at >= 0) s = s.slice(at + "52shuku.net/".length);
+  return s.toLowerCase().replace(/^\/+/, "");
+}
+function looksLikeUrl(q) {
+  const s = (q || "").trim();
+  return /52shuku/i.test(s) || /^https?:\/\//i.test(s) || /\.html?(\?|#|$)/i.test(s) || /^gl\//i.test(s) || /^[a-z0-9]+\/[a-z0-9_\/]+\.html?$/i.test(s);
+}
+function bookUrlKeys(u) {
+  const keys = [];
+  const k = urlKey(u);
+  if (!k) return keys;
+  keys.push(k);
+  const seg = k.split("/").pop() || "";
+  if (seg && keys.indexOf(seg) < 0) keys.push(seg);
+  if (k.indexOf("gl/") === 0) {
+    const rest = k.slice(3);
+    if (rest && keys.indexOf(rest) < 0) keys.push(rest);
+  }
+  return keys;
+}
+function findBooksByUrl(q) {
+  const k = urlKey(q);
+  if (!k) return [];
+  const out = [];
+  const add = (arr) => {
+    if (!arr) return;
+    for (let i = 0; i < arr.length; i++) if (out.indexOf(arr[i]) < 0) out.push(arr[i]);
+  };
+  add(URLMAP[k]);
+  const seg = k.split("/").pop() || "";
+  if (seg) add(URLMAP[seg]);
+  if (k.indexOf("gl/") !== 0) add(URLMAP["gl/" + k]);
+  return out;
+}
+function bookTitleHit(b, nq) {
+  if (!nq) return false;
+  if ((b.nt || "").indexOf(nq) >= 0) return true;
+  if (b.no && b.no.indexOf(nq) >= 0) return true;
+  const alts = b.nalt || [];
+  for (let i = 0; i < alts.length; i++) if (alts[i].indexOf(nq) >= 0) return true;
+  return false;
 }
 function hanOf(a) {
   const m = /\((.*)\)\s*$/.exec(a || "");
@@ -287,6 +375,10 @@ function buildAuthors(authorNames) {
     list.push(au);
   });
   AUTHORS = list;
+  BOOK_AUTHOR = BOOKS.map(() => null);
+  for (const au of list) {
+    for (const bi of au.books) BOOK_AUTHOR[bi] = au;
+  }
 }
 function prepare(d, syn) {
   TAGS = d.tags || [];
@@ -295,22 +387,41 @@ function prepare(d, syn) {
   PREVIEW = !!d.preview;
   const authorNames = d.authors || [];
   const synMap = syn || {};
-  BOOKS = (d.books || []).map((r, i) => ({
-    i,
-    t: r[0] || "",
-    o: r[1] || "",
-    ai: r[2] || 0,
-    g: GENRES[r[3]] || "",
-    p: r[4] || 0,
-    l: r[5] || 0,
-    f: r[6] || 0,
-    tg: (r[8] || []).slice(),
-    sh: r[9] || [],
-    u: r[10] || "",
-    sid: r[11] || "",
-    n: r[12] || 0,
-    syn: synMap[r[11]] || ""
-  }));
+  BOOKS = (d.books || []).map((r, i) => {
+    const extra = r[13] && typeof r[13] === "object" ? r[13] : {};
+    const alt = Array.isArray(extra.alt) ? extra.alt.filter((x) => !!x) : [];
+    const t = r[0] || "";
+    const o = r[1] || "";
+    const u = r[10] || "";
+    return {
+      i,
+      t,
+      o,
+      ai: r[2] || 0,
+      g: GENRES[r[3]] || "",
+      p: r[4] || 0,
+      l: r[5] || 0,
+      f: r[6] || 0,
+      tg: (r[8] || []).slice(),
+      sh: r[9] || [],
+      u,
+      sid: r[11] || "",
+      n: r[12] || 0,
+      syn: synMap[r[11]] || "",
+      alt,
+      nt: ntitle(t),
+      no: ntitle(o),
+      nalt: alt.map((x) => ntitle(x)),
+      ukeys: bookUrlKeys(u)
+    };
+  });
+  URLMAP = {};
+  for (const b of BOOKS) {
+    for (const k of b.ukeys) {
+      if (!URLMAP[k]) URLMAP[k] = [];
+      if (URLMAP[k].indexOf(b.i) < 0) URLMAP[k].push(b.i);
+    }
+  }
   buildAuthors(authorNames);
   if (PREVIEW && d.totals) {
     TOTAL = d.totals.books;
@@ -319,14 +430,53 @@ function prepare(d, syn) {
     TOTAL = BOOKS.length;
     FAV_TOTAL = BOOKS.filter((b) => b.f > 0).length;
   }
+  rebuildTropeFilters();
   TROPE_TAGS = TROPE_FILTERS.map((tf) => TAGS.map((t, i) => tf.tags.indexOf(t) >= 0 ? i : -1).filter((i) => i >= 0));
   TROPE_GENRES = TROPE_FILTERS.map((tf) => tf.genres.slice());
+  TAG_TROPES = TAGS.map(() => []);
+  GENRE_TROPES = {};
+  for (let ti = 0; ti < TROPE_FILTERS.length; ti++) {
+    for (const t of TROPE_TAGS[ti]) if (t < TAG_TROPES.length) TAG_TROPES[t].push(ti);
+    for (const g of TROPE_GENRES[ti]) {
+      if (!GENRE_TROPES[g]) GENRE_TROPES[g] = [];
+      GENRE_TROPES[g].push(ti);
+    }
+  }
+  for (const b of BOOKS) b.trh = bookTropeHits(b);
+}
+function rebuildTropeFilters() {
+  const list = BASE_TROPE_FILTERS.map((tf) => ({ id: tf.id, label: tf.label, tags: tf.tags.slice(), genres: tf.genres.slice() }));
+  const labels = {};
+  for (const tf of list) labels[tf.label] = 1;
+  for (const t of TAGS) {
+    if (!t || labels[t]) continue;
+    list.push({ id: "tag:" + t, label: t, tags: [t], genres: [] });
+    labels[t] = 1;
+  }
+  TROPE_FILTERS = list;
+}
+function bookTropeHits(b) {
+  const seen = {};
+  const hits = [];
+  const add = (ti) => {
+    if (seen[ti]) return;
+    seen[ti] = 1;
+    hits.push(ti);
+  };
+  for (const t of b.tg) {
+    const arr = TAG_TROPES[t] || [];
+    for (let i = 0; i < arr.length; i++) add(arr[i]);
+  }
+  const garr = GENRE_TROPES[b.g] || [];
+  for (let i = 0; i < garr.length; i++) add(garr[i]);
+  return hits;
 }
 function attachSynopses(syn) {
   for (const b of BOOKS) if (syn[b.sid]) b.syn = syn[b.sid];
   SYN_READY = true;
 }
 function tropeMatchBook(b, ti) {
+  if (b.trh) return b.trh.indexOf(ti) >= 0;
   const tags = TROPE_TAGS[ti];
   for (const t of b.tg) if (tags.indexOf(t) >= 0) return true;
   return TROPE_GENRES[ti].indexOf(b.g) >= 0;
@@ -338,6 +488,22 @@ function authorHasTrope(au, ti, nonFavOnly = false, noQw = false) {
     if (tropeMatchBook(b, ti)) return true;
   }
   return false;
+}
+function countTropes(favMode, noQw) {
+  const nfOnly = favMode === "exclude";
+  const counts = TROPE_FILTERS.map(() => 0);
+  for (const a of AUTHORS) {
+    if (!favModeOk(a, favMode, noQw)) continue;
+    const seen = {};
+    for (const bi of a.books) {
+      const b = BOOKS[bi];
+      if (workHidden(b, nfOnly, noQw)) continue;
+      const hits = b.trh || [];
+      for (let i = 0; i < hits.length; i++) seen[hits[i]] = 1;
+    }
+    for (const k in seen) counts[k] += 1;
+  }
+  return counts;
 }
 function compareAuthors(sort, exclude = false, noQw = false) {
   return (x, y) => {
@@ -390,9 +556,9 @@ function Synopsis({ text, open, toggle, loading }) {
     columnNumber: 5
   }, this);
 }
-function WorkItem({ b, synTick, openSyn, toggleSyn }) {
+function WorkItem({ b, synTick, openSyn, toggleSyn, hit }) {
   void synTick;
-  return /* @__PURE__ */ jsxDEV("div", { className: "ap-work", "data-fav": b.f ? "1" : "0", children: [
+  return /* @__PURE__ */ jsxDEV("div", { className: hit ? "ap-work hit" : "ap-work", "data-fav": b.f ? "1" : "0", "data-hit": hit ? "1" : "0", children: [
     /* @__PURE__ */ jsxDEV("div", { className: "ap-book", style: { background: coverColor(b.t) }, "aria-hidden": "true", children: initial(b.t) }, void 0, false, {
       fileName: "source.canvas.tsx",
       lineNumber: 362,
@@ -419,6 +585,11 @@ function WorkItem({ b, synTick, openSyn, toggleSyn }) {
         /* @__PURE__ */ jsxDEV("span", { className: b.p ? "ap-pages" : "ap-pages none", children: b.p ? fmt(b.p) + " halaman" : "Halaman ?" }, void 0, false)
       ] }, void 0, true),
       /* @__PURE__ */ jsxDEV("div", { className: "ap-badges", children: [
+        hit ? /* @__PURE__ */ jsxDEV("span", { className: "ap-b ap-b-hit", children: "Cocok dengan pencarian" }, void 0, false, {
+          fileName: "source.canvas.tsx",
+          lineNumber: 368,
+          columnNumber: 18
+        }, this) : null,
         b.f ? /* @__PURE__ */ jsxDEV("span", { className: "ap-b ap-b-fav", children: [
           "\u2605 Favorit Baihe Link #",
           b.f
@@ -505,9 +676,15 @@ function AuthorCard(props) {
   const trimmed = hideFav || noQw;
   const nf = trimmed ? visStats(au, hideFav, noQw) : null;
   const shownN = nf ? nf.n : au.n;
+  const hitSet = props.hitSet || null;
   const works = useMemo(() => {
     const list = au.books.map((i) => BOOKS[i]).filter((b) => !workHidden(b, hideFav, noQw));
     list.sort((x, y) => {
+      if (hitSet) {
+        const hx = hitSet.has(x.i) ? 1 : 0;
+        const hy = hitSet.has(y.i) ? 1 : 0;
+        if (hx !== hy) return hy - hx;
+      }
       const fx = x.f > 0 ? 1 : 0;
       const fy = y.f > 0 ? 1 : 0;
       if (fx !== fy) return fy - fx;
@@ -515,7 +692,7 @@ function AuthorCard(props) {
       return y.p - x.p || x.t.localeCompare(y.t, "id");
     });
     return list;
-  }, [au, hideFav, noQw]);
+  }, [au, hideFav, noQw, hitSet]);
   const medal = rank === 1 ? " gold" : rank === 2 ? " silver" : rank === 3 ? " bronze" : "";
   const visible = works.slice(0, props.shown);
   return /* @__PURE__ */ jsxDEV("article", { className: "ap-card", "data-rank": rank, "data-key": au.key, "data-n": shownN, "data-fav": au.fav, "data-pages": nf ? nf.pages : au.pages, "data-nonfav": hideFav ? "1" : "0", style: { ["--acc"]: coverColor(au.name) }, children: [
@@ -546,6 +723,11 @@ function AuthorCard(props) {
           fileName: "source.canvas.tsx",
           lineNumber: 421,
           columnNumber: 32
+        }, this) : null,
+        props.matchHint ? /* @__PURE__ */ jsxDEV("div", { className: "ap-match", children: props.matchHint }, void 0, false, {
+          fileName: "source.canvas.tsx",
+          lineNumber: 422,
+          columnNumber: 11
         }, this) : null
       ] }, void 0, true, {
         fileName: "source.canvas.tsx",
@@ -691,7 +873,7 @@ function AuthorCard(props) {
         lineNumber: 445,
         columnNumber: 11
       }, this),
-      visible.map((b) => /* @__PURE__ */ jsxDEV(WorkItem, { b, synTick: props.synTick, openSyn: !!props.openSyn["b" + b.i], toggleSyn: () => props.toggleSyn("b" + b.i) }, b.i, false, {
+      visible.map((b) => /* @__PURE__ */ jsxDEV(WorkItem, { b, hit: !!(hitSet && hitSet.has(b.i)), synTick: props.synTick, openSyn: !!props.openSyn["b" + b.i], toggleSyn: () => props.toggleSyn("b" + b.i) }, b.i, false, {
         fileName: "source.canvas.tsx",
         lineNumber: 450,
         columnNumber: 13
@@ -772,6 +954,8 @@ function LoadedApp() {
   const [favMode, setFavMode] = useState("all");
   const [noQw, setNoQw] = useState(false);
   const [tropes, setTropes] = useState([]);
+  const [showAllTropes, setShowAllTropes] = useState(false);
+  const [tropeQ, setTropeQ] = useState("");
   const [openKeys, setOpenKeys] = useState({});
   const [shownWorks, setShownWorks] = useState({});
   const [openSyn, setOpenSyn] = useState({});
@@ -804,12 +988,40 @@ function LoadedApp() {
     list.forEach((a, i) => ranks.set(a.key, i + 1));
     return { list, ranks };
   }, [filtered, sort, favMode, noQw]);
-  const nq = norm(q.trim());
+  const rawQ = q.trim();
+  const nq = norm(rawQ);
+  const tq = ntitle(rawQ);
   const searching = nq.length > 0;
+  const urlQuery = searching && looksLikeUrl(rawQ);
+  const searchInfo = useMemo(() => {
+    const hits = /* @__PURE__ */ new Map();
+    const viaNovel = /* @__PURE__ */ new Set();
+    if (!searching) return { hits, viaNovel, urlMiss: false, novelMatch: false };
+    const addHit = (bookIndex) => {
+      const au = BOOK_AUTHOR[bookIndex];
+      if (!au) return;
+      let set = hits.get(au.key);
+      if (!set) {
+        set = /* @__PURE__ */ new Set();
+        hits.set(au.key, set);
+      }
+      set.add(bookIndex);
+      viaNovel.add(au.key);
+    };
+    const urlBooks = findBooksByUrl(rawQ);
+    for (let i = 0; i < urlBooks.length; i++) addHit(urlBooks[i]);
+    if (!urlQuery) {
+      for (let i = 0; i < BOOKS.length; i++) {
+        if (bookTitleHit(BOOKS[i], tq)) addHit(i);
+      }
+    }
+    return { hits, viaNovel, urlMiss: urlQuery && urlBooks.length === 0, novelMatch: viaNovel.size > 0 };
+  }, [searching, rawQ, tq, urlQuery]);
   const results = useMemo(() => {
     if (!searching) return ranked.list;
-    return ranked.list.filter((a) => a.search.indexOf(nq) >= 0);
-  }, [ranked, searching, nq]);
+    return ranked.list.filter((a) => a.search.indexOf(nq) >= 0 || searchInfo.viaNovel.has(a.key));
+  }, [ranked, searching, nq, searchInfo]);
+  const autoOpenNovel = searching && results.length > 0 && results.length <= 5 && searchInfo.novelMatch;
   const end = Math.min(limit, results.length);
   const start = Math.min(offset, Math.max(0, end - 1));
   const visible = results.slice(start, end);
@@ -827,10 +1039,28 @@ function LoadedApp() {
     setOffset(nextStart);
     if (end - nextStart > WINDOW_N) setLimit(nextStart + WINDOW_N);
   }
-  const tropeCounts = useMemo(() => {
-    const nfOnly = favMode === "exclude";
-    return TROPE_FILTERS.map((tf, ti) => AUTHORS.filter((a) => favModeOk(a, favMode, noQw) && authorHasTrope(a, ti, nfOnly, noQw)).length);
-  }, [favMode, noQw]);
+  const tropeCounts = useMemo(() => countTropes(favMode, noQw), [favMode, noQw]);
+  const tropeNQ = ntitle(tropeQ);
+  const orderedTropes = useMemo(() => {
+    const list = TROPE_FILTERS.map((tf, ti) => ({ tf, ti, n: tropeCounts[ti] || 0 }));
+    list.sort((x, y) => y.n - x.n || x.tf.label.localeCompare(y.tf.label, "id"));
+    return list;
+  }, [tropeCounts]);
+  const visibleTropes = useMemo(() => {
+    const selected = {};
+    for (const id of tropes) selected[id] = 1;
+    let list = orderedTropes.filter((x) => x.n > 0 || selected[x.tf.id]);
+    if (tropeNQ) list = list.filter((x) => ntitle(x.tf.label).indexOf(tropeNQ) >= 0);
+    if (!showAllTropes && !tropeNQ) {
+      const top = list.slice(0, TROPE_PREVIEW_N);
+      const seen = {};
+      for (const x of top) seen[x.tf.id] = 1;
+      for (const x of list) if (selected[x.tf.id] && !seen[x.tf.id]) top.push(x);
+      return top;
+    }
+    return list;
+  }, [orderedTropes, tropes, tropeNQ, showAllTropes]);
+  const tropeTotal = orderedTropes.filter((x) => x.n > 0).length;
   const favPillCounts = useMemo(() => {
     const tis = tropes.map((id) => TROPE_FILTERS.findIndex((t) => t.id === id)).filter((i) => i >= 0);
     const base = AUTHORS.filter((a) => tis.every((ti) => authorHasTrope(a, ti)));
@@ -844,8 +1074,24 @@ function LoadedApp() {
   }
   function clearSearch() {
     setQ("");
+    setOpenKeys({});
     resetPage();
     if (inputRef.current) inputRef.current.focus();
+  }
+  function matchHintFor(au) {
+    const set = searchInfo.hits.get(au.key);
+    if (!set || !set.size) return "";
+    const titles = [];
+    set.forEach((i) => {
+      if (BOOKS[i] && BOOKS[i].t) titles.push(BOOKS[i].t);
+    });
+    if (!titles.length) return "";
+    if (titles.length === 1) return "Cocok lewat novel: " + titles[0];
+    return "Cocok lewat " + fmt(titles.length) + " novel, termasuk " + titles[0];
+  }
+  function cardIsOpen(au) {
+    if (Object.prototype.hasOwnProperty.call(openKeys, au.key)) return !!openKeys[au.key];
+    return !!(autoOpenNovel && searchInfo.viaNovel.has(au.key));
   }
   const sortLabel = (SORTS.find((s) => s.id === sort) || SORTS[0]).label;
   const filterLabel = (favMode === "only" ? " \xB7 Hanya Rak Favorit Baihe" : favMode === "exclude" ? " \xB7 Tanpa Karya Rak Favorit Baihe" : "") + (noQw ? " \xB7 Tanpa Quick Wear" : "") + (tropes.length ? " \xB7 Trope: " + tropes.map((id) => (TROPE_FILTERS.find((t) => t.id === id) || TROPE_FILTERS[0]).label).join(" + ") : "");
@@ -869,7 +1115,7 @@ function LoadedApp() {
           lineNumber: 531,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ jsxDEV("p", { className: "ap-sub", children: "Lihat penulis Baihe teratas dari seluruh koleksi: paling banyak masuk Favorit Baihe Link, paling produktif, atau dengan total halaman terbanyak. Buka profil tiap penulis untuk melihat trope andalannya dan semua karyanya lengkap dengan sinopsis bahasa Indonesia." }, void 0, false, {
+        /* @__PURE__ */ jsxDEV("p", { className: "ap-sub", children: "Lihat penulis Baihe teratas dari seluruh koleksi: paling banyak masuk Favorit Baihe Link, paling produktif, atau dengan total halaman terbanyak. Cari lewat nama penulis, judul novel, atau tautan; penulis yang cocok tetap tampil bersama semua karyanya. Buka profil tiap penulis untuk melihat trope andalannya dan semua karyanya lengkap dengan sinopsis bahasa Indonesia." }, void 0, false, {
           fileName: "source.canvas.tsx",
           lineNumber: 532,
           columnNumber: 11
@@ -961,8 +1207,9 @@ function LoadedApp() {
             lineNumber: 548,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ jsxDEV("input", { ref: inputRef, className: "ap-input", type: "search", value: q, placeholder: "Cari nama penulis mana pun\u2026", "aria-label": "Cari nama penulis", onChange: (e) => {
+          /* @__PURE__ */ jsxDEV("input", { ref: inputRef, className: "ap-input", type: "search", value: q, placeholder: "Cari nama penulis, judul novel, atau tautan\u2026", "aria-label": "Cari nama penulis, judul novel, atau tautan novel", onChange: (e) => {
             setQ(e.target.value);
+            setOpenKeys({});
             resetPage();
           } }, void 0, false, {
             fileName: "source.canvas.tsx",
@@ -1022,7 +1269,7 @@ function LoadedApp() {
             lineNumber: 692,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ jsxDEV("div", { className: "ap-chips", children: [
+          /* @__PURE__ */ jsxDEV("div", { className: "ap-favchips", children: [
             /* @__PURE__ */ jsxDEV("button", { type: "button", "data-favmode": "only", className: favMode === "only" ? "ap-chip fav on" : "ap-chip fav", "aria-pressed": favMode === "only", onClick: () => {
               setFavMode(favMode === "only" ? "all" : "only");
               resetPage();
@@ -1049,11 +1296,18 @@ function LoadedApp() {
                 fileName: "source.canvas.tsx",
                 lineNumber: 694,
                 columnNumber: 300
-              }, this),
-            /* @__PURE__ */ jsxDEV("button", { type: "button", "data-qw": "exclude", className: noQw ? "ap-chip nofav on" : "ap-chip nofav", "aria-pressed": noQw, onClick: () => { setNoQw(!noQw); resetPage(); }, children: [noQw ? "\u2713 " : "\u2298 ", "Kecualikan Quick Wear / Lintas Dunia Cepat"] }, void 0, true),
+              }, this)
             ] }, void 0, true, {
               fileName: "source.canvas.tsx",
               lineNumber: 694,
+              columnNumber: 15
+            }, this),
+            /* @__PURE__ */ jsxDEV("button", { type: "button", "data-qw": "exclude", className: noQw ? "ap-chip nofav on" : "ap-chip nofav", "aria-pressed": noQw, onClick: () => {
+              setNoQw(!noQw);
+              resetPage();
+            }, children: [noQw ? "\u2713 " : "\u2298 ", "Kecualikan Quick Wear / Lintas Dunia Cepat"] }, void 0, true, {
+              fileName: "source.canvas.tsx",
+              lineNumber: 695,
               columnNumber: 15
             }, this)
           ] }, void 0, true, {
@@ -1079,20 +1333,49 @@ function LoadedApp() {
             lineNumber: 563,
             columnNumber: 13
           }, this),
+          /* @__PURE__ */ jsxDEV("div", { className: "ap-trope-tools", children: [
+            /* @__PURE__ */ jsxDEV("input", { className: "ap-trope-search", type: "search", value: tropeQ, placeholder: "Cari trope\u2026", "aria-label": "Cari trope", onChange: (e) => setTropeQ(e.target.value) }, void 0, false, {
+              fileName: "source.canvas.tsx",
+              lineNumber: 564,
+              columnNumber: 15
+            }, this),
+            tropes.length ? /* @__PURE__ */ jsxDEV("button", { type: "button", className: "ap-chip more", onClick: () => {
+              setTropes([]);
+              resetPage();
+            }, children: "Hapus trope terpilih" }, void 0, false, {
+              fileName: "source.canvas.tsx",
+              lineNumber: 565,
+              columnNumber: 15
+            }, this) : null
+          ] }, void 0, true, {
+            fileName: "source.canvas.tsx",
+            lineNumber: 564,
+            columnNumber: 13
+          }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "ap-chips", children: [
-            TROPE_FILTERS.map((tf, ti) => /* @__PURE__ */ jsxDEV("button", { type: "button", "data-trope": tf.id, className: tropes.indexOf(tf.id) >= 0 ? "ap-chip on" : "ap-chip", "aria-pressed": tropes.indexOf(tf.id) >= 0, onClick: () => toggleTrope(tf.id), children: [
-              tf.label,
+            visibleTropes.map((x) => /* @__PURE__ */ jsxDEV("button", { type: "button", "data-trope": x.tf.id, className: tropes.indexOf(x.tf.id) >= 0 ? "ap-chip on" : "ap-chip", "aria-pressed": tropes.indexOf(x.tf.id) >= 0, onClick: () => toggleTrope(x.tf.id), children: [
+              x.tf.label,
               " ",
-              /* @__PURE__ */ jsxDEV("span", { className: "cnt", children: fmt(tropeCounts[ti]) }, void 0, false, {
+              /* @__PURE__ */ jsxDEV("span", { className: "cnt", children: fmt(x.n) }, void 0, false, {
                 fileName: "source.canvas.tsx",
                 lineNumber: 567,
                 columnNumber: 224
               }, this)
-            ] }, tf.id, true, {
+            ] }, x.tf.id, true, {
               fileName: "source.canvas.tsx",
               lineNumber: 567,
               columnNumber: 17
-            }, this))
+            }, this)),
+            !visibleTropes.length ? /* @__PURE__ */ jsxDEV("div", { className: "ap-trope-empty", children: "Tidak ada trope yang cocok dengan pencarian ini." }, void 0, false, {
+              fileName: "source.canvas.tsx",
+              lineNumber: 568,
+              columnNumber: 15
+            }, this) : null,
+            !tropeNQ && tropeTotal > TROPE_PREVIEW_N ? /* @__PURE__ */ jsxDEV("button", { type: "button", className: "ap-chip more", onClick: () => setShowAllTropes(!showAllTropes), children: showAllTropes ? "Sembunyikan trope lainnya" : "Lihat semua trope (" + fmt(tropeTotal) + ")" }, void 0, false, {
+              fileName: "source.canvas.tsx",
+              lineNumber: 569,
+              columnNumber: 15
+            }, this) : null
           ] }, void 0, true, {
             fileName: "source.canvas.tsx",
             lineNumber: 564,
@@ -1116,7 +1399,9 @@ function LoadedApp() {
         }, this),
         " penulis cocok dengan \u201C",
         q.trim(),
-        "\u201D \xB7 nomor peringkat mengikuti urutan ",
+        "\u201D",
+        searchInfo.novelMatch ? " \xB7 karya lain penulis tetap ditampilkan" : "",
+        " \xB7 nomor peringkat mengikuti urutan ",
         /* @__PURE__ */ jsxDEV("b", { children: sortLabel }, void 0, false, {
           fileName: "source.canvas.tsx",
           lineNumber: 575,
@@ -1163,8 +1448,10 @@ function LoadedApp() {
           hideFav: favMode === "exclude",
           noQw,
           rank: ranked.ranks.get(au.key) || 0,
-          open: !!openKeys[au.key],
-          toggle: () => setOpenKeys((cur) => ({ ...cur, [au.key]: !cur[au.key] })),
+          open: cardIsOpen(au),
+          toggle: () => setOpenKeys((cur) => ({ ...cur, [au.key]: !cardIsOpen(au) })),
+          hitSet: searchInfo.hits.get(au.key) || null,
+          matchHint: searching ? matchHintFor(au) : "",
           synTick,
           shown: shownWorks[au.key] || WORKS_STEP,
           showMore: () => setShownWorks((cur) => ({ ...cur, [au.key]: (cur[au.key] || WORKS_STEP) + WORKS_STEP })),
@@ -1183,7 +1470,7 @@ function LoadedApp() {
         fileName: "source.canvas.tsx",
         lineNumber: 582,
         columnNumber: 11
-      }, this) : /* @__PURE__ */ jsxDEV("div", { className: "ap-empty", children: searching ? "Tidak ada penulis yang cocok. Coba sebagian nama saja, atau hapus saringan." : "Tidak ada penulis yang cocok dengan saringan ini. Coba kurangi trope yang dipilih." }, void 0, false, {
+      }, this) : /* @__PURE__ */ jsxDEV("div", { className: "ap-empty", children: searchInfo.urlMiss ? "Tautan ini tidak ditemukan di Koleksi Baihe. Pastikan tautannya dari 52shuku, atau coba tempel judul novelnya." : searching ? "Tidak ada penulis yang cocok. Coba nama penulis, judul novel, atau tautan 52shuku, atau hapus saringan." : "Tidak ada penulis yang cocok dengan saringan ini. Coba kurangi trope yang dipilih." }, void 0, false, {
         fileName: "source.canvas.tsx",
         lineNumber: 599,
         columnNumber: 11
@@ -1200,7 +1487,7 @@ function LoadedApp() {
         lineNumber: 603,
         columnNumber: 11
       }, this) : null,
-      /* @__PURE__ */ jsxDEV("p", { className: "ap-note", children: "Peringkat dihitung dari seluruh novel di Koleksi Baihe. \u201CTerbanyak di Favorit\u201D mengurutkan jumlah novel penulis yang masuk Favorit Baihe Link (jika sama, jumlah novel lebih banyak didahulukan). Nama penulis dengan ejaan berbeda tetapi aksara aslinya sama digabung menjadi satu. Trope andalan adalah genre & trope yang paling khas di karya penulis tersebut." }, void 0, false, {
+      /* @__PURE__ */ jsxDEV("p", { className: "ap-note", children: "Peringkat dihitung dari seluruh novel di Koleksi Baihe. \u201CTerbanyak di Favorit\u201D mengurutkan jumlah novel penulis yang masuk Favorit Baihe Link (jika sama, jumlah novel lebih banyak didahulukan). Nama penulis dengan ejaan berbeda tetapi aksara aslinya sama digabung menjadi satu. Pencarian menerima nama penulis, judul novel (termasuk judul asli dan judul lain), atau tautan novel. Jika cocok lewat judul atau tautan, penulis tetap tampil bersama karya lainnya yang lolos saringan. Trope andalan adalah genre & trope yang paling khas di karya penulis tersebut." }, void 0, false, {
         fileName: "source.canvas.tsx",
         lineNumber: 608,
         columnNumber: 9
