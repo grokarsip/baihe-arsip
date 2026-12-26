@@ -596,13 +596,13 @@ function LoadedApp() {
     }
     let cand = pool.filter((b) => !seen.current.has(b.i));
     let msg = "";
-    if (cand.length < Math.min(3, pool.length)) {
+    if (cand.length < Math.min(10, pool.length)) {
       for (const b of pool) seen.current.delete(b.i);
       cand = pool.filter((b) => current.indexOf(b.i) < 0);
-      if (cand.length < Math.min(3, pool.length)) cand = pool.slice();
+      if (cand.length < Math.min(10, pool.length)) cand = pool.slice();
       msg = "Semua novel yang cocok sudah pernah muncul, jadi acakan dimulai lagi dari awal.";
     }
-    const picks = pickRandom(cand, Math.min(3, cand.length));
+    const picks = pickRandom(cand, Math.min(10, cand.length));
     for (const b of picks) seen.current.add(b.i);
     const n = rollNo + 1;
     setRollNo(n);
@@ -636,12 +636,12 @@ function LoadedApp() {
         }, this),
         /* @__PURE__ */ jsxDEV("p", { className: "fb-sub", children: [
           "Lagi bingung mau baca apa? Pilih latar, mood atau genre, dan panjang halaman, lalu tekan ",
-          /* @__PURE__ */ jsxDEV("b", { children: "Acak 3 Rekomendasi" }, void 0, false, {
+          /* @__PURE__ */ jsxDEV("b", { children: "Acak 10 Rekomendasi" }, void 0, false, {
             fileName: "source.canvas.tsx",
             lineNumber: 501,
             columnNumber: 122
           }, this),
-          " untuk mendapat 3 novel Baihe acak yang cocok dari ",
+          " untuk mendapat 10 novel Baihe acak yang cocok dari ",
           favOnly ? "koleksi Favorit Baihe Link" : "seluruh " + fmt(TOTAL) + " novel",
           ", lengkap dengan sinopsis panjang bahasa Indonesia."
         ] }, void 0, true, {
@@ -875,7 +875,7 @@ function LoadedApp() {
               lineNumber: 558,
               columnNumber: 15
             }, this),
-            rollNo ? "Acak 3 Lagi" : "Acak 3 Rekomendasi"
+            rollNo ? "Acak 10 Lagi" : "Acak 10 Rekomendasi"
           ] }, void 0, true, {
             fileName: "source.canvas.tsx",
             lineNumber: 557,
@@ -921,11 +921,13 @@ function LoadedApp() {
             lineNumber: 568,
             columnNumber: 50
           }, this),
-          " \xB7 3 rekomendasi dari ",
+          " \xB7 ",
+          current.length,
+          " rekomendasi dari ",
           /* @__PURE__ */ jsxDEV("b", { children: selLabel }, void 0, false, {
             fileName: "source.canvas.tsx",
             lineNumber: 568,
-            columnNumber: 88
+            columnNumber: 103
           }, this)
         ] }, void 0, true, {
           fileName: "source.canvas.tsx",
@@ -951,7 +953,7 @@ function LoadedApp() {
         columnNumber: 13
       }, this) : /* @__PURE__ */ jsxDEV("div", { className: "fb-empty", children: [
         "Belum ada acakan. Pilih mood, lalu tekan ",
-        /* @__PURE__ */ jsxDEV("b", { children: "Acak 3 Rekomendasi" }, void 0, false, {
+        /* @__PURE__ */ jsxDEV("b", { children: "Acak 10 Rekomendasi" }, void 0, false, {
           fileName: "source.canvas.tsx",
           lineNumber: 578,
           columnNumber: 80
