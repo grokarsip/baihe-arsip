@@ -1,6 +1,10 @@
 globalThis.__cursorCanvasSourceAnchors={"sourceFile":"source.canvas.tsx"};
 
 
+const QW_IDS = new Set("n106-020 n107-109 n100-043 n106-051 n100-032 r56-069 n100-037 n106-042 n106-031 n105-053 r51-005 r51-029 n103-019 r63-024 r56-021 n101-064 r10-19-the-villain-is-addicted-to-farming r60-024 r36-051 r41-010 b-the-transmigration-missions-are-not-scientific n103-003 r36-040 r41-014 r51-060 r13-13 n89-050 r61-082 n102-027 n101-077 n103-043 n105-019 n103-035 r10-06-villainess-ill-pamper-you r56-066 r56-039 r53-042 r56-095 n106-055 r61-014 r17-17 n102-024 n101-094 r13-37 r13-05 r36-066 n102-087 r41-078 r51-048 r60-098 n112-036 n100-029 n103-045 r31-048 r61-028 n100-069 r51-002 n114-065 r63-058 n105-043 r41-016 r47-003 r36-087 r47-094 r13-28 n103-009 r51-084 r36-038 n95-020 n103-006 n103-075 r51-100 r47-045 r10-38-i-want-to-be-alone-beautifully r57-071 r56-048 r51-034 r41-085 r33-095 r31-059 r51-012 n101-046 n104-083 n106-058 r51-033 r64-018 r41-047 n106-036 r62-033 r51-064 n102-094 n101-033 n105-079 r41-043 r31-008 n103-025 n102-035 n100-042 r61-015 n101-099 r41-019 n107-012 r56-077 r41-090 r62-086 n102-056 n102-097 n100-059 n103-092 n101-096 r41-053 r41-018 n103-077 n101-092 n104-040 r41-032 r41-068 r13-15 r11-24-former-cannon-fodders-self-help-manual n104-005 n105-085 r55-039 n105-029 r13-08 r60-077 n106-093 r41-031 r11-26-little-white-lotus-record-of-courting-disaster n107-028 n102-091 t-chonger n102-069 n104-091 n106-100 n103-056 r36-025 r31-085 n103-032 r52-070 n100-015 r31-037 r31-041 n102-081 n103-049 n105-093 n103-051 n106-026 n101-002 r31-018 r13-25 n107-114 n92-048 r31-030 n107-036 r31-056 n106-005 r41-036 r31-060 n93-096 r56-062 r64-008 r31-071 n103-022 r47-070 n105-100 n106-064 n102-003 n101-041 n112-037 r61-049 r36-049 r47-083 r10-20-dont-be-jealous-i-will-bend-myself r41-039 r56-072 n104-071 r10-30-fall-in-love-with-a-substitute r31-007 r31-054 r31-035 n106-014 r51-001 n106-023 n104-058 n106-070 n100-097 n106-015 n105-055 n106-044 n104-048 n106-010 n106-082 n107-024 r36-017 r36-099 n100-087 r63-062 r42-078 r11-37-get-to-know-your-ex-girlfriend r56-055 n100-024 r31-017 r51-027 r31-080 r51-003 r36-032 r12-10-when-the-green-teas-target-is-the-female-lead r11-30-when-the-heroine-starts-to-be-paranoid r57-056 r42-036 r51-052 r56-043 r11-35-golden-crows-self-cultivation n100-055 n102-005 n101-014 n103-039 n102-029 n101-029 n105-078 n104-024 r63-002 n106-071 n100-051 r63-085 r63-040 n104-073 n102-055 n101-069 n106-024 n103-088 n106-076 n103-046 n94-077 r64-009 n107-092 n104-064 n105-032 n105-042 n107-030 n102-021 n107-094 n104-050 n105-077 r31-025 n101-060 r31-076 r13-01 r51-090 r56-100 n102-049 r31-073 n103-097 n106-006 r13-02 r62-027 n102-086 r61-034 n104-062 r13-14 n105-069 r41-070 r31-078 r41-061 r13-06 r59-079 n101-015 r59-054 n104-095 r36-055 r31-033 n102-043 r31-089 n104-017 r31-045 n106-002 r31-091 n105-025 n104-067 n105-054 r56-025 t-gongzhu r51-080 n100-048 r61-009 r42-029 r56-091 r41-064 n103-031 r51-018 r41-092 n103-063 r51-025 b-miss-cousin-is-always-busy n106-028 r31-038 n100-010 n102-042 n101-037 n102-072 r41-089 n102-096 n102-057 n100-074 r41-021 r31-052 n91-080 r54-066 n105-076 r57-077 r31-036 r61-047 r13-19 n103-078 n105-023 n102-032 r36-043 n104-087 n106-007 n105-087 r56-011 n104-030 r52-097 n102-077 r51-081 n101-051 r51-069 r51-045 n106-054 r41-058 r41-097 n103-086 r41-100 r13-40 n94-069 n105-022 n100-100 r62-097 r61-045 r62-052 r36-067 r62-023 n103-085 n102-058 n105-039 r59-089 r51-032 r52-015 r56-051 r51-083 r41-033 r47-056 r41-013 r41-079 r47-022 r61-070 r51-076 r56-083 r54-020 r42-057 r52-098 r62-004 r41-076 r51-062 r51-015 r52-031 r41-065 r41-040 r41-001 r42-079 r41-046 r31-049 r51-043 r60-008 r62-066 r57-062 r41-030 r41-087 r41-056 r62-038 r47-072 r61-018 r11-40-blame-the-villain-for-being-too-beautiful n105-051 n103-095 n102-025 n101-057 n104-072 n105-098 n105-002 r51-020 r36-090 r31-003 n102-078 n106-084 n105-052 n101-093 r64-005 n105-056 n102-062 r56-065 r36-058 r41-037 r51-055 n100-002 r13-12 r41-003 r13-33 n103-001 r41-052 r36-053 r36-033 r36-060 r51-066 r51-072 r51-051 r63-001 r31-097 n102-012 n102-004 n91-033 n102-018 n106-066 n100-065 n101-098 n102-075 n106-078 n106-022 r59-085 n106-073 r31-062 r56-049 r31-047 r12-08-beauty-manufacturing-system n106-029 r31-013 n102-039 r36-054 r51-041 r41-024 r41-093 n107-100 r41-081 r36-022 n105-030 r41-057 n103-028 n101-017 n105-075 r13-03 n100-090 n106-040 r31-026 r31-065 r37-057 r61-036 r13-16 r10-18-little-cannon-fodder-is-really-panicking-quick-transmigration r31-084 r41-002 r13-20 r31-098 r31-095 r56-078 r51-097 r56-038 r41-099 r41-048 r31-009 r56-054 r10-09-the-vicious-supporting-female-character-and-the-white-lotus-female-lead r13-09 r62-045 r41-088 r42-039 r31-016 r51-068 r51-042 r57-070 r56-030 r62-061 r31-032 r62-043 n107-102 r42-056 r62-013 r33-044 r11-07-abused-female-lead-and-beautiful-villainess-quick-transmigration r60-017 r31-005 r11-20-female-lead-please-let-go-of-the-white-moonlight r56-057 n100-057 n102-088 n105-074 n100-028 n104-086 n102-030 n101-022 n103-027 n100-078 n106-069 n103-040 n107-089 n101-011 n101-056 r11-17-quick-transmigration-fate-trading-system t-xitong r31-068 r51-026 r31-075 n105-099 n101-075 n106-027 n100-053 n100-044 n104-063 n89-065 n101-016 n100-020 n100-080 n107-052 n107-026 n100-007 n95-023 n101-081 n107-002 n107-088 n107-104 n100-016 b-the-overbearing-female-lead-is-cool-and-dazzling".split(" "));
+function isQuickWear(b) {
+  return QW_IDS.has(b.sid);
+}
 const HOME = "../index.html";
 const STORE = "https://cursor.com/canvas/store-8f621708-3bdf-4d5a-a1c4-51efd799d34a/";
 const PENCARI = "./e5329944-d1d2-452b-9dcd-458cc838e0db.html";
@@ -130,7 +134,8 @@ const TROPE_FILTERS = [
 const SORTS = [
   { id: "fav", label: "Terbanyak di Favorit" },
   { id: "prod", label: "Paling Produktif" },
-  { id: "pages", label: "Total Halaman Terbanyak" }
+  { id: "pages", label: "Total Halaman Terbanyak" },
+  { id: "suka", label: "Paling Banyak Suka" }
 ];
 let TAGS = [];
 let GENRES = [];
@@ -326,23 +331,25 @@ function tropeMatchBook(b, ti) {
   for (const t of b.tg) if (tags.indexOf(t) >= 0) return true;
   return TROPE_GENRES[ti].indexOf(b.g) >= 0;
 }
-function authorHasTrope(au, ti, nonFavOnly = false) {
+function authorHasTrope(au, ti, nonFavOnly = false, noQw = false) {
   for (const bi of au.books) {
     const b = BOOKS[bi];
-    if (nonFavOnly && b.f > 0) continue;
+    if (workHidden(b, nonFavOnly, noQw)) continue;
     if (tropeMatchBook(b, ti)) return true;
   }
   return false;
 }
-function compareAuthors(sort, exclude = false) {
+function compareAuthors(sort, exclude = false, noQw = false) {
   return (x, y) => {
     if (x.unknown !== y.unknown) return x.unknown ? 1 : -1;
-    if (exclude) {
-      const nx = nfStats(x), ny = nfStats(y);
+    if (exclude || noQw) {
+      const nx = visStats(x, exclude, noQw), ny = visStats(y, exclude, noQw);
+      if (sort === "suka") return ny.likes - nx.likes || ny.n - nx.n || ny.pages - nx.pages || x.name.localeCompare(y.name);
       if (sort === "fav") return y.fav - x.fav || ny.n - nx.n || ny.pages - nx.pages || x.name.localeCompare(y.name);
       if (sort === "prod") return ny.n - nx.n || y.fav - x.fav || ny.pages - nx.pages || x.name.localeCompare(y.name);
       return ny.pages - nx.pages || ny.n - nx.n || y.fav - x.fav || x.name.localeCompare(y.name);
     }
+    if (sort === "suka") return visStats(y, false, false).likes - visStats(x, false, false).likes || y.n - x.n || y.pages - x.pages || x.name.localeCompare(y.name);
     if (sort === "fav") return y.fav - x.fav || y.n - x.n || y.pages - x.pages || x.name.localeCompare(y.name);
     if (sort === "prod") return y.n - x.n || y.fav - x.fav || y.pages - x.pages || x.name.localeCompare(y.name);
     return y.pages - x.pages || y.n - x.n || y.fav - x.fav || x.name.localeCompare(y.name);
@@ -494,10 +501,12 @@ function WorkItem({ b, synTick, openSyn, toggleSyn }) {
 function AuthorCard(props) {
   const { au, rank, open } = props;
   const hideFav = !!props.hideFav;
-  const nf = hideFav ? nfStats(au) : null;
+  const noQw = !!props.noQw;
+  const trimmed = hideFav || noQw;
+  const nf = trimmed ? visStats(au, hideFav, noQw) : null;
   const shownN = nf ? nf.n : au.n;
   const works = useMemo(() => {
-    const list = au.books.map((i) => BOOKS[i]).filter((b) => !hideFav || !(b.f > 0));
+    const list = au.books.map((i) => BOOKS[i]).filter((b) => !workHidden(b, hideFav, noQw));
     list.sort((x, y) => {
       const fx = x.f > 0 ? 1 : 0;
       const fy = y.f > 0 ? 1 : 0;
@@ -506,7 +515,7 @@ function AuthorCard(props) {
       return y.p - x.p || x.t.localeCompare(y.t, "id");
     });
     return list;
-  }, [au, hideFav]);
+  }, [au, hideFav, noQw]);
   const medal = rank === 1 ? " gold" : rank === 2 ? " silver" : rank === 3 ? " bronze" : "";
   const visible = works.slice(0, props.shown);
   return /* @__PURE__ */ jsxDEV("article", { className: "ap-card", "data-rank": rank, "data-key": au.key, "data-n": shownN, "data-fav": au.fav, "data-pages": nf ? nf.pages : au.pages, "data-nonfav": hideFav ? "1" : "0", style: { ["--acc"]: coverColor(au.name) }, children: [
@@ -555,14 +564,14 @@ function AuthorCard(props) {
           lineNumber: 425,
           columnNumber: 32
         }, this),
-        nf ? " novel di luar Favorit" : " novel"
+        nf ? (hideFav && noQw ? " novel di luar Favorit & Quick Wear" : hideFav ? " novel di luar Favorit" : " novel di luar Quick Wear") : " novel"
       ] }, void 0, true, {
         fileName: "source.canvas.tsx",
         lineNumber: 425,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ nf ? au.fav ? /* @__PURE__ */ jsxDEV("span", { className: "ap-p muted", children: [
-        /* @__PURE__ */ jsxDEV("b", { children: fmt(au.fav) }, void 0, false, { fileName: "source.canvas.tsx", lineNumber: 426, columnNumber: 56 }, this),
+      /* @__PURE__ */ nf ? nf.hiddenFav ? /* @__PURE__ */ jsxDEV("span", { className: "ap-p muted", children: [
+        /* @__PURE__ */ jsxDEV("b", { children: fmt(nf.hiddenFav) }, void 0, false, { fileName: "source.canvas.tsx", lineNumber: 426, columnNumber: 56 }, this),
         " di Favorit (disembunyikan)"
       ] }, void 0, true, { fileName: "source.canvas.tsx", lineNumber: 426, columnNumber: 9 }, this) : null : /* @__PURE__ */ jsxDEV("span", { className: au.fav ? "ap-p fav" : "ap-p", children: [
         /* @__PURE__ */ jsxDEV("b", { children: fmt(au.fav) }, void 0, false, {
@@ -576,6 +585,10 @@ function AuthorCard(props) {
         lineNumber: 426,
         columnNumber: 9
       }, this),
+      nf && nf.hiddenQw ? /* @__PURE__ */ jsxDEV("span", { className: "ap-p muted", children: [
+        /* @__PURE__ */ jsxDEV("b", { children: fmt(nf.hiddenQw) }, void 0, false),
+        " Quick Wear (disembunyikan)"
+      ] }, void 0, true) : null,
       /* @__PURE__ */ jsxDEV("span", { className: "ap-p pages", children: [
         "Rata-rata ",
         /* @__PURE__ */ jsxDEV("b", { children: (nf ? nf.avg : au.avg) ? fmt(nf ? nf.avg : au.avg) : "?" }, void 0, false, {
@@ -655,7 +668,7 @@ function AuthorCard(props) {
         /* @__PURE__ */ jsxDEV("span", { children: [
           fmt(works.length),
           " karya \xB7 ",
-          hideFav ? "hanya karya di luar Rak Favorit Baihe" : "Favorit Baihe Link ditampilkan lebih dulu"
+          hideFav && noQw ? "hanya karya di luar Rak Favorit Baihe & Quick Wear" : hideFav ? "hanya karya di luar Rak Favorit Baihe" : noQw ? "hanya karya di luar Quick Wear / Lintas Dunia Cepat" : "Favorit Baihe Link ditampilkan lebih dulu"
         ] }, void 0, true, {
           fileName: "source.canvas.tsx",
           lineNumber: 446,
@@ -705,32 +718,59 @@ function AuthorCard(props) {
     columnNumber: 5
   }, this);
 }
-function favModeOk(a, mode) {
-  if (mode === "only") return a.fav > 0;
-  if (mode === "exclude") return a.n - a.fav > 0;
+function workHidden(b, hideFav, noQw) {
+  if (hideFav && b.f > 0) return true;
+  if (noQw && isQuickWear(b)) return true;
+  return false;
+}
+function favModeOk(a, mode, noQw = false) {
+  if (mode === "only") {
+    if (!noQw) return a.fav > 0;
+    return a.fav > 0 && visStats(a, false, true).n > 0;
+  }
+  if (mode === "exclude") {
+    if (!noQw) return a.n - a.fav > 0;
+    return visStats(a, true, true).n > 0;
+  }
+  if (noQw) return visStats(a, false, true).n > 0;
   return true;
 }
-var NF_CACHE = /* @__PURE__ */ new WeakMap();
-function nfStats(a) {
-  let s = NF_CACHE.get(a);
+var VIS_CACHE = /* @__PURE__ */ new WeakMap();
+function visStats(a, hideFav, noQw) {
+  let m = VIS_CACHE.get(a);
+  if (!m) {
+    m = /* @__PURE__ */ new Map();
+    VIS_CACHE.set(a, m);
+  }
+  const key = (hideFav ? "f" : "") + (noQw ? "q" : "");
+  let s = m.get(key);
   if (!s) {
-    let n = 0, pages = 0, withPages = 0;
+    let n = 0, pages = 0, withPages = 0, likes = 0, hiddenFav = 0, hiddenQw = 0;
     for (const bi of a.books) {
       const b = BOOKS[bi];
-      if (b.f > 0) continue;
+      if (workHidden(b, hideFav, noQw)) {
+        if (hideFav && b.f > 0) hiddenFav += 1;
+        else if (noQw && isQuickWear(b)) hiddenQw += 1;
+        continue;
+      }
       n += 1;
+      likes += b.l || 0;
       if (b.p > 0) { pages += b.p; withPages += 1; }
     }
-    s = { n, pages, avg: withPages ? Math.round(pages / withPages) : 0 };
-    NF_CACHE.set(a, s);
+    s = { n, pages, avg: withPages ? Math.round(pages / withPages) : 0, likes, hiddenFav, hiddenQw };
+    m.set(key, s);
   }
   return s;
+}
+function nfStats(a) {
+  return visStats(a, true, false);
 }
 function LoadedApp() {
   const { dark, css } = useThemeCss();
   const [q, setQ] = useState("");
   const [sort, setSort] = useState("fav");
   const [favMode, setFavMode] = useState("all");
+  const [noQw, setNoQw] = useState(false);
   const [tropes, setTropes] = useState([]);
   const [openKeys, setOpenKeys] = useState({});
   const [shownWorks, setShownWorks] = useState({});
@@ -756,14 +796,14 @@ function LoadedApp() {
   const filtered = useMemo(() => {
     const tis = tropes.map((id) => TROPE_FILTERS.findIndex((t) => t.id === id)).filter((i) => i >= 0);
     const nfOnly = favMode === "exclude";
-    return AUTHORS.filter((a) => favModeOk(a, favMode) && tis.every((ti) => authorHasTrope(a, ti, nfOnly)));
-  }, [favMode, tropes]);
+    return AUTHORS.filter((a) => favModeOk(a, favMode, noQw) && tis.every((ti) => authorHasTrope(a, ti, nfOnly, noQw)));
+  }, [favMode, tropes, noQw]);
   const ranked = useMemo(() => {
-    const list = filtered.slice().sort(compareAuthors(sort, favMode === "exclude"));
+    const list = filtered.slice().sort(compareAuthors(sort, favMode === "exclude", noQw));
     const ranks = /* @__PURE__ */ new Map();
     list.forEach((a, i) => ranks.set(a.key, i + 1));
     return { list, ranks };
-  }, [filtered, sort, favMode]);
+  }, [filtered, sort, favMode, noQw]);
   const nq = norm(q.trim());
   const searching = nq.length > 0;
   const results = useMemo(() => {
@@ -789,8 +829,8 @@ function LoadedApp() {
   }
   const tropeCounts = useMemo(() => {
     const nfOnly = favMode === "exclude";
-    return TROPE_FILTERS.map((tf, ti) => AUTHORS.filter((a) => favModeOk(a, favMode) && authorHasTrope(a, ti, nfOnly)).length);
-  }, [favMode]);
+    return TROPE_FILTERS.map((tf, ti) => AUTHORS.filter((a) => favModeOk(a, favMode, noQw) && authorHasTrope(a, ti, nfOnly, noQw)).length);
+  }, [favMode, noQw]);
   const favPillCounts = useMemo(() => {
     const tis = tropes.map((id) => TROPE_FILTERS.findIndex((t) => t.id === id)).filter((i) => i >= 0);
     const base = AUTHORS.filter((a) => tis.every((ti) => authorHasTrope(a, ti)));
@@ -808,7 +848,7 @@ function LoadedApp() {
     if (inputRef.current) inputRef.current.focus();
   }
   const sortLabel = (SORTS.find((s) => s.id === sort) || SORTS[0]).label;
-  const filterLabel = (favMode === "only" ? " \xB7 Hanya Rak Favorit Baihe" : favMode === "exclude" ? " \xB7 Tanpa Karya Rak Favorit Baihe" : "") + (tropes.length ? " \xB7 Trope: " + tropes.map((id) => (TROPE_FILTERS.find((t) => t.id === id) || TROPE_FILTERS[0]).label).join(" + ") : "");
+  const filterLabel = (favMode === "only" ? " \xB7 Hanya Rak Favorit Baihe" : favMode === "exclude" ? " \xB7 Tanpa Karya Rak Favorit Baihe" : "") + (noQw ? " \xB7 Tanpa Quick Wear" : "") + (tropes.length ? " \xB7 Trope: " + tropes.map((id) => (TROPE_FILTERS.find((t) => t.id === id) || TROPE_FILTERS[0]).label).join(" + ") : "");
   const root = dark ? "ap-root ap-dark" : "ap-root";
   const totalAuthorsShown = PREVIEW ? AUTHORS.length : known.length;
   return /* @__PURE__ */ jsxDEV("div", { className: root, children: [
@@ -1009,7 +1049,8 @@ function LoadedApp() {
                 fileName: "source.canvas.tsx",
                 lineNumber: 694,
                 columnNumber: 300
-              }, this)
+              }, this),
+            /* @__PURE__ */ jsxDEV("button", { type: "button", "data-qw": "exclude", className: noQw ? "ap-chip nofav on" : "ap-chip nofav", "aria-pressed": noQw, onClick: () => { setNoQw(!noQw); resetPage(); }, children: [noQw ? "\u2713 " : "\u2298 ", "Kecualikan Quick Wear / Lintas Dunia Cepat"] }, void 0, true),
             ] }, void 0, true, {
               fileName: "source.canvas.tsx",
               lineNumber: 694,
@@ -1120,6 +1161,7 @@ function LoadedApp() {
         {
           au,
           hideFav: favMode === "exclude",
+          noQw,
           rank: ranked.ranks.get(au.key) || 0,
           open: !!openKeys[au.key],
           toggle: () => setOpenKeys((cur) => ({ ...cur, [au.key]: !cur[au.key] })),

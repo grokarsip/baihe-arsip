@@ -6,11 +6,6 @@
   var SKIP = {
     "1345b7ad-55fb-47af-8b72-28fe1fe61d56": 1,
     "26394dbe-f874-4f6d-a454-5fe48cea8ac6": 1,
-    "e6add9d7-9a91-4859-bd17-c4d7f5d2f798": 1,
-    "5cda8125-c301-4b4a-a182-087f080b750f": 1,
-    "6c82593f-e511-4e58-80a1-8df0de8ab36c": 1,
-    "0bcba68c-5686-4f63-ae2f-156334691ee9": 1,
-    "8903aaff-3b76-4eef-b993-561d7e8441de": 1,
     "2ecf1ae2-0f7a-44b9-b063-8eca7c4c1179": 1,
     "9b2f918e-1695-4569-837d-24fdf5759817": 1,
     "7862c223-aac1-411d-8af1-023ba2c9033c": 1,
@@ -25,6 +20,108 @@
   if (!inPages || file === "" || file === "index.html") return;
   var pageId = file.replace(/\.html?$/i, "");
   if (SKIP[pageId]) return;
+
+  // Rak Favorit 01–05: hanya pil Quick Wear + urutan suka (tanpa pil Kecualikan Rak Favorit).
+  var FAV_SHELF = {
+    "e6add9d7-9a91-4859-bd17-c4d7f5d2f798": 1,
+    "5cda8125-c301-4b4a-a182-087f080b750f": 1,
+    "6c82593f-e511-4e58-80a1-8df0de8ab36c": 1,
+    "0bcba68c-5686-4f63-ae2f-156334691ee9": 1,
+    "8903aaff-3b76-4eef-b993-561d7e8441de": 1
+  };
+  var showFavPill = !FAV_SHELF[pageId];
+  // Novel Baihe Paling Banyak Disukai sudah terurut dari yang paling banyak disukai.
+  var showSortPill = pageId !== "2afeee0b-4aea-45c4-be4e-ab57257c19db";
+
+  var qwActive = false;
+  var qwBtn = null;
+  var sortLikes = false;
+  var sortBtn = null;
+  var ordSeq = 0;
+  var QW_RE = /快穿|\b(quick\s*wear|lintas\s+(?:dunia\s+)?cepat|cepat\s+lewat|pakaian\s+cepat|transmigrasi\s+cepat|ku[àa]i\s*chu[āa]n)\b/i;
+  var DATA = null;
+  var qwSlugSet = null;
+  var qwTitleSet = null;
+
+  function normT(s) {
+    return String(s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\u3400-\u9fff]+/g, " ").trim();
+  }
+  var dataPromise = null;
+  function ensureData() {
+    if (!dataPromise) {
+      dataPromise = new Promise(function (resolve) {
+        if (window.__baiheShelfData) return resolve(window.__baiheShelfData);
+        var sc = document.createElement("script");
+        sc.src = "../assets/shelf-filter-data.js";
+        sc.onload = function () { resolve(window.__baiheShelfData || null); };
+        sc.onerror = function () { resolve(null); };
+        (document.head || document.documentElement).appendChild(sc);
+      }).then(function (d) {
+        DATA = d;
+        qwSlugSet = new Set((d && d.qw) || []);
+        qwTitleSet = new Set((d && d.qwt) || []);
+        return d;
+      });
+    }
+    return dataPromise;
+  }
+
+  function cardSlugs(card) {
+    var out = [];
+    var links = card.querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) {
+      var k = slugOf(links[i].getAttribute("href") || links[i].href);
+      if (k) out.push(k);
+    }
+    return out;
+  }
+  function cardTitles(card) {
+    var out = [];
+    var els = card.querySelectorAll(".gy-t, .gy-o, .xs-title, .xs-orig, h3");
+    for (var i = 0; i < els.length; i++) out.push(els[i].textContent || "");
+    return out;
+  }
+  function isQw(card) {
+    var slugs = cardSlugs(card);
+    if (qwSlugSet) {
+      for (var i = 0; i < slugs.length; i++) if (qwSlugSet.has(slugs[i])) return true;
+    }
+    var titles = cardTitles(card);
+    for (var j = 0; j < titles.length; j++) {
+      if (QW_RE.test(titles[j])) return true;
+      if (qwTitleSet && qwTitleSet.has(normT(titles[j]))) return true;
+      var parts = String(titles[j]).split(" · ");
+      if (qwTitleSet && parts.length > 1 && qwTitleSet.has(normT(parts[0]))) return true;
+    }
+    var g = card.querySelector(".gy-b-genre, .xs-genre");
+    if (g && /^(quick wear|lintas dunia cepat)$/i.test((g.textContent || "").trim())) return true;
+    return false;
+  }
+  function likesOfCard(card) {
+    var txt = card.textContent || "";
+    var m = txt.match(/[\d.,]+\s*suka/i);
+    if (m) {
+      var v = parseInt(m[0].replace(/[^\d]/g, ""), 10);
+      if (v > 0) return v;
+    }
+    if (DATA && DATA.ls) {
+      var slugs = cardSlugs(card);
+      for (var i = 0; i < slugs.length; i++) if (DATA.ls[slugs[i]]) return DATA.ls[slugs[i]];
+    }
+    if (DATA && DATA.lt) {
+      var titles = cardTitles(card);
+      for (var j = 0; j < titles.length; j++) {
+        var n = normT(titles[j]);
+        if (DATA.lt[n]) return DATA.lt[n];
+      }
+    }
+    return 0;
+  }
+  function hiddenByFilter(card) {
+    if (active && showFavPill && isFav(card)) return true;
+    if (qwActive && isQw(card)) return true;
+    return false;
+  }
 
   var RANK = {
     "2afeee0b-4aea-45c4-be4e-ab57257c19db": 1,
@@ -235,9 +332,10 @@
       ".xf-pill{display:inline-flex;align-items:center;gap:6px;max-width:100%;border:1px solid #d9cbe8;background:#f7f3fb;color:#5b4a8a;font:inherit;font-size:13px;font-weight:800;border-radius:999px;padding:8px 13px;min-height:38px;cursor:pointer;line-height:1.3;text-align:left;white-space:normal}",
       ".xf-pill.on{background:#5b4a8a;border-color:#5b4a8a;color:#fff}",
       ".xf-pill .xf-n{font-weight:800;opacity:.9}",
+      ".xf-pill.xf-sort.on{background:#b0446f;border-color:#b0446f;color:#fff}",
       "article.xf-fav-hidden{display:none !important}",
       ".xf-empty{margin:8px 0 0;font-size:13.5px;color:#5b6b73}",
-      "@media (prefers-color-scheme: dark){.xf-pill{background:#241f2e;border-color:#5a4a78;color:#d4c6f0}.xf-pill.on{background:#7b68b8;border-color:#7b68b8;color:#fff}.xf-empty{color:#c5b8be}}"
+      "@media (prefers-color-scheme: dark){.xf-pill{background:#241f2e;border-color:#5a4a78;color:#d4c6f0}.xf-pill.on{background:#7b68b8;border-color:#7b68b8;color:#fff}.xf-pill.xf-sort.on{background:#c2557f;border-color:#c2557f;color:#fff}.xf-empty{color:#c5b8be}}"
     ].join("\n");
     document.head.appendChild(st);
   }
@@ -251,42 +349,139 @@
       bar = document.createElement("div");
       bar.className = "xf-bar";
       bar.id = "xf-bar";
-      btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "xf-pill";
-      btn.setAttribute("aria-pressed", "false");
-      btn.addEventListener("click", function () {
-        active = !active;
-        if (active) {
+      if (showFavPill) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "xf-pill";
+        btn.id = "xf-fav-btn";
+        btn.setAttribute("aria-pressed", "false");
+        btn.addEventListener("click", function () {
+          active = !active;
+          if (active) {
+            var list = cards();
+            desired = list.length || 50;
+          }
+          apply();
+        });
+        bar.appendChild(btn);
+      }
+      qwBtn = document.createElement("button");
+      qwBtn.type = "button";
+      qwBtn.className = "xf-pill";
+      qwBtn.id = "xf-qw-btn";
+      qwBtn.setAttribute("aria-pressed", "false");
+      qwBtn.addEventListener("click", function () {
+        qwActive = !qwActive;
+        if (qwActive) {
           var list = cards();
-          desired = list.length || 50;
+          desired = Math.max(desired, list.length || 50);
         }
         apply();
       });
-      bar.appendChild(btn);
+      bar.appendChild(qwBtn);
+      if (showSortPill) {
+        sortBtn = document.createElement("button");
+        sortBtn.type = "button";
+        sortBtn.className = "xf-pill xf-sort";
+        sortBtn.id = "xf-sort-btn";
+        sortBtn.setAttribute("aria-pressed", "false");
+        sortBtn.addEventListener("click", function () {
+          sortLikes = !sortLikes;
+          apply();
+        });
+        bar.appendChild(sortBtn);
+      }
     }
     if (bar.nextElementSibling !== anchor) anchor.parentNode.insertBefore(bar, anchor);
   }
 
   function visibleUnread(list) {
     var n = 0;
-    for (var i = 0; i < list.length; i++) if (!isFav(list[i])) n++;
+    for (var i = 0; i < list.length; i++) if (!hiddenByFilter(list[i])) n++;
     return n;
   }
 
   function maybeLoadMore() {
-    if (!active || programmatic) return;
+    if (!(active || qwActive || sortLikes) || programmatic) return;
     var nb = nextButton();
     if (!nb) return;
     var info = countInfo();
     var list = cards();
     var unread = visibleUnread(list);
     var small = info && info.total <= 250;
-    if (small || unread < desired) {
+    // Jangan memuat seluruh koleksi (mis. Paling Tebal, 10.000+ judul): cukup urutkan kartu yang sudah tampil.
+    var sortLoadAll = sortLikes && info && info.total <= 800;
+    if (sortLoadAll || small || unread < desired) {
       programmatic = true;
       nb.click();
       setTimeout(function () { programmatic = false; schedule(); }, 30);
     }
+  }
+
+  function updateQwLabel(list) {
+    if (!qwBtn) return;
+    var qw = 0, remaining = 0;
+    for (var i = 0; i < list.length; i++) {
+      var q = isQw(list[i]);
+      if (q) qw++;
+      if (!hiddenByFilter(list[i])) remaining++;
+    }
+    var complete = !nextButton();
+    if (qwActive) {
+      qwBtn.className = "xf-pill on";
+      qwBtn.setAttribute("aria-pressed", "true");
+      qwBtn.textContent = "\u2713 Kecualikan Quick Wear / Lintas Dunia Cepat \u00B7 " + fmt(remaining) + (complete ? " novel tersisa" : " novel tersisa dari yang dimuat");
+    } else {
+      qwBtn.className = "xf-pill";
+      qwBtn.setAttribute("aria-pressed", "false");
+      qwBtn.textContent = "\u2298 Kecualikan Quick Wear / Lintas Dunia Cepat (" + fmt(qw) + (complete ? "" : " di yang tampil") + ")";
+    }
+  }
+
+  function updateSortLabel() {
+    if (!sortBtn) return;
+    if (sortLikes) {
+      sortBtn.className = "xf-pill xf-sort on";
+      sortBtn.setAttribute("aria-pressed", "true");
+      sortBtn.textContent = "\u2713 Urutkan: Paling Banyak Suka";
+    } else {
+      sortBtn.className = "xf-pill xf-sort";
+      sortBtn.setAttribute("aria-pressed", "false");
+      sortBtn.textContent = "\u2665 Urutkan: Paling Banyak Suka";
+    }
+  }
+
+  function ordOf(c) {
+    var v = c.getAttribute("data-xf-ord");
+    if (v === null) {
+      v = String(ordSeq++);
+      c.setAttribute("data-xf-ord", v);
+    }
+    return parseInt(v, 10);
+  }
+
+  function applySort(list) {
+    // Kartu yang baru memuat (paginasi) diberi nomor urut asli sesuai posisi DOM saat pertama terlihat.
+    var grids = [];
+    list.forEach(function (c) {
+      ordOf(c);
+      if (c.parentNode && grids.indexOf(c.parentNode) < 0) grids.push(c.parentNode);
+    });
+    if (!sortLikes) {
+      list.forEach(function (c) { if (c.style.order) c.style.order = ""; });
+      return;
+    }
+    grids.forEach(function (g) {
+      var kids = Array.prototype.slice.call(g.children).filter(function (c) { return c.matches && c.matches("article.gy-card"); });
+      // urutan asli = urutan DOM sebelum pengurutan? Nomor data-xf-ord menjaga urutan asli walau DOM tidak dipindah.
+      kids.sort(function (a, b) {
+        return (likesOfCard(b) - likesOfCard(a)) || (ordOf(a) - ordOf(b));
+      });
+      kids.forEach(function (c, i) {
+        var want = String(i + 1);
+        if (c.style.order !== want) c.style.order = want;
+      });
+    });
   }
 
   function updateLabel(list) {
@@ -334,24 +529,31 @@
       var list = cards();
       list.forEach(function (c) {
         var fav = isFav(c);
-        c.classList.toggle("xf-fav-hidden", active && fav);
+        var qw = isQw(c);
+        c.classList.toggle("xf-fav-hidden", (active && showFavPill && fav) || (qwActive && qw));
         if (fav) c.setAttribute("data-xf-fav", "1");
         else c.removeAttribute("data-xf-fav");
+        if (qw) c.setAttribute("data-xf-qw", "1");
+        else c.removeAttribute("data-xf-qw");
       });
       searchCards().forEach(function (c) {
         var fav = isFav(c);
-        c.classList.toggle("xf-fav-hidden", active && fav);
+        var qw = isQw(c);
+        c.classList.toggle("xf-fav-hidden", (active && showFavPill && fav) || (qwActive && qw));
       });
+      applySort(list);
       updateLabel(list);
+      updateQwLabel(list);
+      updateSortLabel();
       maybeLoadMore();
       var empty = document.getElementById("xf-empty");
       var unread = visibleUnread(list);
-      if (active && list.length && unread === 0 && !nextButton()) {
+      if ((active || qwActive) && list.length && unread === 0 && !nextButton()) {
         if (!empty) {
           empty = document.createElement("p");
           empty.id = "xf-empty";
           empty.className = "xf-empty";
-          empty.textContent = "Semua novel yang cocok di rak ini sudah ada di Rak Favorit Baihe.";
+          empty.textContent = active && qwActive ? "Semua novel yang cocok di rak ini termasuk Rak Favorit Baihe atau Quick Wear / Lintas Dunia Cepat." : qwActive ? "Semua novel yang cocok di rak ini adalah Quick Wear / Lintas Dunia Cepat." : "Semua novel yang cocok di rak ini sudah ada di Rak Favorit Baihe.";
           var grid = document.querySelector("#root .gy-grid");
           if (grid && grid.parentNode) grid.parentNode.insertBefore(empty, grid);
         }
@@ -369,7 +571,7 @@
   }
 
   document.addEventListener("click", function (ev) {
-    if (!active || programmatic) return;
+    if (!(active || qwActive) || programmatic) return;
     var t = ev.target && ev.target.closest ? ev.target.closest("button") : null;
     if (t && /Tampilkan\s+\d+\s+Berikutnya/i.test(t.textContent || "")) {
       desired += 50;
@@ -380,6 +582,8 @@
     css();
     ensureIndex().then(function () {
       return ensureRank();
+    }).then(function () {
+      return ensureData();
     }).then(function () {
       apply();
       var obs = new MutationObserver(function () { schedule(); });

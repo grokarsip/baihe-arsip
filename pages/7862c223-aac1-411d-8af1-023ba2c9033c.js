@@ -1,6 +1,10 @@
 globalThis.__cursorCanvasSourceAnchors={"sourceFile":"source.canvas.tsx"};
 
 
+const QW_IDS = new Set("n106-020 n107-109 n100-043 n106-051 n100-032 r56-069 n100-037 n106-042 n106-031 n105-053 r51-005 r51-029 n103-019 r63-024 r56-021 n101-064 r10-19-the-villain-is-addicted-to-farming r60-024 r36-051 r41-010 b-the-transmigration-missions-are-not-scientific n103-003 r36-040 r41-014 r51-060 r13-13 n89-050 r61-082 n102-027 n101-077 n103-043 n105-019 n103-035 r10-06-villainess-ill-pamper-you r56-066 r56-039 r53-042 r56-095 n106-055 r61-014 r17-17 n102-024 n101-094 r13-37 r13-05 r36-066 n102-087 r41-078 r51-048 r60-098 n112-036 n100-029 n103-045 r31-048 r61-028 n100-069 r51-002 n114-065 r63-058 n105-043 r41-016 r47-003 r36-087 r47-094 r13-28 n103-009 r51-084 r36-038 n95-020 n103-006 n103-075 r51-100 r47-045 r10-38-i-want-to-be-alone-beautifully r57-071 r56-048 r51-034 r41-085 r33-095 r31-059 r51-012 n101-046 n104-083 n106-058 r51-033 r64-018 r41-047 n106-036 r62-033 r51-064 n102-094 n101-033 n105-079 r41-043 r31-008 n103-025 n102-035 n100-042 r61-015 n101-099 r41-019 n107-012 r56-077 r41-090 r62-086 n102-056 n102-097 n100-059 n103-092 n101-096 r41-053 r41-018 n103-077 n101-092 n104-040 r41-032 r41-068 r13-15 r11-24-former-cannon-fodders-self-help-manual n104-005 n105-085 r55-039 n105-029 r13-08 r60-077 n106-093 r41-031 r11-26-little-white-lotus-record-of-courting-disaster n107-028 n102-091 t-chonger n102-069 n104-091 n106-100 n103-056 r36-025 r31-085 n103-032 r52-070 n100-015 r31-037 r31-041 n102-081 n103-049 n105-093 n103-051 n106-026 n101-002 r31-018 r13-25 n107-114 n92-048 r31-030 n107-036 r31-056 n106-005 r41-036 r31-060 n93-096 r56-062 r64-008 r31-071 n103-022 r47-070 n105-100 n106-064 n102-003 n101-041 n112-037 r61-049 r36-049 r47-083 r10-20-dont-be-jealous-i-will-bend-myself r41-039 r56-072 n104-071 r10-30-fall-in-love-with-a-substitute r31-007 r31-054 r31-035 n106-014 r51-001 n106-023 n104-058 n106-070 n100-097 n106-015 n105-055 n106-044 n104-048 n106-010 n106-082 n107-024 r36-017 r36-099 n100-087 r63-062 r42-078 r11-37-get-to-know-your-ex-girlfriend r56-055 n100-024 r31-017 r51-027 r31-080 r51-003 r36-032 r12-10-when-the-green-teas-target-is-the-female-lead r11-30-when-the-heroine-starts-to-be-paranoid r57-056 r42-036 r51-052 r56-043 r11-35-golden-crows-self-cultivation n100-055 n102-005 n101-014 n103-039 n102-029 n101-029 n105-078 n104-024 r63-002 n106-071 n100-051 r63-085 r63-040 n104-073 n102-055 n101-069 n106-024 n103-088 n106-076 n103-046 n94-077 r64-009 n107-092 n104-064 n105-032 n105-042 n107-030 n102-021 n107-094 n104-050 n105-077 r31-025 n101-060 r31-076 r13-01 r51-090 r56-100 n102-049 r31-073 n103-097 n106-006 r13-02 r62-027 n102-086 r61-034 n104-062 r13-14 n105-069 r41-070 r31-078 r41-061 r13-06 r59-079 n101-015 r59-054 n104-095 r36-055 r31-033 n102-043 r31-089 n104-017 r31-045 n106-002 r31-091 n105-025 n104-067 n105-054 r56-025 t-gongzhu r51-080 n100-048 r61-009 r42-029 r56-091 r41-064 n103-031 r51-018 r41-092 n103-063 r51-025 b-miss-cousin-is-always-busy n106-028 r31-038 n100-010 n102-042 n101-037 n102-072 r41-089 n102-096 n102-057 n100-074 r41-021 r31-052 n91-080 r54-066 n105-076 r57-077 r31-036 r61-047 r13-19 n103-078 n105-023 n102-032 r36-043 n104-087 n106-007 n105-087 r56-011 n104-030 r52-097 n102-077 r51-081 n101-051 r51-069 r51-045 n106-054 r41-058 r41-097 n103-086 r41-100 r13-40 n94-069 n105-022 n100-100 r62-097 r61-045 r62-052 r36-067 r62-023 n103-085 n102-058 n105-039 r59-089 r51-032 r52-015 r56-051 r51-083 r41-033 r47-056 r41-013 r41-079 r47-022 r61-070 r51-076 r56-083 r54-020 r42-057 r52-098 r62-004 r41-076 r51-062 r51-015 r52-031 r41-065 r41-040 r41-001 r42-079 r41-046 r31-049 r51-043 r60-008 r62-066 r57-062 r41-030 r41-087 r41-056 r62-038 r47-072 r61-018 r11-40-blame-the-villain-for-being-too-beautiful n105-051 n103-095 n102-025 n101-057 n104-072 n105-098 n105-002 r51-020 r36-090 r31-003 n102-078 n106-084 n105-052 n101-093 r64-005 n105-056 n102-062 r56-065 r36-058 r41-037 r51-055 n100-002 r13-12 r41-003 r13-33 n103-001 r41-052 r36-053 r36-033 r36-060 r51-066 r51-072 r51-051 r63-001 r31-097 n102-012 n102-004 n91-033 n102-018 n106-066 n100-065 n101-098 n102-075 n106-078 n106-022 r59-085 n106-073 r31-062 r56-049 r31-047 r12-08-beauty-manufacturing-system n106-029 r31-013 n102-039 r36-054 r51-041 r41-024 r41-093 n107-100 r41-081 r36-022 n105-030 r41-057 n103-028 n101-017 n105-075 r13-03 n100-090 n106-040 r31-026 r31-065 r37-057 r61-036 r13-16 r10-18-little-cannon-fodder-is-really-panicking-quick-transmigration r31-084 r41-002 r13-20 r31-098 r31-095 r56-078 r51-097 r56-038 r41-099 r41-048 r31-009 r56-054 r10-09-the-vicious-supporting-female-character-and-the-white-lotus-female-lead r13-09 r62-045 r41-088 r42-039 r31-016 r51-068 r51-042 r57-070 r56-030 r62-061 r31-032 r62-043 n107-102 r42-056 r62-013 r33-044 r11-07-abused-female-lead-and-beautiful-villainess-quick-transmigration r60-017 r31-005 r11-20-female-lead-please-let-go-of-the-white-moonlight r56-057 n100-057 n102-088 n105-074 n100-028 n104-086 n102-030 n101-022 n103-027 n100-078 n106-069 n103-040 n107-089 n101-011 n101-056 r11-17-quick-transmigration-fate-trading-system t-xitong r31-068 r51-026 r31-075 n105-099 n101-075 n106-027 n100-053 n100-044 n104-063 n89-065 n101-016 n100-020 n100-080 n107-052 n107-026 n100-007 n95-023 n101-081 n107-002 n107-088 n107-104 n100-016 b-the-overbearing-female-lead-is-cool-and-dazzling".split(" "));
+function isQuickWear(b) {
+  return QW_IDS.has(b.sid);
+}
 const HOME = "../index.html";
 const STORE = "https://cursor.com/canvas/store-8f621708-3bdf-4d5a-a1c4-51efd799d34a/";
 const BATCH = 20;
@@ -620,7 +624,7 @@ function SearchBox(props) {
   }, this);
 }
 const PRESETS = [["all", "Semua"], ["1-100", "1\u2013100"], ["100-200", "100\u2013200"], ["200+", "200+"], ["300+", "300+"], ["500+", "500+"]];
-const SORTS = [["relevan", "Paling Relevan"], ["tebal", "Paling Tebal"], ["pendek", "Paling Pendek"]];
+const SORTS = [["relevan", "Paling Relevan"], ["suka", "Paling Banyak Suka"], ["tebal", "Paling Tebal"], ["pendek", "Paling Pendek"]];
 function LoadedApp() {
   const { dark, css } = useThemeCss();
   const [input, setInput] = useState("");
@@ -630,6 +634,7 @@ function LoadedApp() {
   const [preset, setPreset] = useState("all");
   const [preferFav, setPreferFav] = useState(false);
   const [favMode, setFavMode] = useState("all");
+  const [noQw, setNoQw] = useState(false);
   const [sort, setSort] = useState("relevan");
   const [limit, setLimit] = useState(BATCH);
   const [openSyn, setOpenSyn] = useState({});
@@ -658,8 +663,9 @@ function LoadedApp() {
     return latar.some((id) => b.era.indexOf(id) >= 0);
   }
   function passesFav(b) {
-    if (favMode === "only") return !!b.f;
-    if (favMode === "exclude") return !b.f;
+    if (favMode === "only" && !b.f) return false;
+    if (favMode === "exclude" && b.f) return false;
+    if (noQw && isQuickWear(b)) return false;
     return true;
   }
   const hits = useMemo(() => hitsFor(query), [query]);
@@ -672,7 +678,7 @@ function LoadedApp() {
       for (const id of h.b.era) if (c[id] !== void 0) c[id] += 1;
     }
     return c;
-  }, [hits, preset, favMode]);
+  }, [hits, preset, favMode, noQw]);
   const roleCounts = useMemo(() => {
     const c = {};
     const n = ROLES.length;
@@ -687,18 +693,19 @@ function LoadedApp() {
       c[r.id] = counts[k];
     });
     return c;
-  }, [preset, latar, favMode]);
+  }, [preset, latar, favMode, noQw]);
   const results = useMemo(() => {
     const out = hits.filter((h) => passesLen(h.b) && passesLatar(h.b) && passesFav(h.b));
     const byTitle = (x, y) => x.b.t.localeCompare(y.b.t, "id");
     const favFirst = (x, y) => preferFav ? (y.b.f ? 1 : 0) - (x.b.f ? 1 : 0) : 0;
     const popTie = (x, y) => (y.b.f ? 1 : 0) - (x.b.f ? 1 : 0) || (x.b.f && y.b.f ? x.b.f - y.b.f : 0) || y.b.l - x.b.l;
     if (sort === "tebal") out.sort((x, y) => favFirst(x, y) || y.b.len - x.b.len || y.score - x.score || popTie(x, y) || byTitle(x, y));
+    else if (sort === "suka") out.sort((x, y) => favFirst(x, y) || y.b.l - x.b.l || y.b.len - x.b.len || y.score - x.score || byTitle(x, y));
     else if (sort === "pendek") out.sort((x, y) => favFirst(x, y) || (x.b.len || 1e9) - (y.b.len || 1e9) || y.score - x.score || popTie(x, y) || byTitle(x, y));
     else if (query.phrase) out.sort((x, y) => favFirst(x, y) || y.score - x.score || popTie(x, y) || byTitle(x, y));
     else out.sort((x, y) => favFirst(x, y) || popTie(x, y) || y.b.len - x.b.len || byTitle(x, y));
     return out;
-  }, [hits, preset, latar, sort, preferFav, favMode, query]);
+  }, [hits, preset, latar, sort, preferFav, favMode, noQw, query]);
   const visible = results.slice(0, limit);
   const favCount = useMemo(() => BOOKS.filter((b) => b.f).length, []);
   const activeRole = ROLES.find((r) => norm(r.query) === query.phrase) || null;
@@ -717,7 +724,7 @@ function LoadedApp() {
     else setLatar((cur) => cur.indexOf(id) >= 0 ? cur.filter((x) => x !== id) : cur.concat([id]));
     setLimit(BATCH);
   }
-  const active = input.trim() !== "" || latar.length > 0 || preset !== "all" || preferFav || favMode !== "all" || sort !== "relevan" || !expand;
+  const active = input.trim() !== "" || latar.length > 0 || preset !== "all" || preferFav || favMode !== "all" || noQw || sort !== "relevan" || !expand;
   function resetAll() {
     setInput("");
     setQ("");
@@ -726,6 +733,7 @@ function LoadedApp() {
     setPreset("all");
     setPreferFav(false);
     setFavMode("all");
+    setNoQw(false);
     setSort("relevan");
     setLimit(BATCH);
     setOpenSyn({});
@@ -737,6 +745,7 @@ function LoadedApp() {
   if (preferFav) criteria.push("Utamakan Favorit Baihe Link");
   if (favMode === "only") criteria.push("Hanya Rak Favorit Baihe");
   if (favMode === "exclude") criteria.push("Tanpa Rak Favorit Baihe");
+  if (noQw) criteria.push("Tanpa Quick Wear");
   const padanan = query.group ? query.terms.filter((t) => t !== query.phrase) : [];
   return /* @__PURE__ */ jsxDEV("div", { className: dark ? "ps-root ps-dark" : "ps-root", children: [
     /* @__PURE__ */ jsxDEV("style", { children: css }, void 0, false, {
@@ -1027,7 +1036,8 @@ function LoadedApp() {
           /* @__PURE__ */ jsxDEV("div", { className: "ps-label", style: { marginTop: 12 }, children: "Rak Favorit Baihe" }, void 0, false, { fileName: "source.canvas.tsx", lineNumber: 728, columnNumber: 13 }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "ps-pills", children: [
             /* @__PURE__ */ jsxDEV("button", { type: "button", "data-favmode": "only", className: favMode === "only" ? "ps-chip on" : "ps-chip", "aria-pressed": favMode === "only", onClick: () => { setFavMode(favMode === "only" ? "all" : "only"); setLimit(BATCH); }, children: [favMode === "only" ? "\u2713 " : "\u2605 ", "Hanya Rak Favorit Baihe"] }, void 0, true, { fileName: "source.canvas.tsx", lineNumber: 728, columnNumber: 15 }, this),
-            /* @__PURE__ */ jsxDEV("button", { type: "button", "data-favmode": "exclude", className: favMode === "exclude" ? "ps-chip nofav on" : "ps-chip nofav", "aria-pressed": favMode === "exclude", onClick: () => { setFavMode(favMode === "exclude" ? "all" : "exclude"); setLimit(BATCH); }, children: [favMode === "exclude" ? "\u2713 " : "\u2298 ", "Kecualikan Rak Favorit Baihe"] }, void 0, true, { fileName: "source.canvas.tsx", lineNumber: 728, columnNumber: 15 }, this)
+            /* @__PURE__ */ jsxDEV("button", { type: "button", "data-favmode": "exclude", className: favMode === "exclude" ? "ps-chip nofav on" : "ps-chip nofav", "aria-pressed": favMode === "exclude", onClick: () => { setFavMode(favMode === "exclude" ? "all" : "exclude"); setLimit(BATCH); }, children: [favMode === "exclude" ? "\u2713 " : "\u2298 ", "Kecualikan Rak Favorit Baihe"] }, void 0, true, { fileName: "source.canvas.tsx", lineNumber: 728, columnNumber: 15 }, this),
+            /* @__PURE__ */ jsxDEV("button", { type: "button", "data-qw": "exclude", className: noQw ? "ps-chip nofav on" : "ps-chip nofav", "aria-pressed": noQw, onClick: () => { setNoQw(!noQw); setLimit(BATCH); }, children: [noQw ? "✓ " : "⊘ ", "Kecualikan Quick Wear / Lintas Dunia Cepat"] }, void 0, true),
           ] }, void 0, true, { fileName: "source.canvas.tsx", lineNumber: 728, columnNumber: 13 }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "ps-synrow", children: [
             /* @__PURE__ */ jsxDEV("button", { type: "button", className: preferFav ? "ps-toggle fav on" : "ps-toggle fav", "aria-pressed": preferFav, onClick: () => {
