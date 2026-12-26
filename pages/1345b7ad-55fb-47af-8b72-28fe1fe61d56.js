@@ -137,11 +137,6 @@ function App() {
         lineNumber: 52,
         columnNumber: 110
       }, this),
-      /* @__PURE__ */ jsxDEV("a", { className: "gy-back", href: "https://musearchive.github.io/perpustakaan/", target: "_top", children: "\u2039 Kembali ke Daftar Pustaka Utama" }, void 0, false, {
-        fileName: "source.canvas.tsx",
-        lineNumber: 52,
-        columnNumber: 858
-      }, this),
       /* @__PURE__ */ jsxDEV("div", { className: "gy-search", children: [
         /* @__PURE__ */ jsxDEV("div", { className: "gy-searchbox", children: [
           /* @__PURE__ */ jsxDEV("span", { className: "gy-ico", "aria-hidden": "true", children: "\u2315" }, void 0, false, {
