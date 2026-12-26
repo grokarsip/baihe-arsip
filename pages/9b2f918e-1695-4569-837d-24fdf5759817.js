@@ -131,7 +131,8 @@ const MOODS = [
   { id: "lahir", label: "Lahir Kembali (Reinkarnasi)", emo: "\u{1F501}", hint: "Terlahir Kembali, Reinkarnasi, Kehidupan kedua", tags: ["Terlahir Kembali", "Keduanya terlahir kembali"], genres: ["Reinkarnasi"], kw: ["terlahir kembali", "reinkarnasi", "lahir kembali"] },
   { id: "kontrak", label: "Pernikahan Kontrak", emo: "\u{1F48D}", hint: "Pernikahan Kontrak, Kontrak cinta", tags: ["Pernikahan Kontrak", "Kontrak", "Kekasih Kontrak", "Pasangan kontrak"], genres: ["Pernikahan Kontrak", "Pernikahan Kontrak / Manis"], kw: ["pernikahan kontrak"] },
   { id: "misteri", label: "Misteri / Detektif", emo: "\u{1F50E}", hint: "Misteri, Detektif, Kriminal", tags: ["Misteri / Detektif", "Menegangkan & Misteri", "Misteri keluarga", "Misteri ringan", "Misteri sekolah", "Misteri istana", "Misteri sejarah", "Kapten detektif"], genres: ["Misteri", "Detektif", "Kriminal", "Misteri / Supranatural", "Misteri / Detektif"], kw: ["misteri", "detektif"] },
-  { id: "samar", label: "Menyamar Jadi Laki-Laki", emo: "\u{1F3AD}", hint: "Tokoh perempuan yang menyamar sebagai laki-laki", tags: ["Menyamar Jadi Laki-Laki", "Menyamar Jadi Pria", "Menyamar sebagai laki-laki"], genres: [], kw: ["menyamar sebagai pria", "menyamar jadi laki-laki", "menyamar sebagai laki-laki"] }
+  { id: "samar", label: "Menyamar Jadi Laki-Laki", emo: "\u{1F3AD}", hint: "Tokoh perempuan yang menyamar sebagai laki-laki", tags: ["Menyamar Jadi Laki-Laki", "Menyamar Jadi Pria", "Menyamar sebagai laki-laki"], genres: [], kw: ["menyamar sebagai pria", "menyamar jadi laki-laki", "menyamar sebagai laki-laki"] },
+  { id: "seme", label: "Tokoh Utama Seme / Top", emo: "\u{1F451}", hint: "Tokoh utama adalah seme / top (sudut pandang gong)", tags: ["Tokoh Utama Seme / Top"], genres: [], kw: [] }
 ];
 const LATARS = [
   { id: "semua", label: "Semua Latar", emo: "\u{1F5FA}\uFE0F" },

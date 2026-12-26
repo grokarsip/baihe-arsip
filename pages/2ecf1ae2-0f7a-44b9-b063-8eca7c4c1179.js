@@ -5,7 +5,7 @@ const HOME = "../index.html";
 const STORE = "https://cursor.com/canvas/store-8f621708-3bdf-4d5a-a1c4-51efd799d34a/";
 const BATCH = 20;
 const COVERS = ["#c2557f", "#7c6bd6", "#0f8a7a", "#d4762a", "#4f6fd8", "#b0446f", "#2f8f5b", "#a8558f"];
-const FEATURED = ["Romantis Manis", "Dunia Hiburan", "ABO", "Kiamat", "Balas Dendam", "Cepat Lewat", "Transmigrasi", "Masuk ke Novel", "Sistem", "Terlahir Kembali", "Sekolah / Kampus", "CEO / Dunia Kerja", "Pernikahan Kontrak", "Misteri / Detektif", "Menyamar Jadi Laki-Laki", "Aliran Tak Terbatas", "Fantasi", "Horor & Supranatural", "Musuh Jadi Cinta", "Teman Masa Kecil", "Kehidupan Sehari-hari", "Lintas Waktu"];
+const FEATURED = ["Tokoh Utama Seme / Top", "Romantis Manis", "Dunia Hiburan", "ABO", "Kiamat", "Balas Dendam", "Cepat Lewat", "Transmigrasi", "Masuk ke Novel", "Sistem", "Terlahir Kembali", "Sekolah / Kampus", "CEO / Dunia Kerja", "Pernikahan Kontrak", "Misteri / Detektif", "Menyamar Jadi Laki-Laki", "Aliran Tak Terbatas", "Fantasi", "Horor & Supranatural", "Musuh Jadi Cinta", "Teman Masa Kecil", "Kehidupan Sehari-hari", "Lintas Waktu"];
 const TAG_LABEL = { "Sekolah / Kampus": "Kampus / Sekolah", "CEO / Dunia Kerja": "Kantor / CEO" };
 const TAG_EMO = {
   "Romantis Manis": "\u{1F338}",
@@ -23,6 +23,7 @@ const TAG_EMO = {
   "Pernikahan Kontrak": "\u{1F48D}",
   "Misteri / Detektif": "\u{1F50E}",
   "Menyamar Jadi Laki-Laki": "\u{1F3AD}",
+  "Tokoh Utama Seme / Top": "\u{1F451}",
   "Aliran Tak Terbatas": "\u267E\uFE0F",
   "Fantasi": "\u{1F9DA}",
   "Horor & Supranatural": "\u{1F47B}",

@@ -341,6 +341,22 @@ def main():
         data['tagCounts'][did] = sum(1 for row in data['books'] if did in row[8])
         data['tags'] = tags
 
+    # Tag kurasi: Tokoh Utama Seme / Top (tokoh utama adalah seme / gong / top, yaitu 主攻).
+    # Daftar URL disimpan di scripts/tokoh-utama-seme-top-urls.json agar tag tidak hilang saat indeks dibangun ulang.
+    seme_path = os.path.join(ROOT, 'scripts', 'tokoh-utama-seme-top-urls.json')
+    if os.path.exists(seme_path):
+        seme_urls = set(json.load(open(seme_path, encoding='utf-8')))
+        seme_name = 'Tokoh Utama Seme / Top'
+        if seme_name not in tidx:
+            intern(tags, tidx, seme_name)
+            data['tagCounts'].append(0)
+        sid = tidx[seme_name]
+        for row in data['books']:
+            if row[10] in seme_urls and sid not in row[8]:
+                row[8] = sorted(row[8] + [sid])
+        data['tagCounts'][sid] = sum(1 for row in data['books'] if sid in row[8])
+        data['tags'] = tags
+
     raw = json.dumps(data, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
     with gzip.open(OUT, 'wb', compresslevel=9) as f:
         f.write(raw)
