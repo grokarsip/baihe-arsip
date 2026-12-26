@@ -51,7 +51,11 @@ function App() {
     };
   }, []);
   const [open, setOpen] = useState({});
+  const [shown, setShown] = useState(60);
   const query = norm(q.trim());
+  useEffect(() => {
+    setShown(60);
+  }, [query]);
   const searching = query.length > 0;
   const hits = useMemo(() => searching && indexReady ? INDEX.filter((r) => norm(r[0] + " " + (ID_TITLE[r[0]] || "") + " " + r[1] + " " + r[2] + " " + r[3]).includes(query)) : [], [searching, query, indexReady]);
   const setAll = (v) => setOpen(Object.fromEntries(SECTIONS.map((_, i) => [i, v])));
@@ -194,7 +198,7 @@ function App() {
         fileName: "source.canvas.tsx",
         lineNumber: 52,
         columnNumber: 1801
-      }, this) : /* @__PURE__ */ jsxDEV("section", { className: "gy-sec", style: { ["--acc"]: "#c2557f" }, children: /* @__PURE__ */ jsxDEV("ul", { className: "gy-list", children: hits.map((r, i) => /* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV("a", { className: "gy-link", href: r[5], target: "_top", children: [
+      }, this) : /* @__PURE__ */ jsxDEV("section", { className: "gy-sec", style: { ["--acc"]: "#c2557f" }, children: [/* @__PURE__ */ jsxDEV("ul", { className: "gy-list", children: hits.slice(0, shown).map((r, i) => /* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV("a", { className: "gy-link", href: r[5], target: "_top", children: [
         /* @__PURE__ */ jsxDEV("span", { className: "gy-num", children: i + 1 }, void 0, false, {
           fileName: "source.canvas.tsx",
           lineNumber: 52,
@@ -245,7 +249,7 @@ function App() {
         fileName: "source.canvas.tsx",
         lineNumber: 52,
         columnNumber: 1984
-      }, this) }, void 0, false, {
+      }, this), hits.length > shown ? /* @__PURE__ */ jsxDEV("button", { type: "button", className: "gy-tool gy-more", style: { display: "flex", width: "100%", justifyContent: "center", marginTop: 10, cursor: "pointer" }, onClick: () => setShown(shown + 60), children: ["Muat lebih banyak (tersisa ", hits.length - shown, " novel)"] }, void 0, true, { fileName: "source.canvas.tsx", lineNumber: 52, columnNumber: 2500 }, this) : null] }, void 0, false, {
         fileName: "source.canvas.tsx",
         lineNumber: 52,
         columnNumber: 1923

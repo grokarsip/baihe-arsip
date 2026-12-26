@@ -31,7 +31,7 @@
   var lastQuery = null;
   var translatedFrom = "";
   var showAllCollection = false;
-  var limit = 20;
+  var limit = 60;
   var renderToken = 0;
 
   function normText(s) {
@@ -52,6 +52,7 @@
     var at = low.indexOf("52shuku.net/");
     if (at >= 0) s = s.slice(at + "52shuku.net/".length);
     else if (/^gl\//i.test(s)) s = s;
+    else if (/^[a-z0-9]+(?:_\d+)?\.html?$/i.test(s)) s = "bare/" + s;
     else return "";
     s = s.replace(/^\/+|\/+$/g, "");
     s = s.replace(/\.html?$/i, "");
@@ -137,6 +138,18 @@
       if (slug) {
         hits = INDEX.bySlug.get(slug) || [];
         if (!hits.length) hits = INDEX.bySlugLow.get(slug.toLowerCase()) || [];
+        if (!hits.length && slug.indexOf("bare/") === 0) {
+          var tail = "/" + slug.slice(5).toLowerCase();
+          var seen = [];
+          INDEX.books.forEach(function (b) {
+            var ss = b._slugs || [];
+            for (var k = 0; k < ss.length; k++) {
+              var sl = String(ss[k]).toLowerCase();
+              if (sl === tail.slice(1) || sl.slice(-tail.length) === tail) { seen.push(b); break; }
+            }
+          });
+          hits = seen;
+        }
       }
       if (!hits.length) {
         var low = raw.toLowerCase();
@@ -148,7 +161,7 @@
       return { url: true, slug: slug, hits: hits.slice() };
     }
     var nq = normText(raw);
-    if (nq.length < 2) return { url: false, hits: [] };
+    if (nq.length < 1) return { url: false, hits: [] };
     var words = nq.split(/\s+/).filter(Boolean);
     var hits = [];
     INDEX.books.forEach(function (b) {
@@ -278,14 +291,14 @@
       }
       var more = ev.target.closest && ev.target.closest("[data-more]");
       if (more) {
-        limit += 30;
+        limit += 60;
         render(lastQuery, true);
         return;
       }
       var all = ev.target.closest && ev.target.closest("[data-all]");
       if (all) {
         showAllCollection = !showAllCollection;
-        limit = 20;
+        limit = 60;
         render(lastQuery, true);
       }
     };
@@ -300,7 +313,7 @@
   function render(q, keepLimit) {
     var token = ++renderToken;
     q = String(q || "");
-    if (!keepLimit) limit = 20;
+    if (!keepLimit) limit = 60;
     lastQuery = q;
     var trimmed = q.trim();
     ensurePanel();
@@ -330,7 +343,7 @@
           html += '<div class="xs-head"><h2>Novel Ditemukan di Koleksi</h2><span>' + res.hits.length + " novel</span></div>";
           if (res.url && res.hits.length === 1) html += '<p class="xs-note">Tautan dikenali sebagai halaman novel ini.</p>';
           html += res.hits.slice(0, limit).map(function (b) { return cardHtml(b, {}); }).join("");
-          if (res.hits.length > limit) html += '<button type="button" class="xs-more" data-more="1">Tampilkan lebih banyak</button>';
+          if (res.hits.length > limit) html += '<button type="button" class="xs-more" data-more="1">Muat lebih banyak (tersisa ' + (res.hits.length - limit) + ' novel)</button>';
           if (shelves.length) {
             html += '<div class="xs-head sub"><h2>Rak yang cocok</h2></div><div class="xs-pills">' + shelves.map(function (s) {
               return '<a class="xs-pill" href="' + esc(shelfHref(s.id)) + '">' + esc(s.name) + " →</a>";
@@ -345,7 +358,7 @@
           html += '<p class="xs-empty">' + (showAllCollection ? "Tidak ada novel yang cocok di seluruh koleksi." : "Tidak ditemukan di 5 Rak Favorit.") + "</p>";
         } else {
           html += favHits.slice(0, limit).map(function (b) { return cardHtml(b, { favOnlyShelves: !showAllCollection }); }).join("");
-          if (favHits.length > limit) html += '<button type="button" class="xs-more" data-more="1">Tampilkan lebih banyak</button>';
+          if (favHits.length > limit) html += '<button type="button" class="xs-more" data-more="1">Muat lebih banyak (tersisa ' + (favHits.length - limit) + ' novel)</button>';
         }
         html += '<button type="button" class="xs-toggle" data-all="1">' + (showAllCollection ? "Kembali ke pencarian Rak Favorit saja" : "Cari juga di seluruh Koleksi Baihe") + "</button>";
         setNativeHidden(true);
@@ -372,10 +385,10 @@
           if (shelfKind === "fav" && favOthers.length) title = "Ditemukan di rak lain (" + otherHits.length + " novel)";
           html += '<div class="xs-head"><h2>' + esc(title) + "</h2></div>";
           html += otherHits.slice(0, limit).map(function (b) { return cardHtml(b, { currentSi: si }); }).join("");
-          if (otherHits.length > limit) html += '<button type="button" class="xs-more" data-more="1">Tampilkan lebih banyak</button>';
+          if (otherHits.length > limit) html += '<button type="button" class="xs-more" data-more="1">Muat lebih banyak (tersisa ' + (otherHits.length - limit) + ' novel)</button>';
         } else if (!(all.url && hereHits.length) && hits.length && hereHits.length === hits.length) {
           html = "";
-        } else if (!hits.length && (all.url || normText(trimmed).length >= 2)) {
+        } else if (!hits.length && (all.url || normText(trimmed).length >= 1)) {
           html = '<div class="xs-head"><h2>Pencarian lintas rak</h2></div><p class="xs-empty">Tidak ditemukan di rak ini maupun rak lain.</p>';
         }
         setNativeHidden(false);

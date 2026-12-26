@@ -723,7 +723,7 @@ function LoadedApp() {
     if (!searching) return ranked.list.slice(0, TOP_N);
     return ranked.list.filter((a) => a.search.indexOf(nq) >= 0);
   }, [ranked, searching, nq]);
-  const visible = searching ? results : results.slice(0, limit);
+  const visible = results.slice(0, limit);
   const tropeCounts = useMemo(() => {
     return TROPE_FILTERS.map((tf, ti) => AUTHORS.filter((a) => (!favOnly || a.fav > 0) && authorHasTrope(a, ti)).length);
   }, [favOnly]);
@@ -734,6 +734,7 @@ function LoadedApp() {
   }
   function clearSearch() {
     setQ("");
+    setLimit(TOP_N);
     if (inputRef.current) inputRef.current.focus();
   }
   const sortLabel = (SORTS.find((s) => s.id === sort) || SORTS[0]).label;
@@ -850,7 +851,10 @@ function LoadedApp() {
             lineNumber: 548,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ jsxDEV("input", { ref: inputRef, className: "ap-input", type: "search", value: q, placeholder: "Cari nama penulis mana pun\u2026", "aria-label": "Cari nama penulis", onChange: (e) => setQ(e.target.value) }, void 0, false, {
+          /* @__PURE__ */ jsxDEV("input", { ref: inputRef, className: "ap-input", type: "search", value: q, placeholder: "Cari nama penulis mana pun\u2026", "aria-label": "Cari nama penulis", onChange: (e) => {
+            setQ(e.target.value);
+            setLimit(TOP_N);
+          } }, void 0, false, {
             fileName: "source.canvas.tsx",
             lineNumber: 549,
             columnNumber: 13
@@ -1031,7 +1035,7 @@ function LoadedApp() {
         lineNumber: 599,
         columnNumber: 11
       }, this),
-      !searching && results.length > visible.length ? /* @__PURE__ */ jsxDEV("div", { className: "ap-actions", style: { justifyContent: "center", marginTop: 12 }, children: /* @__PURE__ */ jsxDEV("button", { type: "button", className: "ap-btn alt", onClick: () => setLimit(limit + TOP_N), children: [
+      results.length > visible.length ? /* @__PURE__ */ jsxDEV("div", { className: "ap-actions", style: { justifyContent: "center", marginTop: 12 }, children: /* @__PURE__ */ jsxDEV("button", { type: "button", className: "ap-btn alt", onClick: () => setLimit(limit + TOP_N), children: [
         "Tampilkan ",
         Math.min(TOP_N, results.length - visible.length),
         " penulis berikutnya"
