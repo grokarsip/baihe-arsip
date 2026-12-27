@@ -58,7 +58,7 @@ GROUPS = {
     'Kultivasi / Xianxia': ['kultivasi', 'xianxia', 'kultivasi & xianxia', 'xianxia (kultivasi)', 'xianxia / kultivasi', 'kultivasi & fantasi', 'fantasi & kultivasi', 'fantasi / kultivasi', 'historical / xianxia'],
     'Kuno / Kerajaan': ['sejarah', 'kerajaan', 'istana', 'istana & kerajaan', 'sejarah & istana', 'historical / istana', 'gl sejarah', 'istana & bangsawan', 'kuno', 'yuri zaman kuno', 'zaman kuno', 'sejarah kuno', 'putri & bangsawan', 'fantasi kuno', 'historical', 'intrik kerajaan', 'intrik istana', 'politik istana', 'romansa kuno'],
     'Modern': ['modern', 'gl modern', 'romansa modern', 'yuri modern', 'perkotaan', 'kehidupan kota', 'romansa kota', 'kota', 'kehidupan kota'],
-    'Cepat Lewat': ['quick wear', 'lintas dunia cepat', 'quick transmigration'],
+    'Cepat Lewat': ['quick wear', 'lintas dunia cepat', 'transmigrasi cepat', 'quick transmigration'],
     'Sekolah / Kampus': ['sekolah', 'kampus', 'kampus & sekolah', 'kampus & masa muda', 'romansa kampus', 'kehidupan sekolah', 'masa sekolah', 'akademi', 'kampus'],
     'Misteri / Detektif': ['misteri', 'detektif', 'misteri & detektif', 'kriminal', 'investigasi kriminal', 'misteri / detektif', 'misteri kota', 'penyelidikan', 'kasus', 'forensik', 'misteri / supranatural', 'misteri & supranatural'],
     'Aliran Tak Terbatas': ['infinite flow', 'infinite flow / survival', 'dunia tanpa akhir', 'dunia tanpa batas'],

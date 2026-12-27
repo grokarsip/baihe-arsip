@@ -264,7 +264,7 @@ function prepare(d, synMap, synFallback) {
       y: syn[id] || fb[id] || "",
       alt: alts
     };
-    b.qw = b.tr.indexOf("Cepat Lewat") >= 0 || /lintas dunia cepat|quick wear/i.test(b.g || "");
+    b.qw = b.tr.indexOf("Cepat Lewat") >= 0 || /lintas dunia cepat|transmigrasi cepat|quick wear/i.test(b.g || "");
     b.hay = norm([b.t, b.o, b.a, b.g, b.s, b.u, b.tr.join(" "), b.shelves.join(" "), alts.join(" ")].join(" "));
     return b;
   });
@@ -763,7 +763,7 @@ function LoadedApp() {
           /* @__PURE__ */ jsxDEV("span", { className: "gy-flabel", children: "Saring" }, void 0, false, { fileName: "racik-kombinasi-trope.canvas.tsx", lineNumber: 4, columnNumber: 90 }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "gy-chips", children: [
             /* @__PURE__ */ jsxDEV("button", { type: "button", className: hideFav ? "gy-chip gy-toggle on" : "gy-chip gy-toggle", "aria-pressed": hideFav, onClick: () => { setHideFav(!hideFav); resetPage(); }, children: hideFav ? "✓ Kecualikan Rak Favorit Baihe" : "Kecualikan Rak Favorit Baihe" }, void 0, false, { fileName: "racik-kombinasi-trope.canvas.tsx", lineNumber: 4, columnNumber: 91 }, this),
-            /* @__PURE__ */ jsxDEV("button", { type: "button", className: hideQw ? "gy-chip gy-toggle on" : "gy-chip gy-toggle", "aria-pressed": hideQw, onClick: () => { setHideQw(!hideQw); resetPage(); }, children: hideQw ? "✓ Kecualikan Quick Wear / Lintas Dunia Cepat" : "Kecualikan Quick Wear / Lintas Dunia Cepat" }, void 0, false, { fileName: "racik-kombinasi-trope.canvas.tsx", lineNumber: 4, columnNumber: 92 }, this)
+            /* @__PURE__ */ jsxDEV("button", { type: "button", className: hideQw ? "gy-chip gy-toggle on" : "gy-chip gy-toggle", "aria-pressed": hideQw, onClick: () => { setHideQw(!hideQw); resetPage(); }, children: hideQw ? "✓ Kecualikan Quick Wear / Transmigrasi Cepat" : "Kecualikan Quick Wear / Transmigrasi Cepat" }, void 0, false, { fileName: "racik-kombinasi-trope.canvas.tsx", lineNumber: 4, columnNumber: 92 }, this)
           ] }, void 0, true, { fileName: "racik-kombinasi-trope.canvas.tsx", lineNumber: 4, columnNumber: 93 }, this)
         ] }, void 0, true, { fileName: "racik-kombinasi-trope.canvas.tsx", lineNumber: 4, columnNumber: 94 }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "gy-frow", children: [
