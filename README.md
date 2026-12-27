@@ -1,5 +1,5 @@
 # baihe-arsip
 
-Daftar Pustaka · Koleksi Baihe — 10.156 judul Baihe dalam 117 rak, ditambah Kurasi Berdasarkan Trope, Rekomendasi 100 Novel Acak Harian, Rekomendasi Baca Hari Ini, Radar Mood & Ending, Mode Bandingkan Novel, Novel Baihe Paling Tebal, Novel Baihe Paling Banyak Disukai, dan Pencari Baihe Paling Mirip, serta Favorit Baihe Link (1.982 novel GL favorit dalam 5 rak).
+Daftar Pustaka · Koleksi Baihe — 10.156 judul Baihe dalam 117 rak, ditambah Kurasi Berdasarkan Trope, Rekomendasi 100 Novel Acak Harian, Rekomendasi Baca Hari Ini, Radar Mood & Ending, Mode Bandingkan Novel, Racik Kombinasi Trope, Novel Baihe Paling Tebal, Novel Baihe Paling Banyak Disukai, dan Pencari Baihe Paling Mirip, serta Favorit Baihe Link (1.982 novel GL favorit dalam 5 rak).
 
 Situs: https://musearchive.github.io/baihe-arsip/
