@@ -318,10 +318,10 @@ async function fetchGzJson(url) {
   return null;
 }
 async function loadFilterIndex() {
-  return await fetchGzJson("https://musearchive.github.io/baihe-arsip/data/filter-index.json.gz");
+  return await fetchGzJson("https://grokarsip.github.io/baihe-arsip/data/filter-index.json.gz");
 }
 async function loadFullSynopses() {
-  return await fetchGzJson("https://musearchive.github.io/baihe-arsip/data/synopses.json.gz");
+  return await fetchGzJson("https://grokarsip.github.io/baihe-arsip/data/synopses.json.gz");
 }
 async function unpackFallback() {
   const bin = atob(FALLBACK_B64);
