@@ -11,7 +11,8 @@
     "7862c223-aac1-411d-8af1-023ba2c9033c": 1,
     "e5329944-d1d2-452b-9dcd-458cc838e0db": 1,
     "f8938233-caee-4e71-9ae4-53e151af82b3": 1,
-    "ed20c9b2-2c9e-4c64-9e97-e89e6bad1bfe": 1
+    "ed20c9b2-2c9e-4c64-9e97-e89e6bad1bfe": 1,
+    "cc33c365-b730-4135-a809-7d336ee10f9b": 1
   };
 
   var path = location.pathname;
