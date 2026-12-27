@@ -865,7 +865,7 @@ function LoadedApp() {
             lineNumber: 577,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ jsxDEV("button", { type: "button", "data-qw": "exclude", className: noQw ? "fb-chip nofav on" : "fb-chip nofav", "aria-pressed": noQw, onClick: () => { setNoQw(!noQw); setLimit(FIRST); }, children: [noQw ? "\u2713 " : "\u2298 ", "Kecualikan Quick Wear / Lintas Dunia Cepat"] }, void 0, true),
+          /* @__PURE__ */ jsxDEV("button", { type: "button", "data-qw": "exclude", className: noQw ? "fb-chip nofav on" : "fb-chip nofav", "aria-pressed": noQw, onClick: () => { setNoQw(!noQw); setLimit(FIRST); }, children: [noQw ? "\u2713 " : "\u2298 ", "Kecualikan Quick Wear / Transmigrasi Cepat"] }, void 0, true),
         ] }, void 0, true, {
           fileName: "source.canvas.tsx",
           lineNumber: 574,

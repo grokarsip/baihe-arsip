@@ -1027,7 +1027,7 @@ function LoadedApp() {
                 lineNumber: 586,
                 columnNumber: 17
               }, this),
-              /* @__PURE__ */ jsxDEV("button", { type: "button", "data-qw": "exclude", className: noQw ? "fb-chip nofav on" : "fb-chip nofav", "aria-pressed": noQw, onClick: () => { setNoQw(!noQw); setLimit(BATCH); }, children: [noQw ? "✓ " : "⊘ ", "Kecualikan Quick Wear / Lintas Dunia Cepat ", /* @__PURE__ */ jsxDEV("span", { className: "cnt", children: fmt(qwShownCount) }, void 0, false)] }, void 0, true)
+              /* @__PURE__ */ jsxDEV("button", { type: "button", "data-qw": "exclude", className: noQw ? "fb-chip nofav on" : "fb-chip nofav", "aria-pressed": noQw, onClick: () => { setNoQw(!noQw); setLimit(BATCH); }, children: [noQw ? "✓ " : "⊘ ", "Kecualikan Quick Wear / Transmigrasi Cepat ", /* @__PURE__ */ jsxDEV("span", { className: "cnt", children: fmt(qwShownCount) }, void 0, false)] }, void 0, true)
             ] }, void 0, true, {
               fileName: "source.canvas.tsx",
               lineNumber: 584,

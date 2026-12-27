@@ -170,7 +170,7 @@ const EXTRA_CURATED_TROPES = [
   { id: "terlahir", label: "Terlahir Kembali", tags: ["Terlahir Kembali"], genres: ["Reinkarnasi"] },
   { id: "siluman", label: "Siluman & Iblis", tags: ["Siluman & Iblis"], genres: ["Siluman & Iblis", "Dunia Iblis & Siluman", "Iblis", "Siluman"] },
   { id: "sistem", label: "Sistem", tags: ["Sistem"], genres: ["Sistem", "Sistem & Jelajah Dunia"] },
-  { id: "cepatlewat", label: "Cepat Lewat", tags: ["Cepat Lewat"], genres: ["Quick Wear", "Lintas Dunia Cepat"] },
+  { id: "cepatlewat", label: "Cepat Lewat", tags: ["Cepat Lewat"], genres: ["Quick Wear", "Transmigrasi Cepat"] },
   { id: "harian", label: "Kehidupan Sehari-hari", tags: ["Kehidupan Sehari-hari"], genres: ["Slice of Life / Healing", "Modern / Slice of Life"] },
   { id: "misteri", label: "Misteri / Detektif", tags: ["Misteri / Detektif"], genres: ["Misteri", "Detektif", "Misteri / Supranatural", "Kriminal"] },
   { id: "horor", label: "Horor & Supranatural", tags: ["Horor & Supranatural"], genres: ["Supranatural", "Hantu & Dunia Arwah"] },
@@ -884,7 +884,7 @@ function AuthorCard(props) {
         /* @__PURE__ */ jsxDEV("span", { children: [
           fmt(works.length),
           " karya \xB7 ",
-          hideFav && noQw ? "hanya karya di luar Rak Favorit Baihe & Quick Wear" : hideFav ? "hanya karya di luar Rak Favorit Baihe" : noQw ? "hanya karya di luar Quick Wear / Lintas Dunia Cepat" : "Favorit Baihe Link ditampilkan lebih dulu"
+          hideFav && noQw ? "hanya karya di luar Rak Favorit Baihe & Quick Wear" : hideFav ? "hanya karya di luar Rak Favorit Baihe" : noQw ? "hanya karya di luar Quick Wear / Transmigrasi Cepat" : "Favorit Baihe Link ditampilkan lebih dulu"
         ] }, void 0, true, {
           fileName: "source.canvas.tsx",
           lineNumber: 446,
@@ -1359,7 +1359,7 @@ function LoadedApp() {
             /* @__PURE__ */ jsxDEV("button", { type: "button", "data-qw": "exclude", className: noQw ? "ap-chip nofav on" : "ap-chip nofav", "aria-pressed": noQw, onClick: () => {
               setNoQw(!noQw);
               resetPage();
-            }, children: [noQw ? "\u2713 " : "\u2298 ", "Kecualikan Quick Wear / Lintas Dunia Cepat"] }, void 0, true, {
+            }, children: [noQw ? "\u2713 " : "\u2298 ", "Kecualikan Quick Wear / Transmigrasi Cepat"] }, void 0, true, {
               fileName: "source.canvas.tsx",
               lineNumber: 695,
               columnNumber: 15

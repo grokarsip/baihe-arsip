@@ -96,7 +96,7 @@
       if (qwTitleSet && parts.length > 1 && qwTitleSet.has(normT(parts[0]))) return true;
     }
     var g = card.querySelector(".gy-b-genre, .xs-genre");
-    if (g && /^(quick wear|lintas dunia cepat)$/i.test((g.textContent || "").trim())) return true;
+    if (g && /^(quick wear|lintas dunia cepat|transmigrasi cepat)$/i.test((g.textContent || "").trim())) return true;
     return false;
   }
   function likesOfCard(card) {
@@ -434,11 +434,11 @@
     if (qwActive) {
       qwBtn.className = "xf-pill on";
       qwBtn.setAttribute("aria-pressed", "true");
-      qwBtn.textContent = "\u2713 Kecualikan Quick Wear / Lintas Dunia Cepat \u00B7 " + fmt(remaining) + (complete ? " novel tersisa" : " novel tersisa dari yang dimuat");
+      qwBtn.textContent = "\u2713 Kecualikan Quick Wear / Transmigrasi Cepat \u00B7 " + fmt(remaining) + (complete ? " novel tersisa" : " novel tersisa dari yang dimuat");
     } else {
       qwBtn.className = "xf-pill";
       qwBtn.setAttribute("aria-pressed", "false");
-      qwBtn.textContent = "\u2298 Kecualikan Quick Wear / Lintas Dunia Cepat (" + fmt(qw) + (complete ? "" : " di yang tampil") + ")";
+      qwBtn.textContent = "\u2298 Kecualikan Quick Wear / Transmigrasi Cepat (" + fmt(qw) + (complete ? "" : " di yang tampil") + ")";
     }
   }
 
@@ -557,7 +557,7 @@
           empty = document.createElement("p");
           empty.id = "xf-empty";
           empty.className = "xf-empty";
-          empty.textContent = active && qwActive ? "Semua novel yang cocok di rak ini termasuk Rak Favorit Baihe atau Quick Wear / Lintas Dunia Cepat." : qwActive ? "Semua novel yang cocok di rak ini adalah Quick Wear / Lintas Dunia Cepat." : "Semua novel yang cocok di rak ini sudah ada di Rak Favorit Baihe.";
+          empty.textContent = active && qwActive ? "Semua novel yang cocok di rak ini termasuk Rak Favorit Baihe atau Quick Wear / Transmigrasi Cepat." : qwActive ? "Semua novel yang cocok di rak ini adalah Quick Wear / Transmigrasi Cepat." : "Semua novel yang cocok di rak ini sudah ada di Rak Favorit Baihe.";
           var grid = document.querySelector("#root .gy-grid");
           if (grid && grid.parentNode) grid.parentNode.insertBefore(empty, grid);
         }
